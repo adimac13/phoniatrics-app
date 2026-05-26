@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-class LanguageState extends ChangeNotifier{
+class LanguageState extends ChangeNotifier {
   Locale _currLanguage = const Locale('pl');
 
   Locale get locale => _currLanguage;
 
-  void changeLanguage(Locale new_language){
-    switch (new_language.languageCode){
+  void changeLanguage(Locale newLanguage) {
+    switch (newLanguage.languageCode) {
       case 'pl':
         _currLanguage = const Locale('pl');
         break;
