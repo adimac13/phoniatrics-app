@@ -28,7 +28,8 @@ void main() {
             '/exerciseRoute': (context) =>
                 ExcercisesView(languageState: languageState),
             '/preventionRoute': (context) => const PreventionView(),
-            '/recordingRoute': (context) => const RecordingView(),
+            '/recordingRoute': (context) => 
+                RecordingView(languageState: languageState),
             '/checking': (context) => const CheckingView(),
             '/breathingRoute': (context) =>
                 BreathingView(languageState: languageState),
