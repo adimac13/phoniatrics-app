@@ -1,6 +1,7 @@
 import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/excercise_V2_tile.dart';
 import 'package:phoniatrics_app/utilities/language_setting.dart';
 import 'package:phoniatrics_app/utilities/progres_state.dart';
@@ -18,24 +19,7 @@ class BreathingView extends StatelessWidget {
   Widget build(BuildContext context) {
     final isPolish = languageState?.locale.languageCode == 'pl';
     return Scaffold(
-      appBar: AppBar(
-        title: Text(isPolish ? 'Ćwiczenia' : 'Excercises'),
-        actions: [
-          IconButton(
-            icon: CountryFlag.fromCountryCode(
-              isPolish ? 'gb' : 'pl',
-              theme: ImageTheme(width: 50, height: 25),
-            ),
-            onPressed: () {
-              if (languageState?.locale.languageCode == 'pl') {
-                languageState?.changeLanguage(Locale('en'));
-              } else if (languageState?.locale.languageCode == 'en')
-                languageState?.changeLanguage(Locale('pl'));
-            },
-            tooltip: isPolish ? 'Zmiana języka' : 'Change language',
-          ),
-        ],
-      ),
+      appBar: AppBarPhoniatrics(titlePL: "Ćwiczenia", titleENG: "Excersises", languageState: languageState),
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(

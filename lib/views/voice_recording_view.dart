@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:just_audio/just_audio.dart';
 import 'package:path/path.dart' as p;
-import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/language_setting.dart';
 import 'package:record/record.dart';
 
@@ -27,23 +27,10 @@ class _RecordingViewState extends State<RecordingView> {
   Widget build(BuildContext context) {
     final isPolish = widget.languageState?.locale.languageCode == 'pl';
     return Scaffold(
-      appBar: AppBar(
-        title: isPolish ? Text("Nagrywanie głosu") : Text("Voice recording"),
-        actions: [
-          IconButton(
-            icon: CountryFlag.fromCountryCode(
-              isPolish ? 'gb' : 'pl',
-              theme: ImageTheme(width: 50, height: 25),
-            ),
-            onPressed: () {
-              if (widget.languageState?.locale.languageCode == 'pl') {
-                widget.languageState?.changeLanguage(Locale('en'));
-              } else if (widget.languageState?.locale.languageCode == 'en')
-                widget.languageState?.changeLanguage(Locale('pl'));
-            },
-            tooltip: isPolish ? 'Zmiana języka' : 'Change language',
-          ),
-        ],
+      appBar: AppBarPhoniatrics(
+        titlePL: "Nagrywanie głosu",
+        titleENG: "Voice recording",
+        languageState: widget.languageState,
       ),
       floatingActionButton: _recordingButton(),
       body: _buildUI(),

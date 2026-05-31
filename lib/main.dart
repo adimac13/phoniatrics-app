@@ -32,6 +32,7 @@ void main() {
               progresState: progresState,
             ),
             '/preventionRoute': (context) => const PreventionView(),
+
             '/recordingRoute': (context) =>
                 RecordingView(languageState: languageState),
             '/checking': (context) => const CheckingView(),
