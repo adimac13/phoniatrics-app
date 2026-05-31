@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/utilities/language_setting.dart';
+import 'package:phoniatrics_app/utilities/progres_state.dart';
 import 'package:phoniatrics_app/views/universal_excercises_view.dart';
 
 class Excercisesv2Tile extends StatelessWidget {
@@ -11,6 +12,7 @@ class Excercisesv2Tile extends StatelessWidget {
   final String instruction;
   final String video;
   final LanguageState? languageState;
+  final ProgresState? progresState;
 
   const Excercisesv2Tile({
     super.key,
@@ -21,6 +23,7 @@ class Excercisesv2Tile extends StatelessWidget {
     required this.instruction,
     required this.video,
     required this.languageState,
+    required this.progresState,
   });
 
   @override
@@ -36,9 +39,12 @@ class Excercisesv2Tile extends StatelessWidget {
             MaterialPageRoute(
               builder: (context) => UniversalExcercisesView(
                 title: title,
+                subtitle: subtitle,
+                time: time,
                 instruction: instruction,
                 video: video,
                 languageState: languageState,
+                progresState: progresState,
               ),
             ),
           );
@@ -61,7 +67,6 @@ class Excercisesv2Tile extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 4),
-
                     Text(
                       subtitle,
                       style: GoogleFonts.poppins(

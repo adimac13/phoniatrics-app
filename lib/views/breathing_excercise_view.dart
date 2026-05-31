@@ -3,10 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/utilities/excercise_V2_tile.dart';
 import 'package:phoniatrics_app/utilities/language_setting.dart';
+import 'package:phoniatrics_app/utilities/progres_state.dart';
 
 class BreathingView extends StatelessWidget {
   final LanguageState? languageState;
-  const BreathingView({super.key, required this.languageState});
+  final ProgresState? progresState;
+  const BreathingView({
+    super.key,
+    required this.languageState,
+    required this.progresState,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -73,9 +79,10 @@ class BreathingView extends StatelessWidget {
                                   '3. Take a slow breath in through your nose — feel how your stomach lifts your hand.\n\n'
                                   '4. Exhale slowly through your mouth; your stomach should fall naturally.\n\n'
                                   '5. Your chest should remain completely still the entire time.',
-                        video: 'assets/videos/Diaphragmatic_Breathing.mp4',
+                        video: 'assets/videos/breath_1.mp4',
                         icon: Icons.arrow_forward_ios,
                         languageState: languageState,
+                        progresState: progresState,
                       ),
                       Excercisesv2Tile(
                         title: isPolish ? 'Syczenie węża' : 'Snake Hiss',
@@ -83,7 +90,6 @@ class BreathingView extends StatelessWidget {
                             ? 'Kontrola strumienia powietrza'
                             : 'Airflow control',
                         time: '1,5 min',
-
                         instruction: isPolish
                             ? '1. Stań prosto w luźnej, swobodnej postawie.\n\n'
                                   '2. Zrób głęboki wdech torem przeponowym (w dolne żebra).\n\n'
@@ -95,9 +101,10 @@ class BreathingView extends StatelessWidget {
                                   '3. Release the air while making a continuous, steady "ssss" sound.\n\n'
                                   '4. Make sure the sound doesn\'t weaken or tremble at the end of the exhale.\n\n'
                                   '5. Repeat, trying to extend the hissing time with each attempt.',
-                        video: 'aaa',
+                        video: 'assets/videos/breath_2.mp4',
                         icon: Icons.arrow_forward_ios,
                         languageState: languageState,
+                        progresState: progresState,
                       ),
                       Excercisesv2Tile(
                         title: isPolish
@@ -118,9 +125,10 @@ class BreathingView extends StatelessWidget {
                                   '3. With each "fff," you should feel a distinct contraction of your abdominal muscles.\n\n'
                                   '4. Gradually increase the tempo: fff — fff — fff — fff.\n\n'
                                   '5. Remember to keep your neck loose — only the abdominal press should be working.',
-                        video: 'aa',
+                        video: 'assets/videos/breath_3.mp4',
                         icon: Icons.arrow_forward_ios,
                         languageState: languageState,
+                        progresState: progresState,
                       ),
                       Excercisesv2Tile(
                         title: isPolish
@@ -141,9 +149,10 @@ class BreathingView extends StatelessWidget {
                                   '3. Speak on a single exhale as long as you feel completely comfortable.\n\n'
                                   '4. Do not take in extra air or tighten your throat at the end.\n\n'
                                   '5. Rest and try to improve your score on the next attempt.',
-                        video: 'aa',
+                        video: 'assets/videos/breath_4.mp4',
                         icon: Icons.arrow_forward_ios,
                         languageState: languageState,
+                        progresState: progresState,
                       ),
                     ],
                   ),

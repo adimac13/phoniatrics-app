@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/utilities/language_setting.dart';
+import 'package:phoniatrics_app/utilities/progres_state.dart';
 import 'package:phoniatrics_app/views/articulation_excercises_view.dart';
 import 'package:phoniatrics_app/views/breathing_excercise_view.dart';
 import 'package:phoniatrics_app/views/home_page_view.dart';
@@ -14,6 +15,7 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
   final languageState = LanguageState();
+  final progresState = ProgresState();
 
   runApp(
     AnimatedBuilder(
@@ -25,17 +27,30 @@ void main() {
           theme: ThemeData(useMaterial3: false, primarySwatch: Colors.red),
           home: HomeMenuView(languageState: languageState),
           routes: {
-            '/exerciseRoute': (context) =>
-                ExcercisesView(languageState: languageState),
+            '/exerciseRoute': (context) => ExcercisesView(
+              languageState: languageState,
+              progresState: progresState,
+            ),
             '/preventionRoute': (context) => const PreventionView(),
-            '/recordingRoute': (context) => const RecordingView(),
+            '/recordingRoute': (context) =>
+                RecordingView(languageState: languageState),
             '/checking': (context) => const CheckingView(),
-            '/breathingRoute': (context) =>
-                BreathingView(languageState: languageState),
-            '/vocalRoute': (context) => const VocalView(),
-            '/articulationRoute': (context) =>
-                const ArticulationExcercisesView(),
-            '/realxationRoute': (context) => const RelaxationExcercisesView(),
+            '/breathingRoute': (context) => BreathingView(
+              languageState: languageState,
+              progresState: progresState,
+            ),
+            '/vocalRoute': (context) => VocalView(
+              languageState: languageState,
+              progresState: progresState,
+            ),
+            '/articulationRoute': (context) => ArticulationExcercisesView(
+              languageState: languageState,
+              progresState: progresState,
+            ),
+            '/realxationRoute': (context) => RelaxationExcercisesView(
+              languageState: languageState,
+              progresState: progresState,
+            ),
           },
         );
       },
