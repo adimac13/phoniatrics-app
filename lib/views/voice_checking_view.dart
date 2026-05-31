@@ -1,12 +1,8 @@
-import 'dart:io';
-
-import 'package:just_audio/just_audio.dart';
-import 'package:path/path.dart' as p;
 import 'package:flutter/material.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
+import 'package:phoniatrics_app/utilities/audio_player_service.dart';
+import 'package:phoniatrics_app/utilities/audio_recorder_service.dart';
 import 'package:phoniatrics_app/utilities/language_setting.dart';
-import 'package:record/record.dart';
 
 class CheckingView extends StatefulWidget {
   final LanguageState? languageState;
@@ -18,10 +14,9 @@ class CheckingView extends StatefulWidget {
 
 class _CheckingViewState extends State<CheckingView> {
 
-  final AudioRecorder audioRecorder = AudioRecorder();
-  final AudioPlayer audioPlayer = AudioPlayer();
+  final AudioRecorderService audioRecorderService = AudioRecorderService();
+  final AudioPlayerService audioPlayerService = AudioPlayerService();
 
-  String? recordingPath;
   bool isRecording = false, isPlaying = false; 
 
   @override
@@ -42,15 +37,14 @@ class _CheckingViewState extends State<CheckingView> {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          if (recordingPath != null) MaterialButton(onPressed: () async {
-            if (audioPlayer.playing){
-              audioPlayer.stop();
+          if (audioRecorderService.recordingPath != null) MaterialButton(onPressed: () async {
+            if (audioPlayerService.playing){
+              audioPlayerService.stopPlaying();
               setState(() {
                 isPlaying = false;
               });
             }else{
-              await audioPlayer.setFilePath(recordingPath!);
-              audioPlayer.play();
+              audioPlayerService.startPlaying(audioRecorderService.recordingPath);
               setState(() {
                 isPlaying = true;
               });
@@ -63,7 +57,7 @@ class _CheckingViewState extends State<CheckingView> {
                     ),
                   ),
           ),
-          if (recordingPath == null) const Text("No recording found.")
+          if (audioRecorderService.recordingPath == null) const Text("No recording found.")
         ],
       )
     );
@@ -72,25 +66,15 @@ class _CheckingViewState extends State<CheckingView> {
   Widget _recordingButton(){
     return FloatingActionButton(onPressed: () async {
       if(isRecording){
-        
-        String? filePath = await audioRecorder.stop();
-        if (filePath != null){
-          setState(() {
+        audioRecorderService.stopRecording();
+        setState(() {
             isRecording = false;
-            recordingPath = filePath;
-          });
-        }
-
+        });
       }else{
-        if (await audioRecorder.hasPermission()){
-           final Directory appDocDir = await getApplicationDocumentsDirectory();
-           final String filePath = p.join(appDocDir.path, "recording.wav");
-          await audioRecorder.start(const RecordConfig(), path: filePath);
-          setState(() {
+        audioRecorderService.startRecording();
+        setState(() {
             isRecording = true;
-            recordingPath = null;
-          });
-        }
+        });
       }
     },
     child: Icon(isRecording ? Icons.stop : Icons.mic,));
