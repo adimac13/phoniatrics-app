@@ -1,6 +1,7 @@
 import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/language_setting.dart';
 import 'package:video_player/video_player.dart';
 
@@ -44,26 +45,7 @@ class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
   Widget build(BuildContext context) {
     final isPolish = widget.languageState?.locale.languageCode == 'pl';
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-        actions: [
-          IconButton(
-            icon: CountryFlag.fromCountryCode(
-              isPolish ? 'gb' : 'pl',
-              theme: const ImageTheme(width: 50, height: 25),
-            ),
-            onPressed: () {
-              if (widget.languageState?.locale.languageCode == 'pl') {
-                widget.languageState?.changeLanguage(const Locale('en'));
-              } else {
-                widget.languageState?.changeLanguage(const Locale('pl'));
-              }
-              setState(() {});
-            },
-            tooltip: isPolish ? 'Zmiana języka' : 'Change language',
-          ),
-        ],
-      ),
+      appBar: AppBarPhoniatrics(titlePL: widget.title, titleENG: widget.title, languageState: widget.languageState),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(

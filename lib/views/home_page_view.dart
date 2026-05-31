@@ -1,6 +1,7 @@
 import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/language_setting.dart';
 import 'package:phoniatrics_app/utilities/menu_title.dart';
 
@@ -13,24 +14,7 @@ class HomeMenuView extends StatelessWidget {
     final isPolish = languageState?.locale.languageCode == 'pl';
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(isPolish ? 'Zdrowie głosu' : 'Voice Health'),
-        actions: [
-          IconButton(
-            icon: CountryFlag.fromCountryCode(
-              isPolish ? 'gb' : 'pl',
-              theme: ImageTheme(width: 50, height: 25),
-            ),
-            onPressed: () {
-              if (languageState?.locale.languageCode == 'pl') {
-                languageState?.changeLanguage(Locale('en'));
-              } else if (languageState?.locale.languageCode == 'en')
-                languageState?.changeLanguage(Locale('pl'));
-            },
-            tooltip: isPolish ? 'Zmiana języka' : 'Change language',
-          ),
-        ],
-      ),
+      appBar: AppBarPhoniatrics(titlePL: "Zdrowie głosu", titleENG: "Voice health", languageState: languageState),
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
