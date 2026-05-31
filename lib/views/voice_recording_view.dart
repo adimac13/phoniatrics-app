@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:just_audio/just_audio.dart';
 import 'package:path/path.dart' as p;
-import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
