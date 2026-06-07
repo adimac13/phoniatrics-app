@@ -17,7 +17,7 @@ class _CheckingViewState extends State<CheckingView> {
   final AudioRecorderService audioRecorderService = AudioRecorderService();
   final AudioPlayerService audioPlayerService = AudioPlayerService();
 
-  bool isRecording = false, isPlaying = false; 
+  bool isRecording = false, isPlaying = false;
 
   @override
   Widget build(BuildContext context) {
@@ -44,10 +44,16 @@ class _CheckingViewState extends State<CheckingView> {
                 isPlaying = false;
               });
             }else{
-              audioPlayerService.startPlaying(audioRecorderService.recordingPath);
               setState(() {
                 isPlaying = true;
               });
+              await audioPlayerService.startPlaying(audioRecorderService.recordingPath);
+              if (mounted){
+              setState(() {
+                isPlaying = false;
+              });
+              }
+
             }
           }, 
             color: Theme.of(context).colorScheme.primary,
@@ -66,12 +72,12 @@ class _CheckingViewState extends State<CheckingView> {
   Widget _recordingButton(){
     return FloatingActionButton(onPressed: () async {
       if(isRecording){
-        audioRecorderService.stopRecording();
+        await audioRecorderService.stopRecording();
         setState(() {
             isRecording = false;
         });
       }else{
-        audioRecorderService.startRecording();
+        await audioRecorderService.startRecording();
         setState(() {
             isRecording = true;
         });
