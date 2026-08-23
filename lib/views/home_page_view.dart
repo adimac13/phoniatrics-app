@@ -57,11 +57,6 @@ class HomeMenuView extends StatelessWidget {
                         icon: Icons.health_and_safety,
                         routeName: '/preventionRoute',
                       ),
-                      MenuTile(
-                        title: isPolish ? 'Nagrywanie' : 'Voice recording',
-                        icon: Icons.mic,
-                        routeName: '/recordingRoute',
-                      ),
                     ],
                   ),
                 ),

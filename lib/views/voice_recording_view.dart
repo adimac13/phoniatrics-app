@@ -1,12 +1,9 @@
-import 'dart:io';
-
-import 'package:just_audio/just_audio.dart';
-import 'package:path/path.dart' as p;
+import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/language_setting.dart';
-import 'package:record/record.dart';
+import 'package:phoniatrics_app/views/voice_analysis.dart';
+
 
 class RecordingView extends StatefulWidget {
   final LanguageState? languageState;
@@ -17,86 +14,108 @@ class RecordingView extends StatefulWidget {
 }
 
 class _RecordingViewState extends State<RecordingView> {
-  final AudioRecorder audioRecorder = AudioRecorder();
-  final AudioPlayer audioPlayer = AudioPlayer();
+  late final RecorderController recorderController;
+  bool isRecording = false;
 
-  String? recordingPath;
-  bool isRecording = false, isPlaying = false;
+  @override
+  void initState() {
+    super.initState();
+    recorderController = RecorderController();
+    _startRecording();
+  }
+
+  Future <void> _startRecording() async{
+    final hasPermission = await recorderController.checkPermission();
+    if (!hasPermission) return;
+
+    final dir = await getApplicationDocumentsDirectory();
+    final path = '${dir.path}/voice_recording.m4a';
+
+    await recorderController.record(
+      path: path,
+      recorderSettings: const RecorderSettings(),
+    );
+
+    setState(() {
+      isRecording = true;
+    });
+  }
+
+  Future<void> _stopRecording() async {
+    if (!isRecording) return;
+
+    final path = await recorderController.stop(false);
+    if (!mounted) return;
+
+    setState(() {
+      isRecording = false;
+    });
+
+    if (path != null) {
+      debugPrint('Saved recording: $path');
+    }
+
+    Navigator.pushReplacement(context, 
+    MaterialPageRoute(builder: (_) => AnalysisView(languageState: widget.languageState, recordingPath: path,)));
+  }
+
+  @override
+  void dispose() {
+    recorderController.dispose();
+    super.dispose();
+  }
+
 
   @override
   Widget build(BuildContext context) {
-    final isPolish = widget.languageState?.locale.languageCode == 'pl';
     return Scaffold(
-      appBar: AppBarPhoniatrics(
-        titlePL: "Nagrywanie głosu",
-        titleENG: "Voice recording",
-        languageState: widget.languageState,
-      ),
-      floatingActionButton: _recordingButton(),
-      body: _buildUI(),
-    );
-  }
-
-  Widget _buildUI() {
-    return SizedBox(
-      width: MediaQuery.sizeOf(context).width,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          if (recordingPath != null)
-            MaterialButton(
-              onPressed: () async {
-                if (audioPlayer.playing) {
-                  audioPlayer.stop();
-                  setState(() {
-                    isPlaying = false;
-                  });
-                } else {
-                  await audioPlayer.setFilePath(recordingPath!);
-                  audioPlayer.play();
-                  setState(() {
-                    isPlaying = true;
-                  });
-                }
-              },
-              color: Theme.of(context).colorScheme.primary,
-              child: Text(
-                isPlaying ? "Stop" : "Start",
-                style: const TextStyle(color: Colors.white),
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFFF7FAFF), Color.fromARGB(255, 223, 108, 127)],
+          ),
+        ),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text(
+                'Recording...',
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.red,
+                ),
               ),
-            ),
-          if (recordingPath == null) const Text("No recording found."),
-        ],
+              const SizedBox(height: 24),
+              AudioWaveforms(
+                enableGesture: true,
+                size: Size(MediaQuery.of(context).size.width * 0.8, 120),
+                recorderController: recorderController,
+                waveStyle: const WaveStyle(
+                  waveColor: Colors.red,
+                  extendWaveform: true,
+                  showMiddleLine: false,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  color: Colors.white.withOpacity(0.2),
+                ),
+                padding: const EdgeInsets.only(left: 18),
+                margin: const EdgeInsets.symmetric(horizontal: 15),
+              ),
+              const SizedBox(height: 30),
+              ElevatedButton(
+                onPressed: _stopRecording,
+                child: const Text('Stop recording'),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
 
-  Widget _recordingButton() {
-    return FloatingActionButton(
-      onPressed: () async {
-        if (isRecording) {
-          String? filePath = await audioRecorder.stop();
-          if (filePath != null) {
-            setState(() {
-              isRecording = false;
-              recordingPath = filePath;
-            });
-          }
-        } else {
-          if (await audioRecorder.hasPermission()) {
-            final Directory appDocDir =
-                await getApplicationDocumentsDirectory();
-            final String filePath = p.join(appDocDir.path, "recording.wav");
-            await audioRecorder.start(const RecordConfig(), path: filePath);
-            setState(() {
-              isRecording = true;
-              recordingPath = null;
-            });
-          }
-        }
-      },
-      child: Icon(isRecording ? Icons.stop : Icons.mic),
-    );
-  }
 }

@@ -33,9 +33,9 @@ void main() {
             ),
             '/preventionRoute': (context) => const PreventionView(),
 
-            '/recordingRoute': (context) =>
-                RecordingView(languageState: languageState),
-            '/checking': (context) => const CheckingView(),
+            '/recordingRoute': (context) => RecordingView(),
+                
+            '/checking': (context) => CheckingView(languageState: languageState),
             '/breathingRoute': (context) => BreathingView(
               languageState: languageState,
               progresState: progresState,
