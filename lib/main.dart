@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/utilities/language_setting.dart';
 import 'package:phoniatrics_app/utilities/progres_state.dart';
-import 'package:phoniatrics_app/views/articulation_excercises_view.dart';
-import 'package:phoniatrics_app/views/breathing_excercise_view.dart';
+import 'package:phoniatrics_app/views/voice_excersises/articulation_excercises_view.dart';
+import 'package:phoniatrics_app/views/voice_excersises/breathing_excercise_view.dart';
 import 'package:phoniatrics_app/views/home_page_view.dart';
-import 'package:phoniatrics_app/views/relaxation_excercises_view.dart';
-import 'package:phoniatrics_app/views/vocal_excercises_view.dart';
-import 'package:phoniatrics_app/views/voice_checking_view.dart';
-import 'package:phoniatrics_app/views/voice_excercises_view.dart';
-import 'package:phoniatrics_app/views/voice_pathology_prevention_view.dart';
-import 'package:phoniatrics_app/views/voice_recording_view.dart';
+import 'package:phoniatrics_app/views/voice_excersises/relaxation_excercises_view.dart';
+import 'package:phoniatrics_app/views/voice_excersises/vocal_excercises_view.dart';
+import 'package:phoniatrics_app/views/voice_test/voice_checking_view.dart';
+import 'package:phoniatrics_app/views/voice_excersises/voice_excercises_view.dart';
+import 'package:phoniatrics_app/views/prevention/voice_pathology_prevention_view.dart';
+import 'package:phoniatrics_app/views/voice_test/voice_recording_view.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

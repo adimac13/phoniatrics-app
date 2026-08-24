@@ -1,14 +1,8 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
-import 'package:phoniatrics_app/utilities/audio_player_service.dart';
-import 'package:phoniatrics_app/utilities/audio_recorder_service.dart';
-import 'package:phoniatrics_app/utilities/audio_visualizer.dart';
 import 'package:phoniatrics_app/utilities/language_setting.dart';
-import 'package:phoniatrics_app/views/countdown_view.dart';
+import 'package:phoniatrics_app/views/voice_test/countdown_view.dart';
 
 class CheckingView extends StatefulWidget {
   final LanguageState? languageState;
@@ -19,9 +13,6 @@ class CheckingView extends StatefulWidget {
 }
 
 class _CheckingViewState extends State<CheckingView> {
-
-  final AudioRecorderService audioRecorderService = AudioRecorderService();
-  final AudioPlayerService audioPlayerService = AudioPlayerService();
 
   @override
   Widget build(BuildContext context) {
