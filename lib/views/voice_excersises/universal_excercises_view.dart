@@ -99,17 +99,18 @@ class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
                                     : _controller.play();
                               });
                             },
-                            child: CircleAvatar(
-                              radius: 30,
-                              backgroundColor: Colors.white,
-                              child: Icon(
-                                _controller.value.isPlaying
-                                    ? Icons.pause
-                                    : Icons.play_arrow,
-                                size: 35,
-                                color: Colors.purple.shade700,
-                              ),
-                            ),
+                            // TODO Pause/Play icon needs to be fixed. Commented it for now.
+                            // child: CircleAvatar(
+                            //   radius: 30,
+                            //   backgroundColor: Colors.white,
+                            //   child: Icon(
+                            //     _controller.value.isPlaying
+                            //         ? Icons.pause
+                            //         : Icons.play_arrow,
+                            //     size: 35,
+                            //     color: Colors.purple.shade700,
+                            //   ),
+                            // ),
                           ),
                         ],
                       ),
