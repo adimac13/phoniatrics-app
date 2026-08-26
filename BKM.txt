@@ -1,0 +1,6 @@
+In order to build python package, from
+$env:SERIOUS_PYTHON_APP = "$((Get-Location).Path)\build\app"
+$env:SERIOUS_PYTHON_SITE_PACKAGES = "$((Get-Location).Path)\build\site-packages"
+dart run serious_python:main package python_src -p Android
+
+flutter run

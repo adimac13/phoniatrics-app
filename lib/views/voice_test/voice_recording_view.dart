@@ -29,7 +29,7 @@ class _RecordingViewState extends State<RecordingView> {
     if (!hasPermission) return;
 
     final dir = await getApplicationDocumentsDirectory();
-    final path = '${dir.path}/voice_recording.m4a';
+    final path = '${dir.path}/voice_recording.wav';
 
     await recorderController.record(
       path: path,
