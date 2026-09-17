@@ -1,6 +1,7 @@
 import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:phoniatrics_app/constants.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/excercises_tile.dart';
 import 'package:phoniatrics_app/utilities/language_setting.dart';
@@ -22,18 +23,7 @@ class ExcercisesView extends StatelessWidget {
       builder: (context, child) {
         final isPolish = languageState?.locale.languageCode == 'pl';
 
-        final breathingPL = [
-          'Oddychanie przeponowe',
-          'Syczenie węża',
-          'Staccato oddechowe',
-          'Liczenie na wydechu',
-        ];
-        final breathingEN = [
-          'Diaphragmatic Breathing',
-          'Snake Hiss',
-          'Breathing Staccato',
-          'Counting on the Exhale',
-        ];
+        // Getting names of the excersises in current language
         final currentBreathing = isPolish ? breathingPL : breathingEN;
         final completedBreathing =
             progresState?.getCompletedCount(currentBreathing) ?? 0;
@@ -41,18 +31,6 @@ class ExcercisesView extends StatelessWidget {
             ? 0.0
             : completedBreathing / currentBreathing.length;
 
-        final vocalPL = [
-          'Mruczando (Humming)',
-          'Trill wargowy',
-          'Żucie dźwięku',
-          'Opadające westchnienia',
-        ];
-        final vocalEN = [
-          'Humming',
-          'Lip Trill',
-          'Sound Chewing',
-          'Descending Sighs',
-        ];
         final currentVocal = isPolish ? vocalPL : vocalEN;
         final completedVocal =
             progresState?.getCompletedCount(currentVocal) ?? 0;
@@ -60,18 +38,6 @@ class ExcercisesView extends StatelessWidget {
             ? 0.0
             : completedVocal / currentVocal.length;
 
-        final articulationPL = [
-          'Korkociąg',
-          'Gimnastyka języka',
-          'Przesadne samogłoski',
-          'Spółgłoskowe staccato',
-        ];
-        final articulationEN = [
-          'The Corkscrew',
-          'Tongue Gymnastics',
-          'Exaggerated Vowels',
-          'Consonant Staccato',
-        ];
         final currentArtic = isPolish ? articulationPL : articulationEN;
         final completedArtic =
             progresState?.getCompletedCount(currentArtic) ?? 0;
@@ -79,18 +45,6 @@ class ExcercisesView extends StatelessWidget {
             ? 0.0
             : completedArtic / currentArtic.length;
 
-        final relaxationPL = [
-          'Swobodne ziewanie',
-          'Masaż obręczy barkowej',
-          'Bezwładna żuchwa',
-          'Pozycja szmacianej lalki',
-        ];
-        final relaxationEN = [
-          'Free Yawning',
-          'Shoulder Girdle Massage',
-          'Loose Jaw',
-          'Ragdoll Position',
-        ];
         final currentRelax = isPolish ? relaxationPL : relaxationEN;
         final completedRelax =
             progresState?.getCompletedCount(currentRelax) ?? 0;
@@ -99,24 +53,7 @@ class ExcercisesView extends StatelessWidget {
             : completedRelax / currentRelax.length;
 
         return Scaffold(
-          appBar: AppBar(
-            title: Text(isPolish ? 'Ćwiczenia' : 'Excercises'),
-            actions: [
-              IconButton(
-                icon: CountryFlag.fromCountryCode(
-                  isPolish ? 'gb' : 'pl',
-                  theme: ImageTheme(width: 50, height: 25),
-                ),
-                onPressed: () {
-                  if (languageState?.locale.languageCode == 'pl') {
-                    languageState?.changeLanguage(Locale('en'));
-                  } else if (languageState?.locale.languageCode == 'en')
-                    languageState?.changeLanguage(Locale('pl'));
-                },
-                tooltip: isPolish ? 'Zmiana języka' : 'Change language',
-              ),
-            ],
-          ),
+          appBar: AppBarPhoniatrics(titlePL: "Ćwiczenia głosowe", titleENG: "Voice excersises", languageState: languageState),
           body: Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(

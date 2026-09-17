@@ -4,7 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/language_setting.dart';
-import 'package:http/http.dart' as http;
 import 'dart:convert';
 
 class AnalysisView extends StatefulWidget {
@@ -21,32 +20,6 @@ class _AnalysisViewState extends State<AnalysisView> {
   String path = "None";
   bool isReady = false;
 
-  Future<String> _fetchQuoteFromPython() async {
-      final url = Uri.parse('http://127.0.0.1:8080/quote');
-      final payload = {'path' : widget.recordingPath!};
-
-    try {
-      final response = await http.post(
-        url,
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(payload)
-      );
-
-      if (response.statusCode == 200) {
-        // Successful connection
-        final data = jsonDecode(response.body);
-        return data['result'];
-
-      } else {
-        // HTTP error
-        final error = jsonDecode(response.body)['error'];
-        return "Error: ${error['code']} - ${error['message']}";
-      }
-    } catch (e) {
-        return "Error: Connection refused by python server";
-    }
-  }
-
   Future <void> _initPlayer() async{
     playerController = PlayerController();
     await playerController.preparePlayer(path: widget.recordingPath!, shouldExtractWaveform: true);
@@ -59,9 +32,12 @@ class _AnalysisViewState extends State<AnalysisView> {
     _initPlayer();
   }
   
+  // TODO Nice chart to show the quality of voice => https://app.flchart.dev/#/gauge
+  
   @override
   Widget build(BuildContext context) {
     final isPolish = widget.languageState?.locale.languageCode == 'pl';
+    final path = widget.recordingPath!;
     return Scaffold(
       appBar: AppBarPhoniatrics(titlePL: "Badanie głosu", titleENG: "Voice test", languageState: widget.languageState),
       body: Container(
@@ -85,11 +61,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                 )),
               ElevatedButton(
                 onPressed: () async{
-                  final p = await _fetchQuoteFromPython();
                   await playerController.startPlayer();
-                  setState(() {
-                    path = p;
-                  });
                 }, 
                 child: Text(isPolish ? "Odtwórz" : "Play")),
                 Text("Path: $path")

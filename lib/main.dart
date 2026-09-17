@@ -10,16 +10,7 @@ import 'package:phoniatrics_app/views/voice_test/voice_checking_view.dart';
 import 'package:phoniatrics_app/views/voice_excersises/voice_excercises_view.dart';
 import 'package:phoniatrics_app/views/prevention/voice_pathology_prevention_view.dart';
 import 'package:phoniatrics_app/views/voice_test/voice_recording_view.dart';
-import 'package:serious_python/serious_python.dart';
 
-Future<void> _startPythonBackend() async {
-  try {
-    await SeriousPython.run();
-    print('Successfully started');
-  } catch (e, st) {
-    print('Failed to start: $e\n$st');
-  }
-}
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,7 +18,6 @@ void main() {
   final languageState = LanguageState();
   final progresState = ProgresState();
 
-  _startPythonBackend();
   runApp(
     AnimatedBuilder(
       animation: languageState,
@@ -42,7 +32,10 @@ void main() {
               languageState: languageState,
               progresState: progresState,
             ),
-            '/preventionRoute': (context) => const PreventionView(),
+            '/preventionRoute': (context) => PreventionView(
+              languageState: languageState,
+              progresState: progresState,
+            ),
 
             '/recordingRoute': (context) => RecordingView(),
                 

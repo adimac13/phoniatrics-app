@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:phoniatrics_app/utilities/language_setting.dart';
 
 class ProgresState extends ChangeNotifier {
   final Set<String> completedExcercises = {};
+  List<int> weekSummary = List.filled(7 , 0);
+
 
   bool isCompleted(String excerciseTitle) {
     return completedExcercises.contains(excerciseTitle);
@@ -9,6 +12,7 @@ class ProgresState extends ChangeNotifier {
 
   void markAsCompleted(String excerciseTitle) {
     completedExcercises.add(excerciseTitle);
+    weekSummary[getCurrentDay()] += 1;
     notifyListeners();
   }
 
@@ -20,5 +24,22 @@ class ProgresState extends ChangeNotifier {
       }
     }
     return count;
+  }
+
+  Set<String> getCompletedExcersises (){
+    return completedExcercises;
+  }
+
+  int getAllCompletedCount() {
+    return completedExcercises.length;
+  }
+
+  int getCurrentDay(){
+    // 0 - Monday, 1 - Tuesday ...
+    return DateTime.now().weekday - 1;
+  }
+
+  List<int> getWeekSummary(){
+    return weekSummary;
   }
 }
