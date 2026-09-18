@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phoniatrics_app/utilities/data_handle.dart';
 import 'package:phoniatrics_app/utilities/language_setting.dart';
 import 'package:phoniatrics_app/utilities/progres_state.dart';
 import 'package:phoniatrics_app/views/voice_excersises/articulation_excercises_view.dart';
@@ -12,11 +13,14 @@ import 'package:phoniatrics_app/views/prevention/voice_pathology_prevention_view
 import 'package:phoniatrics_app/views/voice_test/voice_recording_view.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
-void main() {
+void main() async{
   WidgetsFlutterBinding.ensureInitialized();
 
   final languageState = LanguageState();
   final progresState = ProgresState();
+
+  List<int> weekSummary = await readData();
+  progresState.weekSummary = weekSummary;
 
   initializeDateFormatting().then((_) => runApp(
     AnimatedBuilder(

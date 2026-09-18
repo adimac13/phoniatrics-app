@@ -54,7 +54,7 @@ class _CheckingViewState extends State<CheckingView> {
                   MaterialPageRoute(builder: (_) => CountdownView(languageState: widget.languageState,))
                 );
                 }, 
-                child: Text((isPolish ? 'Rozpocznij test.' : 'Start test.')))
+                child: Text((isPolish ? 'Rozpocznij test' : 'Start test')))
             ],
           )
         ))

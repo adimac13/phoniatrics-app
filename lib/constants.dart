@@ -3,53 +3,53 @@ const daysPL = ['Pn', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob', 'Nd'];
 const daysEN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 // Constants for voice excersises view
-final breathingPL = [
+const breathingPL = [
   'Oddychanie przeponowe',
   'Syczenie węża',
   'Staccato oddechowe',
   'Liczenie na wydechu',
 ];
 
-final breathingEN = [
+const breathingEN = [
   'Diaphragmatic Breathing',
   'Snake Hiss',
   'Breathing Staccato',
   'Counting on the Exhale',
 ];
 
-final vocalPL = [
+const vocalPL = [
   'Mruczando (Humming)',
   'Trill wargowy',
   'Żucie dźwięku',
   'Opadające westchnienia',
 ];
-final vocalEN = [
+const vocalEN = [
   'Humming',
   'Lip Trill',
   'Sound Chewing',
   'Descending Sighs',
 ];
 
-final articulationPL = [
+const articulationPL = [
   'Korkociąg',
   'Gimnastyka języka',
   'Przesadne samogłoski',
   'Spółgłoskowe staccato',
 ];
-final articulationEN = [
+const articulationEN = [
   'The Corkscrew',
   'Tongue Gymnastics',
   'Exaggerated Vowels',
   'Consonant Staccato',
 ];
 
-final relaxationPL = [
+const relaxationPL = [
   'Swobodne ziewanie',
   'Masaż obręczy barkowej',
   'Bezwładna żuchwa',
   'Pozycja szmacianej lalki',
 ];
-final relaxationEN = [
+const relaxationEN = [
   'Free Yawning',
   'Shoulder Girdle Massage',
   'Loose Jaw',

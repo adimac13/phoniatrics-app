@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phoniatrics_app/utilities/data_handle.dart';
 import 'package:phoniatrics_app/utilities/language_setting.dart';
 
 class ProgresState extends ChangeNotifier {
@@ -13,6 +14,9 @@ class ProgresState extends ChangeNotifier {
   void markAsCompleted(String excerciseTitle) {
     completedExcercises.add(excerciseTitle);
     weekSummary[getCurrentDay()] += 1;
+    // TODO The stringWeekSummary needs to be reseted every week
+    List <String> stringWeekSummary = getStringWeekSummary();
+    saveData('weekSummary', stringWeekSummary);
     notifyListeners();
   }
 
@@ -42,4 +46,14 @@ class ProgresState extends ChangeNotifier {
   List<int> getWeekSummary(){
     return weekSummary;
   }
+
+  List<String> getStringWeekSummary(){
+    // for proper data saving
+    List<String> list = [];
+    for (int el in weekSummary){
+      list.add(el.toString());
+    }
+    return list;
+  }
+
 }
