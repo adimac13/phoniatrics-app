@@ -10,7 +10,7 @@ import 'package:phoniatrics_app/views/voice_test/voice_checking_view.dart';
 import 'package:phoniatrics_app/views/voice_excersises/voice_excercises_view.dart';
 import 'package:phoniatrics_app/views/prevention/voice_pathology_prevention_view.dart';
 import 'package:phoniatrics_app/views/voice_test/voice_recording_view.dart';
-
+import 'package:intl/date_symbol_data_local.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,7 +18,7 @@ void main() {
   final languageState = LanguageState();
   final progresState = ProgresState();
 
-  runApp(
+  initializeDateFormatting().then((_) => runApp(
     AnimatedBuilder(
       animation: languageState,
       builder: (context, _) {
@@ -60,5 +60,5 @@ void main() {
         );
       },
     ),
-  );
+  ));
 }
