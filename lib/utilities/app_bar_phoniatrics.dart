@@ -1,6 +1,6 @@
 import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
-import 'package:phoniatrics_app/utilities/language_setting.dart';
+import 'package:phoniatrics_app/utilities/language_state.dart';
 
 class AppBarPhoniatrics extends StatelessWidget implements PreferredSizeWidget{
   final String titlePL, titleENG;

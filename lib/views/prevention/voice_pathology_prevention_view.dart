@@ -3,14 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/constants.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
-import 'package:phoniatrics_app/utilities/language_setting.dart';
+import 'package:phoniatrics_app/utilities/language_state.dart';
+import 'package:phoniatrics_app/utilities/notification_service.dart';
 import 'package:phoniatrics_app/utilities/progres_state.dart';
+import 'package:phoniatrics_app/utilities/text_style.dart';
+import 'package:phoniatrics_app/views/prevention/prevention_widgets.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class PreventionView extends StatefulWidget {
-  final LanguageState? languageState;
-  final ProgresState? progresState;
-  const PreventionView({super.key, this.languageState, this.progresState});
+  final LanguageState languageState;
+  final ProgresState progresState;
+  const PreventionView({super.key, required this.languageState, required this.progresState});
 
   @override
   State<PreventionView> createState() => _PreventionViewState();
@@ -26,7 +29,7 @@ class _PreventionViewState extends State<PreventionView> {
 
     // addPostFrameCallback -> one-time callback to execute immediately after the first frame is rendered
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _targetValues = widget.progresState!.getWeekSummary();
+      _targetValues = widget.progresState.getWeekSummary();
       if (mounted) {
         // to see if the widget is still in the widget  tree
         setState(() {
@@ -41,7 +44,7 @@ class _PreventionViewState extends State<PreventionView> {
 
   @override
   Widget build(BuildContext context) {
-    final isPolish = widget.languageState?.locale.languageCode == 'pl';
+    final isPolish = widget.languageState.locale.languageCode == 'pl';
     final days = isPolish ? daysPL : daysEN;
 
     // TODO For now it is hardcoded here. Later it will be loaded from Voice Test module
@@ -75,6 +78,9 @@ class _PreventionViewState extends State<PreventionView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                TitleText(textPL: "Powiadomienia", textENG: "Notifications", isPolish: isPolish),
+                NotificationSettingsTile(isPolish: isPolish),
+                const SizedBox(height: 16),
                 Text(
                   isPolish ? 'Podsumowanie' : 'Summary',
                   style: GoogleFonts.poppins(                  
@@ -175,7 +181,7 @@ class _PreventionViewState extends State<PreventionView> {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: TableCalendar(
-                    locale: widget.languageState!.locale.languageCode,
+                    locale: widget.languageState.locale.languageCode,
                     firstDay: _normalizeDate(today.subtract(const Duration(days: 365))),
                     lastDay: _normalizeDate(today),
                     focusedDay: _normalizeDate(today),

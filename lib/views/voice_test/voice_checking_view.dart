@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
-import 'package:phoniatrics_app/utilities/language_setting.dart';
+import 'package:phoniatrics_app/utilities/language_state.dart';
 import 'package:phoniatrics_app/views/voice_test/countdown_view.dart';
 
 class CheckingView extends StatefulWidget {

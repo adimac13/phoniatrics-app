@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/utilities/data_handle.dart';
-import 'package:phoniatrics_app/utilities/language_setting.dart';
+import 'package:phoniatrics_app/utilities/language_state.dart';
 
 class ProgresState extends ChangeNotifier {
   final Set<String> completedExcercises = {};

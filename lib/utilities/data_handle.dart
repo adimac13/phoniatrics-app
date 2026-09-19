@@ -21,8 +21,10 @@ Future<dynamic> readData() async{
   } else {
     weekSummary = List.filled(7, 0);
   }
-  
-  return (weekSummary);
+
+  dynamic notificationsEnabled = prefs.getBool('notificationsEnabled') ?? false;
+
+  return (weekSummary, notificationsEnabled);
 }
 
 List <int> convert2ListInt (List <String> l1){
