@@ -43,3 +43,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+/llm_server/qdrant/qdrant_storage/
+/llm_server/python/.venv/
+/llm_server/python/src/__pycache__
+/llm_server/resources/

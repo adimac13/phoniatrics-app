@@ -57,6 +57,11 @@ class HomeMenuView extends StatelessWidget {
                         icon: Icons.health_and_safety,
                         routeName: '/preventionRoute',
                       ),
+                      MenuTile(
+                        title: isPolish ? 'Czat' : 'Chat',
+                        icon: Icons.question_answer_outlined,
+                        routeName: '/chatRoute',
+                      )
                     ],
                   ),
                 ),

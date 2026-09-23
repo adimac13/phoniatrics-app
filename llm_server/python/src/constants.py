@@ -1,0 +1,10 @@
+CHUNK_SIZE = 500
+COLLECTION_NAME = "resources"
+TOP_K = 5
+QDRANT_URL = "http://localhost:6333"
+EMBED_MODEL = "nomic-embed-text"
+EMBED_DIM = 768
+CHUNK_OVERLAP = 50
+LLM_MODEL = ""
+EMBED_MODEL = "nomic-embed-text"
+CHAT_MODEL = "qwen3.5:9b"
