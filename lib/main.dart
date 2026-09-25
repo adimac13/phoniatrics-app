@@ -3,6 +3,7 @@ import 'package:phoniatrics_app/utilities/data_handle.dart';
 import 'package:phoniatrics_app/utilities/language_state.dart';
 import 'package:phoniatrics_app/utilities/notification_service.dart';
 import 'package:phoniatrics_app/utilities/progres_state.dart';
+import 'package:phoniatrics_app/views/chat/chat_view.dart';
 import 'package:phoniatrics_app/views/voice_excersises/articulation_excercises_view.dart';
 import 'package:phoniatrics_app/views/voice_excersises/breathing_excercise_view.dart';
 import 'package:phoniatrics_app/views/home_page_view.dart';
@@ -64,6 +65,9 @@ void main() async{
               languageState: languageState,
               progresState: progresState,
             ),
+            '/chatRoute' : (context) => ChatView(
+              languageState: languageState,
+            )
           },
         );
       },
