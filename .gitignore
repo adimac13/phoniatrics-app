@@ -48,3 +48,4 @@ app.*.map.json
 /llm_server/python/.venv/
 /llm_server/python/src/__pycache__
 /llm_server/resources/
+.env

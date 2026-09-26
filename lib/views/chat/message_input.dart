@@ -4,8 +4,9 @@ class MessageInput extends StatefulWidget {
   final TextEditingController controller;
   final VoidCallback onSendMessage;
   final bool isPolish;
+  final bool isActive;
 
-  const MessageInput({super.key, required this.controller, required this.onSendMessage, required this.isPolish});
+  const MessageInput({super.key, required this.controller, required this.onSendMessage, required this.isPolish, required this.isActive});
 
   @override
   State<MessageInput> createState() => _MessageInputState();
@@ -40,10 +41,10 @@ class _MessageInputState extends State<MessageInput> {
         color: Colors.grey[200],
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.5),
+            color: const Color.fromARGB(255, 233, 58, 58),
             spreadRadius: 1,
-            blurRadius: 3,
-            offset: const Offset(0, -2),
+            blurRadius: 5,
+            offset: const Offset(0, -3),
           ),
         ],
       ),
@@ -53,10 +54,11 @@ class _MessageInputState extends State<MessageInput> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: const Color.fromARGB(255, 244, 190, 190),
                 borderRadius: BorderRadius.circular(24),
               ),
               child: TextField(
+                enabled: widget.isActive,
                 controller: widget.controller,
                 decoration: InputDecoration(
                   hintText: widget.isPolish ? 'Napisz wiadomość' : 'Type a message',
@@ -75,7 +77,7 @@ class _MessageInputState extends State<MessageInput> {
               height: 48,
               child: Container(
                 decoration: BoxDecoration(
-                  color: _hasText ? Colors.blue : Colors.grey,
+                  color: _hasText ? const Color.fromARGB(255, 237, 59, 59) : const Color.fromARGB(255, 168, 86, 86),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(

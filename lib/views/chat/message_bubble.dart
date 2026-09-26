@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/views/chat/message.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class MessageBubble extends StatefulWidget {
   final Message message;
@@ -11,22 +12,6 @@ class MessageBubble extends StatefulWidget {
 }
 
 class _MessageBubbleState extends State<MessageBubble> with SingleTickerProviderStateMixin {
-  late AnimationController _reactionController;
-
-  @override
-  void initState() {
-    super.initState();
-    _reactionController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 300),
-    );
-  }
-
-  @override
-  void dispose() {
-    _reactionController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -78,8 +63,10 @@ class _MessageBubbleState extends State<MessageBubble> with SingleTickerProvider
   Widget _buildMessageContent() {
     return Text(
       widget.message.text,
-      style: TextStyle(
-        color: widget.message.isMe ? Colors.white : Colors.black,
+      style: GoogleFonts.poppins(                  
+            fontWeight: FontWeight.w400,
+            fontSize: 14,
+            color: widget.message.isMe ? Colors.white : Colors.black,
       ),
     );
   }

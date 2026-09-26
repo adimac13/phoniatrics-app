@@ -1,6 +1,7 @@
-import 'dart:math' as math;
-
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:phoniatrics_app/utilities/language_state.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/views/chat/message.dart';
@@ -23,9 +24,10 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
 
   List<Message> _messages = [];
   bool _isTyping = false;
-  bool _isOnline = true;
   late AnimationController _typingController;
-  late AnimationController _onlineStatusController;
+
+  late final String _baseURL;
+  String _response = "";
 
   @override
   void initState() {
@@ -35,11 +37,7 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
       vsync: this, 
       duration: const Duration(milliseconds: 500)
     )..repeat();
-
-    _onlineStatusController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 800)
-    )..repeat(reverse: true);
+    
 
     WidgetsBinding.instance.addPostFrameCallback((_){
       _loadInitialMessages();
@@ -51,17 +49,15 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
     _messageController.dispose();
     _scrollController.dispose();
     _typingController.dispose();
-    _onlineStatusController.dispose();
     super.dispose();
-
   }
 
-  void _loadInitialMessages() {
-    final initialMessages = [
-      Message(id: '1', text: 'Hello!', isMe: true, timestamp: DateTime.now().subtract(Duration(minutes: 5))),
-      Message(id: '2', text: 'Hi there!', isMe: false, timestamp: DateTime.now().subtract(Duration(minutes: 4))),
-    ];
+  void _loadInitialMessages() async {
+    final isPolish = widget.languageState.locale.languageCode == 'pl';
 
+    final initialMessages = [
+      Message(id: '1', text: isPolish ? 'Cześć! Jak mogę Ci pomóc?' : 'Hi! How can I help you?', isMe: false),
+    ];
     setState(() {
       _messages = initialMessages;
     });
@@ -73,6 +69,9 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
         }
       });
     }
+
+    await dotenv.load();
+    _baseURL = dotenv.env['ngrokURL'] ?? _baseURL;
   }
 
   void _sendMessage(){
@@ -81,13 +80,12 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
     final message = Message(
       id: DateTime.now().millisecondsSinceEpoch.toString(), // for easier representation
       text: _messageController.text.trim(),
-      isMe: true,
-      timestamp: DateTime.now(),
+      isMe: true
     );
 
     setState(() {
       _messages.add(message);
-      _messageController.clear();
+      // _messageController.clear();
     });
 
     if (_listKey.currentState != null) {
@@ -99,37 +97,55 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
     _simulateTypingResponse();
   }
 
-  void _simulateTypingResponse() {
+  void _simulateTypingResponse() async {
     setState(() {
       _isTyping = true;
+      _response = "";
     });
 
-    Future.delayed(Duration(milliseconds: 2000), (){
-      if (mounted) {
-        final responses = [
-          'Thanks!',
-          'Got it!',
-          'Understood!',
-        ];
+    final prompt = _messageController.text.trim();
+    _messageController.clear();
 
-        final response = Message(
-          id: DateTime.now().millisecondsSinceEpoch.toString(),
-          text: responses[math.Random().nextInt(responses.length)],
-          isMe: false,
-          timestamp: DateTime.now(),
-        );
 
+    try{
+      final url = Uri.parse("$_baseURL/chat");
+      final response = await http.post(
+        url,
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'prompt': prompt}),
+      ).timeout(const Duration(seconds: 30));
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
         setState(() {
-          _messages.add(response);
-          _isTyping = false;
+          _response = data['response'] ?? 'Error: Empty response';
         });
-
-        if (_listKey.currentState != null) {
-          _listKey.currentState?.insertItem(_messages.length - 1);
-        }
+      } else {
+        setState(() {
+          _response = "Server error: ${response.statusCode}";
+        });
       }
+
+    } catch (e) {
+      setState(() {
+        _response = "Error: $e";
+      });
+    }
+
+    final message = Message(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      text: _response,
+      isMe: false,
+    );
+
+    setState(() {
+      _messages.add(message);
+      _isTyping = false;
     });
 
+    if (_listKey.currentState != null) {
+      _listKey.currentState?.insertItem(_messages.length - 1);
+    }
   }
 
   void _scrollToBottom() {
@@ -192,6 +208,7 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
               controller: _messageController,
               onSendMessage: _sendMessage,
               isPolish: isPolish,
+              isActive: !_isTyping,
             ),
           ]
         )
