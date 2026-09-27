@@ -4,7 +4,8 @@ import 'package:google_fonts/google_fonts.dart';
 class TitleText extends StatelessWidget {
   final String textPL, textENG;
   final bool isPolish;
-  const TitleText({super.key, required this.textPL, required this.textENG, required this.isPolish});
+  final Color color;
+  const TitleText({super.key, required this.textPL, required this.textENG, required this.isPolish, this.color = Colors.black});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +14,8 @@ class TitleText extends StatelessWidget {
           isPolish ? textPL : textENG,
           style: GoogleFonts.poppins(                  
             fontWeight: FontWeight.w600,
-            fontSize: 20
+            fontSize: 20,
+            color: color,
           ),
         );
   }
@@ -22,7 +24,8 @@ class TitleText extends StatelessWidget {
 class Heading1Text extends StatelessWidget {
   final String textPL, textENG;
   final bool isPolish;
-  const Heading1Text({super.key, required this.textPL, required this.textENG, required this.isPolish});
+  final Color color;
+  const Heading1Text({super.key, required this.textPL, required this.textENG, required this.isPolish, this.color = Colors.black});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +34,8 @@ class Heading1Text extends StatelessWidget {
           isPolish ? textPL : textENG,
           style: GoogleFonts.poppins(                  
             fontWeight: FontWeight.w500,
-            fontSize: 15
+            fontSize: 18,
+            color: color,
           ),
         );
   }
@@ -40,7 +44,8 @@ class Heading1Text extends StatelessWidget {
 class Heading2Text extends StatelessWidget {
   final String textPL, textENG;
   final bool isPolish;
-  const Heading2Text({super.key, required this.textPL, required this.textENG, required this.isPolish});
+  final Color color;
+  const Heading2Text({super.key, required this.textPL, required this.textENG, required this.isPolish, this.color = Colors.black});
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +54,48 @@ class Heading2Text extends StatelessWidget {
           isPolish ? textPL : textENG,
           style: GoogleFonts.poppins(                  
             fontWeight: FontWeight.w400,
-            fontSize: 14
+            fontSize: 14,
+            color: color,
+          ),
+        );
+  }
+}
+
+class MainText extends StatelessWidget {
+  final String textPL, textENG;
+  final bool isPolish;
+  final Color color;
+  const MainText({super.key, required this.textPL, required this.textENG, required this.isPolish, this.color = Colors.black});
+
+  @override
+  Widget build(BuildContext context) {
+      return 
+        Text(
+          isPolish ? textPL : textENG,
+          style: GoogleFonts.poppins(                  
+            fontWeight: FontWeight.w600,
+            fontSize: 40,
+            color: color,
+          ),
+        );
+  }
+}
+
+class TileText extends StatelessWidget {
+  final String textPL, textENG;
+  final bool isPolish;
+  final Color color;
+  const TileText({super.key, required this.textPL, required this.textENG, required this.isPolish, this.color = Colors.black});
+
+  @override
+  Widget build(BuildContext context) {
+      return 
+        Text(
+          isPolish ? textPL : textENG,
+          style: GoogleFonts.poppins(                  
+            fontWeight: FontWeight.w600,
+            fontSize: 15,
+            color: color,
           ),
         );
   }

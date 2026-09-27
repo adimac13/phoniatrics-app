@@ -89,12 +89,10 @@ class _PreventionViewState extends State<PreventionView> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                Text(
-                  isPolish ? 'Ilość zrealizowanych ćwiczeń w ostatnim tygodniu' : 'Number of exercises completed last week',
-                  style: GoogleFonts.poppins(                  
-                    fontWeight: FontWeight.w300,
-                    fontSize: 14
-                  ),
+                Heading2Text(
+                  textPL: 'Ilość zrealizowanych ćwiczeń w ostatnim tygodniu',
+                  textENG: 'Number of exercises completed last week',
+                  isPolish: isPolish,
                 ),
                 const SizedBox(height: 10),
                 Container(
@@ -168,12 +166,11 @@ class _PreventionViewState extends State<PreventionView> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                Text(               
-                  isPolish ? 'Jakość głosu' : 'Voice Quality',
-                  style: GoogleFonts.poppins(                  
-                    fontWeight: FontWeight.w300,
-                    fontSize: 14)
-                  ),
+                Heading2Text(
+                  textPL: 'Jakość głosu',
+                  textENG: 'Voice Quality',
+                  isPolish: isPolish,
+                ),
                 const SizedBox(height: 10),
                 Container(padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
@@ -196,10 +193,10 @@ class _PreventionViewState extends State<PreventionView> {
                       if (value == null) return null;
                       final Color containterColor;
                       
-                      if (value <= 25) containterColor = Colors.redAccent;
-                      else if (value <= 50) containterColor = Colors.orangeAccent;
-                      else if (value <= 75) containterColor = Colors.lightGreen;
-                      else containterColor = Colors.green;
+                      if (value <= 25) {containterColor = Colors.redAccent;}
+                      else if (value <= 50) {containterColor = Colors.orangeAccent;}
+                      else if (value <= 75) {containterColor = Colors.lightGreen;}
+                      else {containterColor = Colors.green;}
 
                       return Container(
                           padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),

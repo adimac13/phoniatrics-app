@@ -2,6 +2,7 @@ import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:phoniatrics_app/utilities/language_state.dart';
+import 'package:phoniatrics_app/utilities/text_style.dart';
 import 'package:phoniatrics_app/views/voice_test/voice_analysis.dart';
 
 
@@ -68,6 +69,7 @@ class _RecordingViewState extends State<RecordingView> {
 
   @override
   Widget build(BuildContext context) {
+    final isPolish = widget.languageState?.locale.languageCode == 'pl';
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -81,13 +83,11 @@ class _RecordingViewState extends State<RecordingView> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text(
-                'Recording...',
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.red,
-                ),
+              TitleText(
+                textPL: 'Nagrywanie...',
+                textENG: 'Recording...',
+                isPolish: isPolish,
+                color: Colors.red,
               ),
               const SizedBox(height: 24),
               AudioWaveforms(
@@ -108,9 +108,22 @@ class _RecordingViewState extends State<RecordingView> {
               ),
               const SizedBox(height: 30),
               ElevatedButton(
-                onPressed: _stopRecording,
-                child: const Text('Stop recording'),
-              ),
+                  onPressed: _stopRecording,
+
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color.fromARGB(255, 219, 125, 125),
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: TitleText(textPL: 'Zatrzymaj nagrywanie', textENG: 'Stop recording', isPolish: isPolish, color: Colors.white),
+                  ),
+                
+                ),
             ],
           ),
         ),

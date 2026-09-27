@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/utilities/language_state.dart';
+import 'package:phoniatrics_app/utilities/text_style.dart';
 import 'package:phoniatrics_app/views/voice_test/voice_recording_view.dart';
 
 class CountdownView extends StatefulWidget {
@@ -53,21 +54,21 @@ class _CountdownViewState extends State<CountdownView> {
           crossAxisAlignment: CrossAxisAlignment.center,
           spacing: 20,
           children: [
-                    Text(
-                      isPolish? "Przygotuj się!" : "Get ready!",
-                      style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 15,
-                    )),
+                    TitleText(
+                      textPL: "Przygotuj się!",
+                      textENG: "Get ready!",
+                      isPolish: isPolish,
+                      color: Colors.black,
+                    ),
+
                     Text(seconds.toString(), style: GoogleFonts.poppins(
-                    color: Colors.red,
-                    fontSize: 80.0,
-                    fontWeight: FontWeight.w600,
+                      color: Colors.red,
+                      fontSize: 80.0,
+                      fontWeight: FontWeight.w600,
                   ),
                 )
           ],
          )
-         
          
         )
       )

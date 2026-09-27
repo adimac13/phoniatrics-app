@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/language_state.dart';
 import 'package:phoniatrics_app/utilities/menu_title.dart';
+import 'package:phoniatrics_app/utilities/text_style.dart';
 
 class HomeMenuView extends StatelessWidget {
   final LanguageState? languageState;
@@ -25,13 +26,11 @@ class HomeMenuView extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
-                Text(
-                  isPolish ? 'Na co masz ochotę?' : 'What do you want to do?',
-                  style: GoogleFonts.poppins(
-                    color: Colors.red,
-                    fontSize: 40.0,
-                    fontWeight: FontWeight.w600,
-                  ),
+                MainText(
+                  textPL: 'Na co masz ochotę?',
+                  textENG: 'What do you want to do?',
+                  isPolish: isPolish,
+                  color: Colors.red,
                 ),
                 const SizedBox(height: 20),
                 Expanded(

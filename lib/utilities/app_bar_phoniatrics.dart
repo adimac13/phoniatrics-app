@@ -1,12 +1,14 @@
 import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/utilities/language_state.dart';
+import 'package:phoniatrics_app/utilities/text_style.dart';
 
 class AppBarPhoniatrics extends StatelessWidget implements PreferredSizeWidget{
   final String titlePL, titleENG;
   final LanguageState? languageState;
 
   const AppBarPhoniatrics({
+    super.key,
     required this.titlePL,
     required this.titleENG,
     required this.languageState,
@@ -17,7 +19,12 @@ class AppBarPhoniatrics extends StatelessWidget implements PreferredSizeWidget{
     final isPolish = languageState?.locale.languageCode == 'pl';
 
     return AppBar(
-        title: isPolish ? Text(titlePL) : Text(titleENG),
+        title: TitleText(
+          textPL: titlePL,
+          textENG: titleENG,
+          isPolish: isPolish,
+          color: Colors.white,
+        ),
         actions: [
           IconButton(
             icon: CountryFlag.fromCountryCode(
@@ -27,8 +34,10 @@ class AppBarPhoniatrics extends StatelessWidget implements PreferredSizeWidget{
             onPressed: () {
               if (languageState?.locale.languageCode == 'pl') {
                 languageState?.changeLanguage(Locale('en'));
-              } else if (languageState?.locale.languageCode == 'en')
+              } else if (languageState?.locale.languageCode == 'en'){
                 languageState?.changeLanguage(Locale('pl'));
+              }
+                
             },
             tooltip: isPolish ? 'Zmiana języka' : 'Change language',
           ),

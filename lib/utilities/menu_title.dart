@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:phoniatrics_app/utilities/text_style.dart';
 
 class MenuTile extends StatelessWidget {
   final String title;
   final IconData icon;
   final String routeName;
   const MenuTile({
+    super.key,
     required this.title,
     required this.icon,
     required this.routeName,
@@ -28,13 +29,10 @@ class MenuTile extends StatelessWidget {
             children: [
               Icon(icon, size: 40, color: Theme.of(context).primaryColor),
               const SizedBox(height: 10),
-              Text(
-                title,
-                textAlign: TextAlign.center,
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 15,
-                ),
+              TileText(
+                textPL: title,
+                textENG: title,
+                isPolish: true,
               ),
             ],
           ),
