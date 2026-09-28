@@ -1,9 +1,7 @@
 import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
-import 'dart:convert';
 
 import 'package:phoniatrics_app/utilities/language_state.dart';
 

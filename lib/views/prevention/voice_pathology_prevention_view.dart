@@ -1,10 +1,8 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/constants.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/language_state.dart';
-import 'package:phoniatrics_app/utilities/notification_service.dart';
 import 'package:phoniatrics_app/utilities/progres_state.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
 import 'package:phoniatrics_app/views/prevention/prevention_widgets.dart';
@@ -81,13 +79,7 @@ class _PreventionViewState extends State<PreventionView> {
                 TitleText(textPL: "Powiadomienia", textENG: "Notifications", isPolish: isPolish),
                 NotificationSettingsTile(isPolish: isPolish),
                 const SizedBox(height: 16),
-                Text(
-                  isPolish ? 'Podsumowanie' : 'Summary',
-                  style: GoogleFonts.poppins(                  
-                    fontWeight: FontWeight.w600,
-                    fontSize: 20
-                  ),
-                ),
+                TitleText(textPL: "Podsumowanie", textENG: "Summary", isPolish: isPolish),
                 const SizedBox(height: 16),
                 Heading2Text(
                   textPL: 'Ilość zrealizowanych ćwiczeń w ostatnim tygodniu',
@@ -135,10 +127,7 @@ class _PreventionViewState extends State<PreventionView> {
                               reservedSize: 30,
                               getTitlesWidget: (value, meta) {
                                 final i = value.toInt();
-                                return Text(
-                                  days[i],
-                                  style: GoogleFonts.poppins(fontSize: 12),
-                                );
+                                return Heading2Text(textPL: days[i], textENG: days[i], isPolish: isPolish);
                               },
                             ),
                           ),
@@ -204,13 +193,7 @@ class _PreventionViewState extends State<PreventionView> {
                             color: containterColor,
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: Text(
-                            '$value',
-                            style: GoogleFonts.poppins(     
-                              color: Colors.white,             
-                              fontWeight: FontWeight.w500,
-                              fontSize: 11)
-                          ),
+                          child: Heading3Text(textPL: '$value', textENG: '$value', isPolish: isPolish),
                         );
                       },
                     ),  

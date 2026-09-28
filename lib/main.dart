@@ -22,7 +22,7 @@ void main() async{
   final languageState = LanguageState();
   final progresState = ProgresState();
   
-
+  // Data read
   final (weekSummary, notificationsEnabled) = await readData();
   progresState.weekSummary = weekSummary;
   NotificationService().notificationsEnabled = notificationsEnabled;

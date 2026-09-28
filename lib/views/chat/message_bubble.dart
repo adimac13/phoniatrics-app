@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:phoniatrics_app/utilities/text_style.dart';
 import 'package:phoniatrics_app/views/chat/message.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class MessageBubble extends StatefulWidget {
   final Message message;
@@ -61,13 +61,10 @@ class _MessageBubbleState extends State<MessageBubble> with SingleTickerProvider
   }
 
   Widget _buildMessageContent() {
-    return Text(
-      widget.message.text,
-      style: GoogleFonts.poppins(                  
-            fontWeight: FontWeight.w400,
-            fontSize: 14,
-            color: widget.message.isMe ? Colors.white : Colors.black,
-      ),
-    );
+    return Heading2Text(
+      textPL: widget.message.text, 
+      textENG: widget.message.text, 
+      isPolish: true,
+      color: widget.message.isMe ? Colors.white : Colors.black);
   }
 }

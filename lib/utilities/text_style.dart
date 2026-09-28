@@ -61,6 +61,26 @@ class Heading2Text extends StatelessWidget {
   }
 }
 
+class Heading3Text extends StatelessWidget {
+  final String textPL, textENG;
+  final bool isPolish;
+  final Color color;
+  const Heading3Text({super.key, required this.textPL, required this.textENG, required this.isPolish, this.color = Colors.black});
+
+  @override
+  Widget build(BuildContext context) {
+      return 
+        Text(
+          isPolish ? textPL : textENG,
+          style: GoogleFonts.poppins(                  
+            fontWeight: FontWeight.w500,
+            fontSize: 12,
+            color: color,
+          ),
+        );
+  }
+}
+
 class MainText extends StatelessWidget {
   final String textPL, textENG;
   final bool isPolish;
