@@ -1,33 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:phoniatrics_app/utilities/exercise.dart';
 import 'package:phoniatrics_app/utilities/language_state.dart';
 import 'package:phoniatrics_app/utilities/progres_state.dart';
 import 'package:phoniatrics_app/views/voice_excersises/universal_excercises_view.dart';
 
 class Excercisesv2Tile extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final String time;
-  final IconData icon;
-  final String instruction;
-  final String video;
+  final Exercise exercise;
   final LanguageState? languageState;
   final ProgresState? progresState;
 
   const Excercisesv2Tile({
     super.key,
-    required this.title,
-    required this.subtitle,
-    required this.time,
-    required this.icon,
-    required this.instruction,
-    required this.video,
+    required this.exercise,
     required this.languageState,
     required this.progresState,
   });
 
   @override
   Widget build(BuildContext context) {
+    final isPolish = languageState?.locale.languageCode == 'pl';
+
     return Material(
       color: Colors.white,
       borderRadius: BorderRadius.circular(20),
@@ -38,11 +31,7 @@ class Excercisesv2Tile extends StatelessWidget {
             context,
             MaterialPageRoute(
               builder: (context) => UniversalExcercisesView(
-                title: title,
-                subtitle: subtitle,
-                time: time,
-                instruction: instruction,
-                video: video,
+                exercise: exercise,
                 languageState: languageState,
                 progresState: progresState,
               ),
@@ -59,7 +48,7 @@ class Excercisesv2Tile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      title,
+                      exercise.title(isPolish),
                       style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
                         fontSize: 16,
@@ -68,7 +57,7 @@ class Excercisesv2Tile extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      subtitle,
+                      exercise.subtitle(isPolish),
                       style: GoogleFonts.poppins(
                         fontSize: 12,
                         color: Colors.grey.shade600,
@@ -76,7 +65,7 @@ class Excercisesv2Tile extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      time,
+                      exercise.time,
                       style: GoogleFonts.poppins(
                         fontSize: 10,
                         color: Colors.grey.shade600,
@@ -87,7 +76,7 @@ class Excercisesv2Tile extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Icon(icon, size: 29, color: Colors.blue.shade700),
+              Icon(Icons.arrow_forward_ios, size: 29, color: Colors.blue.shade700),
             ],
           ),
         ),
