@@ -23,8 +23,10 @@ void main() async{
   final progresState = ProgresState();
   
   // Data read
-  final (weekSummary, notificationsEnabled) = await readData();
+  final (weekSummary, completedExcercises, notificationsEnabled, lastResetDate) = await readData();
   progresState.weekSummary = weekSummary;
+  progresState.completedExcercises = completedExcercises;
+  progresState.lastResetDate = lastResetDate;
   NotificationService().notificationsEnabled = notificationsEnabled;
 
   initializeDateFormatting().then((_) => runApp(

@@ -27,6 +27,7 @@ class _PreventionViewState extends State<PreventionView> {
 
     // addPostFrameCallback -> one-time callback to execute immediately after the first frame is rendered
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.progresState.resetStatistics();
       _targetValues = widget.progresState.getWeekSummary();
       if (mounted) {
         // to see if the widget is still in the widget  tree

@@ -22,17 +22,24 @@ Future<dynamic> readData() async{
     weekSummary = List.filled(7, 0);
   }
 
+  
+  dynamic completedExcercises = prefs.getStringList('completedExcercises');
+  if (completedExcercises != null) {
+    completedExcercises = convert2ListInt(completedExcercises).toSet();
+  } else {
+    completedExcercises = <int>{};
+  }
+
   dynamic notificationsEnabled = prefs.getBool('notificationsEnabled') ?? false;
 
-  return (weekSummary, notificationsEnabled);
+  dynamic lastResetDate = prefs.getString('lastResetDate');
+  if (lastResetDate != null) {
+    lastResetDate = DateTime.parse(lastResetDate);
+  }
+
+  return (weekSummary, completedExcercises, notificationsEnabled, lastResetDate);
 }
 
 List <int> convert2ListInt (List <String> l1){
-  List <int> l2 = [];
-
-  for (String el in l1){
-    l2.add(int.parse(el));
-  }
-
-  return l2;
+  return l1.map((e) => int.parse(e)).toList();
 }

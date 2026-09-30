@@ -17,39 +17,37 @@ class ExcercisesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    progresState?.resetStatistics();
+    
     return AnimatedBuilder(
       animation: Listenable.merge([languageState, progresState]),
       builder: (context, child) {
         final isPolish = languageState?.locale.languageCode == 'pl';
 
         // Getting names of the excersises in current language
-        final currentBreathing = isPolish ? breathingPL : breathingEN;
         final completedBreathing =
-            progresState?.getCompletedCount(currentBreathing) ?? 0;
-        final valBreathing = currentBreathing.isEmpty
+            progresState?.getCompletedCount(breathingExercises) ?? 0;
+        final valBreathing = breathingExercises.isEmpty
             ? 0.0
-            : completedBreathing / currentBreathing.length;
+            : completedBreathing / breathingExercises.length;
 
-        final currentVocal = isPolish ? vocalPL : vocalEN;
         final completedVocal =
-            progresState?.getCompletedCount(currentVocal) ?? 0;
-        final valVocal = currentVocal.isEmpty
+            progresState?.getCompletedCount(vocalExercises) ?? 0;
+        final valVocal = vocalExercises.isEmpty
             ? 0.0
-            : completedVocal / currentVocal.length;
+            : completedVocal / vocalExercises.length;
 
-        final currentArtic = isPolish ? articulationPL : articulationEN;
         final completedArtic =
-            progresState?.getCompletedCount(currentArtic) ?? 0;
-        final valArtic = currentArtic.isEmpty
+            progresState?.getCompletedCount(articulationExercises) ?? 0;
+        final valArtic = articulationExercises.isEmpty
             ? 0.0
-            : completedArtic / currentArtic.length;
+            : completedArtic / articulationExercises.length;
 
-        final currentRelax = isPolish ? relaxationPL : relaxationEN;
         final completedRelax =
-            progresState?.getCompletedCount(currentRelax) ?? 0;
-        final valRelax = currentRelax.isEmpty
+            progresState?.getCompletedCount(relaxationExercises) ?? 0;
+        final valRelax = relaxationExercises.isEmpty
             ? 0.0
-            : completedRelax / currentRelax.length;
+            : completedRelax / relaxationExercises.length;
 
         return Scaffold(
           appBar: AppBarPhoniatrics(titlePL: "Ćwiczenia głosowe", titleENG: "Voice excersises", languageState: languageState),
@@ -87,8 +85,8 @@ class ExcercisesView extends StatelessWidget {
                                 ? 'Popraw kontrolę oddechu'
                                 : 'Improve breath control',
                             progressText: isPolish
-                                ? '$completedBreathing z ${currentBreathing.length} ćwiczeń ukończonych'
-                                : '$completedBreathing of ${currentBreathing.length} exercises completed',
+                                ? '$completedBreathing z ${breathingExercises.length} ćwiczeń ukończonych'
+                                : '$completedBreathing of ${breathingExercises.length} exercises completed',
                             percentText: '${(valBreathing * 100).toInt()}%',
                             progressValue: valBreathing,
                             icon: Icons.air,
@@ -102,8 +100,8 @@ class ExcercisesView extends StatelessWidget {
                                 ? 'Przygotuj swój głos do pracy'
                                 : 'Prepare your voice for work',
                             progressText: isPolish
-                                ? '$completedVocal z ${currentVocal.length} ćwiczeń ukończonych'
-                                : '$completedVocal of ${currentVocal.length} exercises completed',
+                                ? '$completedVocal z ${vocalExercises.length} ćwiczeń ukończonych'
+                                : '$completedVocal of ${vocalExercises.length} exercises completed',
                             percentText: '${(valVocal * 100).toInt()}%',
                             progressValue: valVocal,
                             icon: Icons.music_note,
@@ -115,8 +113,8 @@ class ExcercisesView extends StatelessWidget {
                                 ? 'Ćwicz wyraźną wymowę'
                                 : 'Practice clear pronunciation',
                             progressText: isPolish
-                                ? '$completedArtic z ${currentArtic.length} ćwiczeń ukończonych'
-                                : '$completedArtic of ${currentArtic.length} exercises completed',
+                                ? '$completedArtic z ${articulationExercises.length} ćwiczeń ukończonych'
+                                : '$completedArtic of ${articulationExercises.length} exercises completed',
                             percentText: '${(valArtic * 100).toInt()}%',
                             progressValue: valArtic,
                             icon: Icons.theater_comedy,
@@ -130,8 +128,8 @@ class ExcercisesView extends StatelessWidget {
                                 ? 'Zmniejsz napięcie mięśniowe'
                                 : 'Reduce muscle tension',
                             progressText: isPolish
-                                ? '$completedRelax z ${currentRelax.length} ćwiczeń ukończonych'
-                                : '$completedRelax of ${currentRelax.length} exercises completed',
+                                ? '$completedRelax z ${relaxationExercises.length} ćwiczeń ukończonych'
+                                : '$completedRelax of ${relaxationExercises.length} exercises completed',
                             percentText: '${(valRelax * 100).toInt()}%',
                             progressValue: valRelax,
                             icon: Icons.self_improvement,

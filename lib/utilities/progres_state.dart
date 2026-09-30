@@ -1,35 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/utilities/data_handle.dart';
+import 'package:phoniatrics_app/utilities/exercise.dart';
 
 class ProgresState extends ChangeNotifier {
-  final Set<String> completedExcercises = {};
+  Set<int> completedExcercises = {};
   List<int> weekSummary = List.filled(7 , 0);
+  DateTime? lastResetDate;
 
 
-  bool isCompleted(String excerciseTitle) {
-    return completedExcercises.contains(excerciseTitle);
+  bool isCompleted(int excerciseID) {
+    return completedExcercises.contains(excerciseID);
   }
 
-  void markAsCompleted(String excerciseTitle) {
-    completedExcercises.add(excerciseTitle);
+  void markAsCompleted(int excerciseID) {
+    completedExcercises.add(excerciseID);
     weekSummary[getCurrentDay()] += 1;
-    // TODO The stringWeekSummary needs to be reseted every week
-    List <String> stringWeekSummary = getStringWeekSummary();
-    saveData('weekSummary', stringWeekSummary);
+    saveData('weekSummary', getStringWeekSummary());
+    saveData('completedExcercises', getStringCompletedExcersises());
     notifyListeners();
   }
 
-  int getCompletedCount(List<String> categoryTitles) {
+  int getCompletedCount(List<Exercise> categoryTitles) {
     int count = 0;
-    for (String title in categoryTitles) {
-      if (completedExcercises.contains(title)) {
+    for (Exercise exercise in categoryTitles) {
+      if (completedExcercises.contains(exercise.id)) {
         count++;
       }
     }
     return count;
   }
 
-  Set<String> getCompletedExcersises (){
+  Set<int> getCompletedExcersises (){
     return completedExcercises;
   }
 
@@ -48,11 +49,41 @@ class ProgresState extends ChangeNotifier {
 
   List<String> getStringWeekSummary(){
     // for proper data saving
-    List<String> list = [];
-    for (int el in weekSummary){
-      list.add(el.toString());
-    }
-    return list;
+    return weekSummary.map((e) => e.toString()).toList();
   }
 
+  List<String> getStringCompletedExcersises() {
+    return completedExcercises.map((e) => e.toString()).toList();
+  }
+
+  void resetStatistics() {
+    if (lastResetDate == null) {
+      lastResetDate = DateTime.now();
+      saveData('lastResetDate', getStringDate(lastResetDate!));
+      return;
+    }
+
+    DateTime now = DateTime.now();
+    int diff = daysBetween(lastResetDate!, now);
+    
+    if (diff >= 7 || (lastResetDate!.weekday > now.weekday && diff > 0)){
+      lastResetDate = now;
+      completedExcercises.clear();
+      weekSummary = List.filled(7, 0);
+      saveData('lastResetDate', getStringDate(lastResetDate!));
+      saveData('weekSummary', getStringWeekSummary());
+      saveData('completedExcercises', getStringCompletedExcersises());
+      notifyListeners();
+    }
+  }
+
+  int daysBetween(DateTime from, DateTime to) {
+    from = DateTime.utc(from.year, from.month, from.day);
+    to = DateTime.utc(to.year, to.month, to.day);
+    return to.difference(from).inDays;
+  }
+
+  String getStringDate(DateTime date) {
+    return date.toIso8601String();
+  }
 }

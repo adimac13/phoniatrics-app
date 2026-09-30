@@ -30,6 +30,12 @@ class _AnalysisViewState extends State<AnalysisView> {
     super.initState();
     _initPlayer();
   }
+
+  @override
+  void dispose() {
+    playerController.dispose();
+    super.dispose();
+  }
   
   // TODO Nice chart to show the quality of voice => https://app.flchart.dev/#/gauge
   

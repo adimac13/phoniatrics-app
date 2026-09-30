@@ -45,6 +45,7 @@ class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
   @override
   Widget build(BuildContext context) {
     final isPolish = widget.languageState?.locale.languageCode == 'pl';
+    final isCompleted = widget.progresState!.isCompleted(widget.exercise.id);
 
     return AnimatedBuilder(
       animation: widget.languageState!,
@@ -164,7 +165,7 @@ class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             backgroundColor:
-                                widget.progresState!.isCompleted(widget.exercise.title(isPolish))
+                                widget.progresState!.isCompleted(widget.exercise.id)
                                 ? Colors.green
                                 : Colors.purple.shade700,
                             shape: RoundedRectangleBorder(
@@ -172,21 +173,15 @@ class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
                             ),
                           ),
                           onPressed: () {
-                            widget.progresState!.markAsCompleted(widget.exercise.title(isPolish));
+                            widget.progresState!.markAsCompleted(widget.exercise.id);
                             setState(() {});
                           },
-                          child: Text(
-                            widget.progresState!.isCompleted(widget.exercise.title(isPolish))
-                                ? (isPolish ? 'Ukończono!' : 'Completed!')
-                                : (isPolish
-                                      ? 'Oznacz jako ukończone'
-                                      : 'Mark as completed'),
-                            style: GoogleFonts.poppins(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                            ),
-                          ),
+                          child: Heading1Text(
+                            textPL: isCompleted ? 'Ukończono!' : 'Oznacz jako ukończone',
+                            textENG: isCompleted ? 'Completed!' : 'Mark as completed',
+                            isPolish: isPolish,
+                            color: Colors.white,
+                          )
                         ),
                       ),
                     ],
