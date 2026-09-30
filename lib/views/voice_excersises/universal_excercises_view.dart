@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/exercise.dart';
 import 'package:phoniatrics_app/utilities/language_state.dart';
@@ -69,6 +68,7 @@ class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
                         children: [
                           VideoPlayer(_controller),
                           GestureDetector(
+                            behavior: HitTestBehavior.opaque,
                             onTap: () {
                               setState(() {
                                 _controller.value.isPlaying
@@ -76,18 +76,17 @@ class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
                                     : _controller.play();
                               });
                             },
-                            // TODO Pause/Play icon needs to be fixed. Commented it for now.
-                            // child: CircleAvatar(
-                            //   radius: 30,
-                            //   backgroundColor: Colors.white,
-                            //   child: Icon(
-                            //     _controller.value.isPlaying
-                            //         ? Icons.pause
-                            //         : Icons.play_arrow,
-                            //     size: 35,
-                            //     color: Colors.purple.shade700,
-                            //   ),
-                            // ),
+                              child: !_controller.value.isPlaying
+                                ? CircleAvatar(
+                                    radius: 30,
+                                    backgroundColor: Colors.white,
+                                    child: Icon(
+                                      Icons.play_arrow,
+                                      size: 35,
+                                      color: Colors.purple.shade700,
+                                    ),
+                                  )
+                                : const SizedBox.expand(), 
                           ),
                         ],
                       ),
