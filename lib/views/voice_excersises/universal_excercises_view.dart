@@ -2,19 +2,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/exercise.dart';
-import 'package:phoniatrics_app/utilities/language_state.dart';
 import 'package:phoniatrics_app/utilities/progres_state.dart';
+import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
 import 'package:video_player/video_player.dart';
 
 class UniversalExcercisesView extends StatefulWidget {
   final Exercise exercise;
-  final LanguageState? languageState;
   final ProgresState? progresState;
   const UniversalExcercisesView({
     super.key,
     required this.exercise,
-    required this.languageState,
     required this.progresState,
   });
 
@@ -43,15 +41,16 @@ class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
 
   @override
   Widget build(BuildContext context) {
-    final isPolish = widget.languageState?.locale.languageCode == 'pl';
+    // final isPolish = widget.languageState?.locale.languageCode == 'pl';
+    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
     final isCompleted = widget.progresState!.isCompleted(widget.exercise.id);
 
     return AnimatedBuilder(
-      animation: widget.languageState!,
+      animation: SettingsScope.of(context),
       builder: (context, child) {
         return Scaffold(
           backgroundColor: const Color(0xFFFDF7FA),
-          appBar: AppBarPhoniatrics(titlePL: widget.exercise.titlePL, titleENG: widget.exercise.titleENG, languageState: widget.languageState),
+          appBar: AppBarPhoniatrics(titlePL: widget.exercise.titlePL, titleENG: widget.exercise.titleENG),
           body: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(20),

@@ -2,26 +2,23 @@ import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
-
-import 'package:phoniatrics_app/utilities/language_state.dart';
+import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 
 class AnalysisView extends StatefulWidget {
-  final LanguageState? languageState;
   final String? recordingPath;
-  const AnalysisView({super.key, this.languageState, this.recordingPath});
+  const AnalysisView({super.key, this.recordingPath});
 
   @override
   State<AnalysisView> createState() => _AnalysisViewState();
 }
 
 class _AnalysisViewState extends State<AnalysisView> {
-  late final PlayerController playerController;
+  final PlayerController playerController= PlayerController();
   String path = "None";
   bool isReady = false;
 
   Future <void> _initPlayer() async{
-    playerController = PlayerController();
-    await playerController.preparePlayer(path: widget.recordingPath!, shouldExtractWaveform: true);
+    await playerController.preparePlayer(path: widget.recordingPath!, shouldExtractWaveform: false); //had to change to false so that it does not freeze, idk why
     await playerController.setFinishMode(finishMode: FinishMode.pause);
   }
 
@@ -41,10 +38,10 @@ class _AnalysisViewState extends State<AnalysisView> {
   
   @override
   Widget build(BuildContext context) {
-    final isPolish = widget.languageState?.locale.languageCode == 'pl';
+    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
     final path = widget.recordingPath!;
     return Scaffold(
-      appBar: AppBarPhoniatrics(titlePL: "Badanie głosu", titleENG: "Voice test", languageState: widget.languageState),
+      appBar: AppBarPhoniatrics(titlePL: "Badanie głosu", titleENG: "Voice test"),
       body: Container(
         width: double.infinity,
         height: double.infinity,

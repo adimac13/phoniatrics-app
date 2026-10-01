@@ -30,14 +30,12 @@ Future<dynamic> readData() async{
     completedExcercises = <int>{};
   }
 
-  dynamic notificationsEnabled = prefs.getBool('notificationsEnabled') ?? false;
-
   dynamic lastResetDate = prefs.getString('lastResetDate');
   if (lastResetDate != null) {
     lastResetDate = DateTime.parse(lastResetDate);
   }
 
-  return (weekSummary, completedExcercises, notificationsEnabled, lastResetDate);
+  return (weekSummary, completedExcercises, lastResetDate);
 }
 
 List <int> convert2ListInt (List <String> l1){

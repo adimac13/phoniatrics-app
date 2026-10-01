@@ -1,25 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/utilities/exercise.dart';
-import 'package:phoniatrics_app/utilities/language_state.dart';
 import 'package:phoniatrics_app/utilities/progres_state.dart';
+import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/views/voice_excersises/universal_excercises_view.dart';
 
 class Excercisesv2Tile extends StatelessWidget {
   final Exercise exercise;
-  final LanguageState? languageState;
   final ProgresState? progresState;
 
   const Excercisesv2Tile({
     super.key,
     required this.exercise,
-    required this.languageState,
     required this.progresState,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isPolish = languageState?.locale.languageCode == 'pl';
+    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
 
     return Material(
       color: Colors.white,
@@ -32,7 +30,6 @@ class Excercisesv2Tile extends StatelessWidget {
             MaterialPageRoute(
               builder: (context) => UniversalExcercisesView(
                 exercise: exercise,
-                languageState: languageState,
                 progresState: progresState,
               ),
             ),

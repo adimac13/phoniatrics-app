@@ -2,16 +2,15 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:phoniatrics_app/utilities/language_state.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
+import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/views/chat/message.dart';
 import 'package:phoniatrics_app/views/chat/message_bubble.dart';
 import 'package:phoniatrics_app/views/chat/message_input.dart';
 import 'package:phoniatrics_app/views/chat/typing_indicator.dart';
 
 class ChatView extends StatefulWidget {
-  final LanguageState languageState;
-  const ChatView({super.key, required this.languageState});
+  const ChatView({super.key});
 
   @override
   State<ChatView> createState() => _ChatViewState();
@@ -53,7 +52,7 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
   }
 
   void _loadInitialMessages() async {
-    final isPolish = widget.languageState.locale.languageCode == 'pl';
+    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
 
     final initialMessages = [
       Message(id: '1', text: isPolish ? 'Cześć! Jak mogę Ci pomóc?' : 'Hi! How can I help you?', isMe: false),
@@ -162,12 +161,12 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
 
   @override
   Widget build(BuildContext context) {
-    final isPolish = widget.languageState.locale.languageCode == 'pl';
+    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
     return Scaffold(
       appBar: AppBarPhoniatrics(
         titlePL: "Czat",
         titleENG: "Chat",
-        languageState: widget.languageState,
+        // languageState: widget.languageState,
       ),
       body: Container(
         width: double.infinity,

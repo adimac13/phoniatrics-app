@@ -3,27 +3,24 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/constants.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/excercises_tile.dart';
-import 'package:phoniatrics_app/utilities/language_state.dart';
 import 'package:phoniatrics_app/utilities/progres_state.dart';
+import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 
 class ExcercisesView extends StatelessWidget {
-  final LanguageState? languageState;
   final ProgresState? progresState;
   const ExcercisesView({
     super.key,
-    required this.languageState,
     required this.progresState,
   });
 
   @override
   Widget build(BuildContext context) {
+    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
     progresState?.resetStatistics();
     
     return AnimatedBuilder(
-      animation: Listenable.merge([languageState, progresState]),
+      animation: Listenable.merge([progresState]),
       builder: (context, child) {
-        final isPolish = languageState?.locale.languageCode == 'pl';
-
         // Getting names of the excersises in current language
         final completedBreathing =
             progresState?.getCompletedCount(breathingExercises) ?? 0;
@@ -50,7 +47,7 @@ class ExcercisesView extends StatelessWidget {
             : completedRelax / relaxationExercises.length;
 
         return Scaffold(
-          appBar: AppBarPhoniatrics(titlePL: "Ćwiczenia głosowe", titleENG: "Voice excersises", languageState: languageState),
+          appBar: AppBarPhoniatrics(titlePL: "Ćwiczenia głosowe", titleENG: "Voice excersises"),
           body: Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
@@ -133,7 +130,7 @@ class ExcercisesView extends StatelessWidget {
                             percentText: '${(valRelax * 100).toInt()}%',
                             progressValue: valRelax,
                             icon: Icons.self_improvement,
-                            routeName: '/realxationRoute',
+                            routeName: '/relaxationRoute',
                           ),
                         ],
                       ),

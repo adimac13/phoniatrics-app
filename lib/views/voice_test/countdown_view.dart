@@ -1,13 +1,12 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:phoniatrics_app/utilities/language_state.dart';
+import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
 import 'package:phoniatrics_app/views/voice_test/voice_recording_view.dart';
 
 class CountdownView extends StatefulWidget {
-  final LanguageState? languageState;
-  const CountdownView({required this.languageState, super.key});
+  const CountdownView({super.key});
 
   @override
   State<CountdownView> createState() => _CountdownViewState();
@@ -24,7 +23,7 @@ class _CountdownViewState extends State<CountdownView> {
       if (seconds == 0){
         t.cancel();
           Navigator.pushReplacement(context, 
-          MaterialPageRoute(builder: (_) => RecordingView(languageState: widget.languageState,))
+          MaterialPageRoute(builder: (_) => RecordingView())
         );
         return;
       }
@@ -37,7 +36,7 @@ class _CountdownViewState extends State<CountdownView> {
 
   @override
   Widget build(BuildContext context) {
-    final isPolish = widget.languageState?.locale.languageCode == 'pl';
+    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
     return Scaffold
     ( 
     body: Container(

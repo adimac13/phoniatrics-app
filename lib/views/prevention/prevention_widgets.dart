@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phoniatrics_app/utilities/data_handle.dart';
-import 'package:phoniatrics_app/utilities/notification_service.dart';
+import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
 
 class NotificationSettingsTile extends StatefulWidget {
@@ -12,31 +11,23 @@ class NotificationSettingsTile extends StatefulWidget {
 }
 
 class _NotificationSettingsTileState extends State<NotificationSettingsTile> {
-  bool _notificationsEnabled = NotificationService().notificationsEnabled;
-  int hour = 18, minute = 0;
+  late bool _notificationsEnabled;
+  late int _hour, _minute;
 
   void _toggleNotifications(bool value) async {
     setState(() {
-      saveData("notificationsEnabled", value);
-      NotificationService().notificationsEnabled = value;
+      // saveData("notificationsEnabled", value);
+      SettingsScope.of(context).setNotifications(value, _hour, _minute, widget.isPolish ? "Ćwiczenia głosowe" : "Voice excersises", widget.isPolish ? "Czas na trening!" : "Time for training!");
       _notificationsEnabled = value;
     });
 
     if (value) {
-      await NotificationService().scheduleDailyNotification(
-        hour: hour,
-        minute: minute,
-        title: widget.isPolish ? "Ćwiczenia głosowe" : "Voice excersises",
-        body: widget.isPolish ? "Czas na trening!" : "Time for training!",
-        isPolish: widget.isPolish
-      );
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(widget.isPolish ? 'Powiadomienia włączone' : 'Notifications turned on')),
         );
       }
     } else {
-        await NotificationService().cancelNotification();
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(widget.isPolish ? 'Powiadomienia wyłączone' : 'Notifications turned off')),
@@ -47,6 +38,10 @@ class _NotificationSettingsTileState extends State<NotificationSettingsTile> {
 
   @override
   Widget build(BuildContext context) {
+    _notificationsEnabled = SettingsScope.of(context).notificationsEnabled;
+    _hour = SettingsScope.of(context).notificationsHour;
+    _minute = SettingsScope.of(context).notificationsMinute;
+    
     return Column(
       children: [
         SwitchListTile(
@@ -60,25 +55,26 @@ class _NotificationSettingsTileState extends State<NotificationSettingsTile> {
         ),
         ElevatedButton(
           style: ElevatedButton.styleFrom(
-            backgroundColor: NotificationService().notificationsEnabled ? Colors.grey : Colors.red,
+            backgroundColor: _notificationsEnabled ? Colors.grey : Colors.red,
           ),
           onPressed: () async {
-            if (!NotificationService().notificationsEnabled){
+            if (!_notificationsEnabled){
               TimeOfDay? selectedTime = await showTimePicker(
                 context: context,
-                initialTime: TimeOfDay(hour: hour, minute: minute),
+                initialTime: TimeOfDay(hour: _hour, minute: _minute),
               );
               if (selectedTime != null){
                 setState(() {
-                  hour = selectedTime.hour;
-                  minute = selectedTime.minute;
+                  _hour = selectedTime.hour;
+                  _minute = selectedTime.minute;
+                  SettingsScope.of(context).setNotifications(_notificationsEnabled, _hour, _minute, widget.isPolish ? "Ćwiczenia głosowe" : "Voice excersises", widget.isPolish ? "Czas na trening!" : "Time for training!");
                 });
               }
             }
           },
           child: Heading2Text(textPL: 'Wybierz godzinę', textENG: 'Pick time', isPolish: widget.isPolish),
         ),
-        Heading2Text(textPL: TimeOfDay(hour: hour, minute: minute).format(context), textENG: TimeOfDay(hour: hour, minute: minute).format(context), isPolish: true),
+        Heading2Text(textPL: TimeOfDay(hour: _hour, minute: _minute).format(context), textENG: TimeOfDay(hour: _hour, minute: _minute).format(context), isPolish: widget.isPolish),
       ],
     );
   }

@@ -1,19 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
-import 'package:phoniatrics_app/utilities/language_state.dart';
+import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/menu_title.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
 
 class HomeMenuView extends StatelessWidget {
-  final LanguageState? languageState;
-  const HomeMenuView({super.key, required this.languageState});
+  const HomeMenuView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final isPolish = languageState?.locale.languageCode == 'pl';
+    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
 
     return Scaffold(
-      appBar: AppBarPhoniatrics(titlePL: "Zdrowie głosu", titleENG: "Voice health", languageState: languageState),
+      appBar: AppBarPhoniatrics(titlePL: "Zdrowie głosu", titleENG: "Voice health"),
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
@@ -59,6 +58,16 @@ class HomeMenuView extends StatelessWidget {
                         title: isPolish ? 'Czat' : 'Chat',
                         icon: Icons.question_answer_outlined,
                         routeName: '/chatRoute',
+                      ),
+                      MenuTile(
+                        title: isPolish ? 'Ustawienia' : 'Settings',
+                        icon: Icons.settings,
+                        routeName: '/settingsRoute',
+                      ),
+                      MenuTile(
+                        title: isPolish ? 'Profil użytkownika' : 'User Profile',
+                        icon: Icons.person,
+                        routeName: '/userProfileRoute',
                       )
                     ],
                   ),

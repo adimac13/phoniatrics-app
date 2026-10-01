@@ -1,14 +1,13 @@
 import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:phoniatrics_app/utilities/language_state.dart';
+import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
 import 'package:phoniatrics_app/views/voice_test/voice_analysis.dart';
 
 
 class RecordingView extends StatefulWidget {
-  final LanguageState? languageState;
-  const RecordingView({super.key, this.languageState});
+  const RecordingView({super.key});
 
   @override
   State<RecordingView> createState() => _RecordingViewState();
@@ -57,7 +56,7 @@ class _RecordingViewState extends State<RecordingView> {
     }
 
     Navigator.pushReplacement(context, 
-    MaterialPageRoute(builder: (_) => AnalysisView(languageState: widget.languageState, recordingPath: path,)));
+    MaterialPageRoute(builder: (_) => AnalysisView(recordingPath: path)));
   }
 
   @override
@@ -69,7 +68,7 @@ class _RecordingViewState extends State<RecordingView> {
 
   @override
   Widget build(BuildContext context) {
-    final isPolish = widget.languageState?.locale.languageCode == 'pl';
+    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
     return Scaffold(
       body: Container(
         width: double.infinity,

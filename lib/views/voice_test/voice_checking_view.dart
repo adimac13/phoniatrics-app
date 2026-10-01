@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
-import 'package:phoniatrics_app/utilities/language_state.dart';
+import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
 import 'package:phoniatrics_app/views/voice_test/countdown_view.dart';
 
 class CheckingView extends StatefulWidget {
-  final LanguageState? languageState;
-  const CheckingView({super.key, this.languageState});
+  const CheckingView({super.key});
 
   @override
   State<CheckingView> createState() => _CheckingViewState();
@@ -17,7 +15,8 @@ class _CheckingViewState extends State<CheckingView> {
 
   @override
   Widget build(BuildContext context) {
-    final isPolish = widget.languageState?.locale.languageCode == 'pl';
+    // final isPolish = widget.languageState?.locale.languageCode == 'pl';
+    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
 
     String textPL = 'Przed rozpoczęciem testu upewnij się, że spełnione są poniższe warunki.\n\n'
                                   '1. W pomieszczeniu panuje cisza.\n\n'
@@ -30,7 +29,7 @@ class _CheckingViewState extends State<CheckingView> {
                                   '3. You do not have any Bluetooth headphones connected to your phone.\n\n';
 
     return Scaffold(
-      appBar: AppBarPhoniatrics(titlePL: "Badanie głosu", titleENG: "Voice test", languageState: widget.languageState),
+      appBar: AppBarPhoniatrics(titlePL: "Badanie głosu", titleENG: "Voice test"),
       
       body: Container(
         width: double.infinity,
@@ -69,7 +68,6 @@ class _CheckingViewState extends State<CheckingView> {
                         context,
                         MaterialPageRoute(
                           builder: (_) => CountdownView(
-                            languageState: widget.languageState,
                           ),
                         ),
                       );

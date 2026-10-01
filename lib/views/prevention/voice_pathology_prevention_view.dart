@@ -2,16 +2,15 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/constants.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
-import 'package:phoniatrics_app/utilities/language_state.dart';
 import 'package:phoniatrics_app/utilities/progres_state.dart';
+import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
 import 'package:phoniatrics_app/views/prevention/prevention_widgets.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class PreventionView extends StatefulWidget {
-  final LanguageState languageState;
   final ProgresState progresState;
-  const PreventionView({super.key, required this.languageState, required this.progresState});
+  const PreventionView({super.key, required this.progresState});
 
   @override
   State<PreventionView> createState() => _PreventionViewState();
@@ -43,7 +42,7 @@ class _PreventionViewState extends State<PreventionView> {
 
   @override
   Widget build(BuildContext context) {
-    final isPolish = widget.languageState.locale.languageCode == 'pl';
+    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
     final days = isPolish ? daysPL : daysEN;
 
     // TODO For now it is hardcoded here. Later it will be loaded from Voice Test module
@@ -61,7 +60,6 @@ class _PreventionViewState extends State<PreventionView> {
       appBar: AppBarPhoniatrics(
         titlePL: "Profilaktyka",
         titleENG: "Prevention",
-        languageState: widget.languageState,
       ),
       body: Container(
         width: double.infinity,
@@ -168,7 +166,7 @@ class _PreventionViewState extends State<PreventionView> {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: TableCalendar(
-                    locale: widget.languageState.locale.languageCode,
+                    locale: SettingsScope.of(context).appLanguage.languageCode,
                     firstDay: _normalizeDate(today.subtract(const Duration(days: 365))),
                     lastDay: _normalizeDate(today),
                     focusedDay: _normalizeDate(today),

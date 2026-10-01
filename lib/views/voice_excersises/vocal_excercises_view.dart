@@ -1,27 +1,24 @@
-import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/constants.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
-import 'package:phoniatrics_app/utilities/excercise_V2_tile.dart';
-import 'package:phoniatrics_app/utilities/language_state.dart';
+import 'package:phoniatrics_app/utilities/excercise_v2_tile.dart';
 import 'package:phoniatrics_app/utilities/progres_state.dart';
+import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 
 class VocalView extends StatelessWidget {
-  final LanguageState? languageState;
   final ProgresState? progresState;
   const VocalView({
     super.key,
-    required this.languageState,
     required this.progresState,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isPolish = languageState?.locale.languageCode == 'pl';
+    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
 
     return Scaffold(
-      appBar: AppBarPhoniatrics(titlePL: "Ćwiczenia", titleENG: "Excersises", languageState: languageState),
+      appBar: AppBarPhoniatrics(titlePL: "Ćwiczenia", titleENG: "Excersises"),
       
       body: Container(
         decoration: const BoxDecoration(
@@ -49,22 +46,18 @@ class VocalView extends StatelessWidget {
                     children: [
                       Excercisesv2Tile(
                         exercise: vocalExercises[0],
-                        languageState: languageState,
                         progresState: progresState,
                       ),
                       Excercisesv2Tile(
                         exercise: vocalExercises[1],
-                        languageState: languageState,
                         progresState: progresState,
                       ),
                       Excercisesv2Tile(
                         exercise: vocalExercises[2],
-                        languageState: languageState,
                         progresState: progresState,
                       ),
                       Excercisesv2Tile(
                         exercise: vocalExercises[3],
-                        languageState: languageState,
                         progresState: progresState,
                       ),
                     ],
