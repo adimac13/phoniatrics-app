@@ -85,7 +85,6 @@ class _RecordingViewState extends State<RecordingView> {
               TitleText(
                 textPL: 'Nagrywanie...',
                 textENG: 'Recording...',
-                isPolish: isPolish,
                 color: Colors.red,
               ),
               const SizedBox(height: 24),
@@ -119,7 +118,7 @@ class _RecordingViewState extends State<RecordingView> {
 
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: TitleText(textPL: 'Zatrzymaj nagrywanie', textENG: 'Stop recording', isPolish: isPolish, color: Colors.white),
+                    child: TitleText(textPL: 'Zatrzymaj nagrywanie', textENG: 'Stop recording', color: Colors.white),
                   ),
                 
                 ),

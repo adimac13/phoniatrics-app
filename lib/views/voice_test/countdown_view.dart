@@ -56,7 +56,6 @@ class _CountdownViewState extends State<CountdownView> {
                     TitleText(
                       textPL: "Przygotuj się!",
                       textENG: "Get ready!",
-                      isPolish: isPolish,
                       color: Colors.black,
                     ),
 

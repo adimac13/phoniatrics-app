@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 
 class TitleText extends StatelessWidget {
   final String textPL, textENG;
-  final bool isPolish;
   final Color color;
-  const TitleText({super.key, required this.textPL, required this.textENG, required this.isPolish, this.color = Colors.black});
+  const TitleText({super.key, required this.textPL, required this.textENG, this.color = Colors.black});
 
   @override
   Widget build(BuildContext context) {
+    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
       return 
         Text(
           isPolish ? textPL : textENG,
@@ -23,12 +24,13 @@ class TitleText extends StatelessWidget {
 
 class Heading1Text extends StatelessWidget {
   final String textPL, textENG;
-  final bool isPolish;
   final Color color;
-  const Heading1Text({super.key, required this.textPL, required this.textENG, required this.isPolish, this.color = Colors.black});
+  const Heading1Text({super.key, required this.textPL, required this.textENG, this.color = Colors.black});
 
   @override
   Widget build(BuildContext context) {
+     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
+     
       return 
         Text(
           isPolish ? textPL : textENG,
@@ -43,12 +45,13 @@ class Heading1Text extends StatelessWidget {
 
 class Heading2Text extends StatelessWidget {
   final String textPL, textENG;
-  final bool isPolish;
   final Color color;
-  const Heading2Text({super.key, required this.textPL, required this.textENG, required this.isPolish, this.color = Colors.black});
+  const Heading2Text({super.key, required this.textPL, required this.textENG, this.color = Colors.black});
 
   @override
   Widget build(BuildContext context) {
+     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
+
       return 
         Text(
           isPolish ? textPL : textENG,
@@ -63,12 +66,13 @@ class Heading2Text extends StatelessWidget {
 
 class Heading3Text extends StatelessWidget {
   final String textPL, textENG;
-  final bool isPolish;
   final Color color;
-  const Heading3Text({super.key, required this.textPL, required this.textENG, required this.isPolish, this.color = Colors.black});
+  const Heading3Text({super.key, required this.textPL, required this.textENG, this.color = Colors.black});
 
   @override
   Widget build(BuildContext context) {
+     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
+
       return 
         Text(
           isPolish ? textPL : textENG,
@@ -83,12 +87,12 @@ class Heading3Text extends StatelessWidget {
 
 class MainText extends StatelessWidget {
   final String textPL, textENG;
-  final bool isPolish;
   final Color color;
-  const MainText({super.key, required this.textPL, required this.textENG, required this.isPolish, this.color = Colors.black});
+  const MainText({super.key, required this.textPL, required this.textENG, this.color = Colors.black});
 
   @override
   Widget build(BuildContext context) {
+     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
       return 
         Text(
           isPolish ? textPL : textENG,
@@ -103,12 +107,13 @@ class MainText extends StatelessWidget {
 
 class TileText extends StatelessWidget {
   final String textPL, textENG;
-  final bool isPolish;
   final Color color;
-  const TileText({super.key, required this.textPL, required this.textENG, required this.isPolish, this.color = Colors.black});
+  const TileText({super.key, required this.textPL, required this.textENG, this.color = Colors.black});
 
   @override
   Widget build(BuildContext context) {
+     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
+     
       return 
         Text(
           isPolish ? textPL : textENG,

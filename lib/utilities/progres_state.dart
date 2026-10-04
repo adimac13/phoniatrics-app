@@ -3,17 +3,18 @@ import 'package:phoniatrics_app/utilities/data_handle.dart';
 import 'package:phoniatrics_app/utilities/exercise.dart';
 
 class ProgresState extends ChangeNotifier {
-  Set<int> completedExcercises = {};
-  List<int> weekSummary = List.filled(7 , 0);
-  DateTime? lastResetDate;
+  Set<int> completedExercises;
+  List<int> weekSummary;
+  DateTime? lastResetDate_weekSummary, lastResetDate_completedExercises;
 
+  ProgresState({required this.completedExercises, required this.weekSummary, required this.lastResetDate_weekSummary, this.lastResetDate_completedExercises});
 
   bool isCompleted(int excerciseID) {
-    return completedExcercises.contains(excerciseID);
+    return completedExercises.contains(excerciseID);
   }
 
   void markAsCompleted(int excerciseID) {
-    completedExcercises.add(excerciseID);
+    completedExercises.add(excerciseID);
     weekSummary[getCurrentDay()] += 1;
     saveData('weekSummary', getStringWeekSummary());
     saveData('completedExcercises', getStringCompletedExcersises());
@@ -23,7 +24,7 @@ class ProgresState extends ChangeNotifier {
   int getCompletedCount(List<Exercise> categoryTitles) {
     int count = 0;
     for (Exercise exercise in categoryTitles) {
-      if (completedExcercises.contains(exercise.id)) {
+      if (completedExercises.contains(exercise.id)) {
         count++;
       }
     }
@@ -31,11 +32,11 @@ class ProgresState extends ChangeNotifier {
   }
 
   Set<int> getCompletedExcersises (){
-    return completedExcercises;
+    return completedExercises;
   }
 
   int getAllCompletedCount() {
-    return completedExcercises.length;
+    return completedExercises.length;
   }
 
   int getCurrentDay(){
@@ -53,28 +54,39 @@ class ProgresState extends ChangeNotifier {
   }
 
   List<String> getStringCompletedExcersises() {
-    return completedExcercises.map((e) => e.toString()).toList();
+    return completedExercises.map((e) => e.toString()).toList();
   }
 
   void resetStatistics() {
-    if (lastResetDate == null) {
-      lastResetDate = DateTime.now();
-      saveData('lastResetDate', getStringDate(lastResetDate!));
-      return;
+    DateTime now = DateTime.now();
+
+    if (lastResetDate_weekSummary == null) {
+      lastResetDate_weekSummary = now;
+      saveData('lastResetDate_weekSummary', getStringDate(lastResetDate_weekSummary!));
     }
 
-    DateTime now = DateTime.now();
-    int diff = daysBetween(lastResetDate!, now);
-    
-    if (diff >= 7 || (lastResetDate!.weekday > now.weekday && diff > 0)){
-      lastResetDate = now;
-      completedExcercises.clear();
-      weekSummary = List.filled(7, 0);
-      saveData('lastResetDate', getStringDate(lastResetDate!));
-      saveData('weekSummary', getStringWeekSummary());
-      saveData('completedExcercises', getStringCompletedExcersises());
-      notifyListeners();
+    if(lastResetDate_completedExercises == null) {
+      lastResetDate_completedExercises = now;
+      saveData('lastResetDate_completedExercises', getStringDate(lastResetDate_completedExercises!));
     }
+    
+    int diff = daysBetween(lastResetDate_weekSummary!, now);
+    
+    if (diff >= 7 || (lastResetDate_weekSummary!.weekday > now.weekday && diff > 0)){
+      lastResetDate_weekSummary = now;
+      weekSummary = List.filled(7, 0);
+      saveData('lastResetDate_weekSummary', getStringDate(lastResetDate_weekSummary!));
+      saveData('weekSummary', getStringWeekSummary());
+    }
+
+    if (!(now.day == lastResetDate_completedExercises!.day && now.month == lastResetDate_completedExercises!.month && now.year == lastResetDate_completedExercises!.year)) {
+      lastResetDate_completedExercises = now;
+      completedExercises.clear();
+      saveData('completedExcercises', getStringCompletedExcersises());
+      saveData('lastResetDate_completedExercises', getStringDate(lastResetDate_completedExercises!));
+    }
+
+    notifyListeners();
   }
 
   int daysBetween(DateTime from, DateTime to) {

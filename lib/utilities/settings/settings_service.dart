@@ -7,6 +7,8 @@ class SettingsService {
   static const _notificationsEnabledKey = 'notificationsEnabled';
   static const _notificationsHourKey = 'notificationsHour';
   static const _notificationsMinuteKey = 'notificationsMinute';
+  static const _color1Key = 'color1';
+  static const _color2Key = 'color2';
 
   Future<AppSettings> loadSettings() async {
     final prefs = await SharedPreferences.getInstance();
@@ -20,6 +22,8 @@ class SettingsService {
       notificationsEnabled: notificationsEnabled,
       notificationsHour: notificationsHour,
       notificationsMinute: notificationsMinute,
+      color1: Colors.white,
+      color2: Colors.red,
     );
   }
 
@@ -37,6 +41,12 @@ class SettingsService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_notificationsHourKey, notificationsHour);
     await prefs.setInt(_notificationsMinuteKey, notificationsMinute);
+  }
+
+  Future<void> updateColors(Color color1, Color color2) async {
+    final prefs = await SharedPreferences.getInstance();
+    // await prefs.setInt('color1', color1.value);
+    // await prefs.setInt('color2', color2.value);
   }
 
 }

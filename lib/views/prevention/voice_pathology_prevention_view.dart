@@ -75,15 +75,14 @@ class _PreventionViewState extends State<PreventionView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                TitleText(textPL: "Powiadomienia", textENG: "Notifications", isPolish: isPolish),
+                TitleText(textPL: "Powiadomienia", textENG: "Notifications"),
                 NotificationSettingsTile(isPolish: isPolish),
                 const SizedBox(height: 16),
-                TitleText(textPL: "Podsumowanie", textENG: "Summary", isPolish: isPolish),
+                TitleText(textPL: "Podsumowanie", textENG: "Summary"),
                 const SizedBox(height: 16),
                 Heading2Text(
                   textPL: 'Ilość zrealizowanych ćwiczeń w ostatnim tygodniu',
                   textENG: 'Number of exercises completed last week',
-                  isPolish: isPolish,
                 ),
                 const SizedBox(height: 10),
                 Container(
@@ -126,7 +125,7 @@ class _PreventionViewState extends State<PreventionView> {
                               reservedSize: 30,
                               getTitlesWidget: (value, meta) {
                                 final i = value.toInt();
-                                return Heading2Text(textPL: days[i], textENG: days[i], isPolish: isPolish);
+                                return Heading2Text(textPL: days[i], textENG: days[i]);
                               },
                             ),
                           ),
@@ -157,7 +156,6 @@ class _PreventionViewState extends State<PreventionView> {
                 Heading2Text(
                   textPL: 'Jakość głosu',
                   textENG: 'Voice Quality',
-                  isPolish: isPolish,
                 ),
                 const SizedBox(height: 10),
                 Container(padding: const EdgeInsets.all(20),
@@ -192,7 +190,7 @@ class _PreventionViewState extends State<PreventionView> {
                             color: containterColor,
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: Heading3Text(textPL: '$value', textENG: '$value', isPolish: isPolish),
+                          child: Heading3Text(textPL: '$value', textENG: '$value'),
                         );
                       },
                     ),  

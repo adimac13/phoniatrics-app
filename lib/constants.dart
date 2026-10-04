@@ -4,60 +4,7 @@ import 'package:phoniatrics_app/utilities/exercise.dart';
 const daysPL = ['Pn', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob', 'Nd'];
 const daysEN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-// Constants for voice excersises view
-// const breathingPL = [
-//   'Oddychanie przeponowe',
-//   'Syczenie węża',
-//   'Staccato oddechowe',
-//   'Liczenie na wydechu',
-// ];
-
-// const breathingEN = [
-//   'Diaphragmatic Breathing',
-//   'Snake Hiss',
-//   'Breathing Staccato',
-//   'Counting on the Exhale',
-// ];
-
-// const vocalPL = [
-//   'Mruczando (Humming)',
-//   'Trill wargowy',
-//   'Żucie dźwięku',
-//   'Opadające westchnienia',
-// ];
-// const vocalEN = [
-//   'Humming',
-//   'Lip Trill',
-//   'Sound Chewing',
-//   'Descending Sighs',
-// ];
-
-// const articulationPL = [
-//   'Korkociąg',
-//   'Gimnastyka języka',
-//   'Przesadne samogłoski',
-//   'Spółgłoskowe staccato',
-// ];
-// const articulationEN = [
-//   'The Corkscrew',
-//   'Tongue Gymnastics',
-//   'Exaggerated Vowels',
-//   'Consonant Staccato',
-// ];
-
-// const relaxationPL = [
-//   'Swobodne ziewanie',
-//   'Masaż obręczy barkowej',
-//   'Bezwładna żuchwa',
-//   'Pozycja szmacianej lalki',
-// ];
-// const relaxationEN = [
-//   'Free Yawning',
-//   'Shoulder Girdle Massage',
-//   'Loose Jaw',
-//   'Ragdoll Position',
-// ];
-
+// Constants for exercises view
 const breathingExercises = [
   Exercise(
     id: 1,
@@ -372,5 +319,25 @@ const relaxationExercises = [
     time: '1,5 min',
     video: 'assets/videos/relaks_4.mp4',
   ),
+];
+
+// Constants for settings view
+
+const proverbPL = [
+  "Dzieci i ryby głosu nie mają.",
+  "Głos ludu głosem Boga.",
+  "Mowa jest srebrem, milczenie złotem.",
+  "Często mówiąc, uczy się dobrze mówić.",
+  "Kto nie umie milczeć, nie umie też mówić.",
+  "Mówić dużo często szkodzi, pamiętajcie o tym, młodzi."
+];
+
+const proverbENG = [
+  "Talk is cheap.",
+  "Actions speak louder than words.",
+  "A small voice can make a big difference.",
+  "The voice of conscience cannot be silenced.",
+  "The voice of the people is the voice of God.",
+  "Listen to the voice of reason."
 ];
 

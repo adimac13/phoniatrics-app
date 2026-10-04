@@ -57,7 +57,7 @@ class _CheckingViewState extends State<CheckingView> {
                       ),
                     ],
                   ),
-                  child: Heading1Text(textPL: textPL, textENG: textENG, isPolish: isPolish)
+                  child: Heading1Text(textPL: textPL, textENG: textENG)
                 ),
                 const SizedBox(height: 24),
                 SizedBox(
@@ -82,7 +82,6 @@ class _CheckingViewState extends State<CheckingView> {
                     child: Heading1Text(
                       textPL: 'Rozpocznij test',
                       textENG: 'Start test',
-                      isPolish: isPolish,
                       color: Colors.white,
                     ),
                   ),

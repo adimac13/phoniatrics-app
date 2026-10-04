@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/utilities/data_handle.dart';
 import 'package:phoniatrics_app/utilities/progres_state.dart';
-import 'package:phoniatrics_app/utilities/settings/notification_service.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_controller.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
-import 'package:phoniatrics_app/utilities/settings/settings_service.dart';
 import 'package:phoniatrics_app/views/chat/chat_view.dart';
+import 'package:phoniatrics_app/views/settings/settings_view.dart';
+import 'package:phoniatrics_app/views/user_profile/user_profile_view.dart';
 import 'package:phoniatrics_app/views/voice_excersises/articulation_excercises_view.dart';
 import 'package:phoniatrics_app/views/voice_excersises/breathing_excercise_view.dart';
 import 'package:phoniatrics_app/views/home_page_view.dart';
@@ -20,22 +20,16 @@ import 'package:intl/date_symbol_data_local.dart';
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   
-  final notificationService = NotificationService();
-  await notificationService.init();
+  final settingsController = SettingsController();
+  await settingsController.init();
 
-  final settingsService = SettingsService();
-
-  final settingsController = SettingsController(notificationService, settingsService);
-  await settingsController.load();
-  
-  // final languageState = LanguageState();
-  final progresState = ProgresState();
-  
-  // Data read
-  final (weekSummary, completedExcercises, lastResetDate) = await readData();
-  progresState.weekSummary = weekSummary;
-  progresState.completedExcercises = completedExcercises;
-  progresState.lastResetDate = lastResetDate;
+  final (weekSummary, completedExercises, lastResetDate_weekSummary, lastResetDate_completedExercises) = await readData();
+  final progresState = ProgresState(
+    completedExercises: completedExercises,
+    weekSummary: weekSummary,
+    lastResetDate_weekSummary: lastResetDate_weekSummary,
+    lastResetDate_completedExercises: lastResetDate_completedExercises,
+  );
 
   initializeDateFormatting().then((_) => runApp(
     SettingsScope(
@@ -72,8 +66,11 @@ void main() async{
               progresState: progresState,
             ),
 
-            '/chatRoute' : (context) => ChatView(
-            )
+            '/chatRoute' : (context) => ChatView(),
+
+            '/settingsRoute': (context) => SettingsView(),
+
+            '/userProfileRoute': (context) => UserProfileView(),
           },
         ),
       )

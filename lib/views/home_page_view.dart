@@ -27,7 +27,6 @@ class HomeMenuView extends StatelessWidget {
                 MainText(
                   textPL: 'Na co masz ochotę?',
                   textENG: 'What do you want to do?',
-                  isPolish: isPolish,
                   color: Colors.red,
                 ),
                 const SizedBox(height: 20),

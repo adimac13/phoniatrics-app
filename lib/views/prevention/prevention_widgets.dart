@@ -48,7 +48,6 @@ class _NotificationSettingsTileState extends State<NotificationSettingsTile> {
           subtitle: Heading2Text(
             textPL: "Otrzymuj codziennie powiadomienie o treningu głosowym o wybranej godzinie",
             textENG: "Receive a daily voice training reminder at a time of your choice",
-            isPolish: widget.isPolish,
           ),
           value: _notificationsEnabled,
           onChanged: _toggleNotifications,
@@ -72,9 +71,9 @@ class _NotificationSettingsTileState extends State<NotificationSettingsTile> {
               }
             }
           },
-          child: Heading2Text(textPL: 'Wybierz godzinę', textENG: 'Pick time', isPolish: widget.isPolish),
+          child: Heading2Text(textPL: 'Wybierz godzinę', textENG: 'Pick time'),
         ),
-        Heading2Text(textPL: TimeOfDay(hour: _hour, minute: _minute).format(context), textENG: TimeOfDay(hour: _hour, minute: _minute).format(context), isPolish: widget.isPolish),
+        Heading2Text(textPL: TimeOfDay(hour: _hour, minute: _minute).format(context), textENG: TimeOfDay(hour: _hour, minute: _minute).format(context)),
       ],
     );
   }

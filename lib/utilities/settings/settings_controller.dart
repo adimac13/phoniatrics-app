@@ -4,41 +4,54 @@ import 'package:phoniatrics_app/utilities/settings/notification_service.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_service.dart';
 
 class SettingsController extends ChangeNotifier {
-  final NotificationService _notificationService;
-  final SettingsService _settingService;
-
-
-  SettingsController(this._notificationService, this._settingService);
-
   AppSettings _settings = AppSettings(
     appLanguage: Locale('pl'),
     notificationsEnabled: false,
     notificationsHour: 18,
     notificationsMinute: 0,
+    color1: Colors.white,
+    color2: Colors.red,
   );
+
+  final NotificationService _notificationService = NotificationService();
+  final SettingsService _settingService = SettingsService();
 
   Locale get appLanguage => _settings.appLanguage;
   bool get notificationsEnabled => _settings.notificationsEnabled;
   int get notificationsHour => _settings.notificationsHour;
   int get notificationsMinute => _settings.notificationsMinute;
+  Color get color1 => _settings.color1;
+  Color get color2 => _settings.color2;
+
+  Future<void> init() async {
+    await _notificationService.init();
+    await load();
+  }
 
   Future<void> load() async {
     _settings = await _settingService.loadSettings();
     notifyListeners();
   }
 
-  Future<void> setLocale(Locale locale) async {
+  Future<void> setLocale(Locale locale, BuildContext context) async {
     if (_settings.appLanguage == locale) return;
     _settings = _settings.copyWith(appLanguage: locale);
     notifyListeners();
     await _settingService.updateLanguage(locale);
   }
+  Future<void> setColors(Color color1, Color color2) async {
+    if (_settings.color1 == color1 && _settings.color2 == color2) return;
 
+    _settings = _settings.copyWith(color1: color1, color2: color2);
+    notifyListeners();
+    await _settingService.updateColors(color1, color2);
+  }
+  
   Future<void> setNotifications(bool enabled, int hour, int minute, String title, String body) async {
     if (_settings.notificationsEnabled == enabled && _settings.notificationsHour == hour && _settings.notificationsMinute == minute) return;
 
     if (!enabled) {
-      _notificationService.cancelNotification();
+      await _notificationService.cancelNotification();
       _settings = _settings.copyWith(notificationsEnabled: enabled, notificationsHour: hour, notificationsMinute: minute);
       notifyListeners();
       await _settingService.updateNotificationsEnabled(enabled);
@@ -49,7 +62,7 @@ class SettingsController extends ChangeNotifier {
         notificationsMinute: minute,
       );
       notifyListeners();
-      _notificationService.scheduleDailyNotification(
+      await _notificationService.scheduleDailyNotification(
         hour: hour,
         minute: minute,
         title: title,

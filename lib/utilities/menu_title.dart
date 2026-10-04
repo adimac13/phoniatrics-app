@@ -32,7 +32,6 @@ class MenuTile extends StatelessWidget {
               TileText(
                 textPL: title,
                 textENG: title,
-                isPolish: true,
               ),
             ],
           ),
