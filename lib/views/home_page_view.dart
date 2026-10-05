@@ -14,9 +14,9 @@ class HomeMenuView extends StatelessWidget {
     return Scaffold(
       appBar: AppBarPhoniatrics(titlePL: "Zdrowie głosu", titleENG: "Voice health"),
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFFF7FAFF), Color.fromARGB(255, 223, 108, 127)],
+            colors: [SettingsScope.of(context).color1.color, SettingsScope.of(context).color2.color],
           ),
         ),
         child: SafeArea(

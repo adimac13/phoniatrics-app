@@ -16,9 +16,7 @@ class _NotificationSettingsTileState extends State<NotificationSettingsTile> {
 
   void _toggleNotifications(bool value) async {
     setState(() {
-      // saveData("notificationsEnabled", value);
       SettingsScope.of(context).setNotifications(value, _hour, _minute, widget.isPolish ? "Ćwiczenia głosowe" : "Voice excersises", widget.isPolish ? "Czas na trening!" : "Time for training!");
-      _notificationsEnabled = value;
     });
 
     if (value) {
@@ -43,14 +41,16 @@ class _NotificationSettingsTileState extends State<NotificationSettingsTile> {
     _minute = SettingsScope.of(context).notificationsMinute;
     
     return Column(
+      
       children: [
         SwitchListTile(
-          subtitle: Heading2Text(
+          title: Heading2Text(
             textPL: "Otrzymuj codziennie powiadomienie o treningu głosowym o wybranej godzinie",
             textENG: "Receive a daily voice training reminder at a time of your choice",
           ),
           value: _notificationsEnabled,
           onChanged: _toggleNotifications,
+          minLeadingWidth: 120,
         ),
         ElevatedButton(
           style: ElevatedButton.styleFrom(

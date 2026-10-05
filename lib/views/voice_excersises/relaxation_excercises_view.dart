@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/constants.dart';
+import 'package:phoniatrics_app/utilities/text_style.dart'; 
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/excercise_v2_tile.dart';
 import 'package:phoniatrics_app/utilities/progres_state.dart';
@@ -15,15 +15,14 @@ class RelaxationExcercisesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
     
     return Scaffold(
       appBar: AppBarPhoniatrics(titlePL: "Ćwiczenia", titleENG: "Excersises"),
       
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFFF7FAFF), Color.fromARGB(255, 223, 108, 127)],
+            colors: [SettingsScope.of(context).color1.color, SettingsScope.of(context).color2.color],
           ),
         ),
         child: SafeArea(
@@ -31,13 +30,10 @@ class RelaxationExcercisesView extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
-                Text(
-                  isPolish ? 'Wybierz ćwiczenie?' : 'Choose excercise?',
-                  style: GoogleFonts.poppins(
-                    color: Colors.red,
-                    fontSize: 25.0,
-                    fontWeight: FontWeight.w600,
-                  ),
+                TitleText(
+                  textPL: 'Wybierz ćwiczenie',
+                  textENG: 'Choose excercise',
+                  color: Colors.red,
                 ),
                 const SizedBox(height: 40, width: 80),
                 Expanded(

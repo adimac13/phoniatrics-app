@@ -5,46 +5,54 @@ enum ThemeColor{
     color: Color.fromARGB(255, 223, 108, 127),
     labelPL: 'Czerwony',
     labelENG: 'Red',
+    id: 1,
   ),
   blue(
-    color: Colors.blue,
+    color: Color.fromARGB(255, 107, 172, 225),
     labelPL: 'Niebieski',
     labelENG: 'Blue',
+    id: 2,
   ),
   green(
-    color: Colors.green,
+    color: Color.fromARGB(255, 133, 220, 136),
     labelPL: 'Zielony',
     labelENG: 'Green',
+    id: 3,
   ),
   yellow(
-    color: Colors.yellow,
+    color: Color.fromARGB(255, 237, 226, 129),
     labelPL: 'Żółty',
     labelENG: 'Yellow',
+    id: 4,
   ),
   white(
     color: Colors.white,
     labelPL: 'Biały',
     labelENG: 'White',
+    id: 5,
   ),
   purple(
-    color: Colors.purple,
+    color: Color.fromARGB(255, 212, 138, 225),
     labelPL: 'Fioletowy',
     labelENG: 'Purple',
+    id: 6,
   );
 
   final Color color;
   final String labelPL;
   final String labelENG;
+  final int id;
 
   const ThemeColor({
     required this.color,
     required this.labelPL,
     required this.labelENG,
+    required this.id,
   });
 
   DropdownMenuEntry toDropdownMenuEntry(bool isPolish) {
     return DropdownMenuEntry(
-      value: color,
+      value: this,
       label: isPolish ? labelPL : labelENG,
       leadingIcon: Icon(Icons.circle, color: color),
     );

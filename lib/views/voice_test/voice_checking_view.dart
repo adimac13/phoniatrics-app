@@ -34,9 +34,9 @@ class _CheckingViewState extends State<CheckingView> {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFFF7FAFF), Color.fromARGB(255, 223, 108, 127)],
+            colors: [SettingsScope.of(context).color1.color, SettingsScope.of(context).color2.color],
           ),
         ),
         child: SafeArea(

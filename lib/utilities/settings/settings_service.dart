@@ -1,6 +1,7 @@
 import 'package:phoniatrics_app/utilities/settings/app_settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
+import 'package:phoniatrics_app/views/settings/theme_color.dart';
 
 class SettingsService {
   static const _languageKey = 'language';
@@ -16,14 +17,16 @@ class SettingsService {
     final notificationsEnabled = prefs.getBool(_notificationsEnabledKey) ?? false;
     final notificationsHour = prefs.getInt(_notificationsHourKey) ?? 18;
     final notificationsMinute = prefs.getInt(_notificationsMinuteKey) ?? 0;
+    final color1Value = prefs.getInt(_color1Key) ?? ThemeColor.white.id;
+    final color2Value = prefs.getInt(_color2Key) ?? ThemeColor.red.id;
 
     return AppSettings(
       appLanguage: Locale(language),
       notificationsEnabled: notificationsEnabled,
       notificationsHour: notificationsHour,
       notificationsMinute: notificationsMinute,
-      color1: Colors.white,
-      color2: Colors.red,
+      color1: ThemeColor.values.firstWhere((color) => color.id == color1Value),
+      color2: ThemeColor.values.firstWhere((color) => color.id == color2Value),
     );
   }
 
@@ -43,10 +46,10 @@ class SettingsService {
     await prefs.setInt(_notificationsMinuteKey, notificationsMinute);
   }
 
-  Future<void> updateColors(Color color1, Color color2) async {
+  Future<void> updateColors(ThemeColor color1, ThemeColor color2) async {
     final prefs = await SharedPreferences.getInstance();
-    // await prefs.setInt('color1', color1.value);
-    // await prefs.setInt('color2', color2.value);
+    await prefs.setInt(_color1Key, color1.id);
+    await prefs.setInt(_color2Key, color2.id);
   }
 
 }

@@ -75,7 +75,8 @@ class _LanguageSettingState extends State<LanguageSetting> {
           },
         ),
         const SizedBox(height: 16),
-        SizedBox(
+        AbsorbPointer(
+        child: SizedBox(
           width: MediaQuery.sizeOf(context).width,
           height: 90.0,
           child: Align(
@@ -93,6 +94,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
             ),
           ),)
         ),
+        )
       ],
     ),
     );

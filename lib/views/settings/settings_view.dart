@@ -21,7 +21,7 @@ class _SettingsViewState extends State<SettingsView> {
         height: double.infinity,
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [SettingsScope.of(context).color1, SettingsScope.of(context).color2],
+            colors: [SettingsScope.of(context).color1.color, SettingsScope.of(context).color2.color],
           ),
         ),
         child: SafeArea(
@@ -29,9 +29,9 @@ class _SettingsViewState extends State<SettingsView> {
             padding: const EdgeInsets.all(20),
             child: Column(
               children: const [
-                LanguageSetting(), //TODO fix so user cant move it
+                LanguageSetting(),
                 SizedBox(height: 16),
-                ThemeSetting(), //TODO prettier layout
+                ThemeSetting(),
               ],
             ),
           ),

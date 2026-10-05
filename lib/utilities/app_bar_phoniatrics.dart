@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
 
 class AppBarPhoniatrics extends StatelessWidget implements PreferredSizeWidget{
@@ -17,6 +18,11 @@ class AppBarPhoniatrics extends StatelessWidget implements PreferredSizeWidget{
           textPL: titlePL,
           textENG: titleENG,
           color: Colors.white,
+        ),
+        backgroundColor: Color.lerp(
+          SettingsScope.of(context).color1.color,
+          SettingsScope.of(context).color2.color,
+          0.5,
         ),
     );
   }

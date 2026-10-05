@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:phoniatrics_app/views/settings/theme_color.dart';
 
 class AppSettings {
   final Locale appLanguage;
   final bool notificationsEnabled;
   final int notificationsHour;
   final int notificationsMinute;
-  final Color color1, color2;
+  final ThemeColor color1, color2;
 
   const AppSettings({ required this.appLanguage,
     required this.notificationsEnabled,
@@ -20,8 +21,8 @@ class AppSettings {
     bool? notificationsEnabled,
     int? notificationsHour,
     int? notificationsMinute,
-    Color? color1,
-    Color? color2,
+    ThemeColor? color1,
+    ThemeColor? color2,
   }) {
     return AppSettings(
       appLanguage: appLanguage ?? this.appLanguage,

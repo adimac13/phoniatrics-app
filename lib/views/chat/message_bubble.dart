@@ -15,7 +15,9 @@ class _MessageBubbleState extends State<MessageBubble> with SingleTickerProvider
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
+    return Material(
+      color: Colors.transparent,
+      child: Stack(
       children: [
         Container(
           margin: const EdgeInsets.only(bottom: 16),
@@ -57,6 +59,7 @@ class _MessageBubbleState extends State<MessageBubble> with SingleTickerProvider
         ),
 
       ],
+    )
     );
   }
 

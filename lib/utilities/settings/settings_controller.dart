@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/utilities/settings/app_settings.dart';
 import 'package:phoniatrics_app/utilities/settings/notification_service.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_service.dart';
+import 'package:phoniatrics_app/views/settings/theme_color.dart';
 
 class SettingsController extends ChangeNotifier {
   AppSettings _settings = AppSettings(
@@ -9,8 +10,8 @@ class SettingsController extends ChangeNotifier {
     notificationsEnabled: false,
     notificationsHour: 18,
     notificationsMinute: 0,
-    color1: Colors.white,
-    color2: Colors.red,
+    color1: ThemeColor.white,
+    color2: ThemeColor.red,
   );
 
   final NotificationService _notificationService = NotificationService();
@@ -20,8 +21,8 @@ class SettingsController extends ChangeNotifier {
   bool get notificationsEnabled => _settings.notificationsEnabled;
   int get notificationsHour => _settings.notificationsHour;
   int get notificationsMinute => _settings.notificationsMinute;
-  Color get color1 => _settings.color1;
-  Color get color2 => _settings.color2;
+  ThemeColor get color1 => _settings.color1;
+  ThemeColor get color2 => _settings.color2;
 
   Future<void> init() async {
     await _notificationService.init();
@@ -39,7 +40,7 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
     await _settingService.updateLanguage(locale);
   }
-  Future<void> setColors(Color color1, Color color2) async {
+  Future<void> setColors(ThemeColor color1, ThemeColor color2) async {
     if (_settings.color1 == color1 && _settings.color2 == color2) return;
 
     _settings = _settings.copyWith(color1: color1, color2: color2);

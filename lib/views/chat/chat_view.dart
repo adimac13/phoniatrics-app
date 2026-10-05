@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
+import 'package:phoniatrics_app/views/chat/hint_bubble.dart';
 import 'package:phoniatrics_app/views/chat/message.dart';
 import 'package:phoniatrics_app/views/chat/message_bubble.dart';
 import 'package:phoniatrics_app/views/chat/message_input.dart';
@@ -171,9 +172,9 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFFF7FAFF), Color.fromARGB(255, 223, 108, 127)],
+            colors: [SettingsScope.of(context).color1.color, SettingsScope.of(context).color2.color],
           ),
         ),
         child: SafeArea(
@@ -203,6 +204,22 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
             )
             ),
             if(_isTyping) TypingIndicator(animation: _typingController),
+            
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: HintBubble(message: isPolish ? "Opowiedz mi co potrafisz." : "Tell me what you can do.", onSendMessage: _sendMessage, controller: _messageController,),
+                  ),
+                  SizedBox(width: 16),
+                  Expanded(
+                    child: HintBubble(message: isPolish ? "Jak mogę dbać o swój głos?" : "How can I take care of my voice?", onSendMessage: _sendMessage, controller: _messageController),
+                  ),
+                ],
+              ),
+            ),
+
             MessageInput(
               controller: _messageController,
               onSendMessage: _sendMessage,

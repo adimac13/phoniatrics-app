@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
-
+//TODO create a factory for these or sth | get => text style for theme_setting
 class TitleText extends StatelessWidget {
   final String textPL, textENG;
   final Color color;
@@ -15,7 +15,7 @@ class TitleText extends StatelessWidget {
           isPolish ? textPL : textENG,
           style: GoogleFonts.poppins(                  
             fontWeight: FontWeight.w600,
-            fontSize: 20,
+            fontSize: 25,
             color: color,
           ),
         );
