@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 enum ThemeColor{
-  red (
+  red(
     color: Color.fromARGB(255, 223, 108, 127),
     labelPL: 'Czerwony',
     labelENG: 'Red',

@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/constants.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
-import 'section_tile.dart';
+import 'package:phoniatrics_app/views/settings/setting_title.dart';
+
 
 class LanguageSetting extends StatefulWidget {
   const LanguageSetting({super.key});
@@ -27,42 +28,60 @@ class _LanguageSettingState extends State<LanguageSetting> {
   @override
   Widget build(BuildContext context) {
   final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
-  final proverbList = isPolish ? proverbPL : proverbENG;
+  final funfactList = isPolish ? funfactPL : funfactENG;
   String currentLanguage = SettingsScope.of(context).appLanguage.languageCode;
 
   animateScroll();
 
-    return SizedBox(
-      width: MediaQuery.sizeOf(context).width,
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+      ),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-        SectionTile(namePL: 'Język', nameENG: 'Language'),
+        SettingTitle(
+          titlePL: 'Język',
+          titleENG: 'Language',
+          subtitlePL: 'Wybierz język aplikacji',
+          subtitleENG: 'Select app language',
+          icon: Icon(Icons.translate_rounded, size: 27, color: Colors.red),
+        ),
+
         SizedBox(height: 16),
-        SegmentedButton(
+        SizedBox(
+          width: double.infinity,
+        child: SegmentedButton(
           showSelectedIcon: false,
           style: SegmentedButton.styleFrom(
-            backgroundColor: const Color(0xFFF3F4F6),
-            foregroundColor: const Color(0xFF4B5563),
-            selectedBackgroundColor: const Color(0xFFEA4941),
-            selectedForegroundColor: Colors.white,
-            side: BorderSide.none,
+            backgroundColor: const Color.fromARGB(255, 250, 250, 250),
+            selectedBackgroundColor: const Color.fromARGB(255, 234, 103, 96),
+            side: const BorderSide(color: Color(0xFFE2E8F0)),
+            
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(18),
             ),
           ),
           segments: 
           <ButtonSegment<String>>[
             ButtonSegment<String>(
               value: 'en',
-              label: Heading2Text(textPL: 'English', textENG: 'English'),
-              icon: CountryFlag.fromCountryCode('gb', theme: ImageTheme(width: 30, height: 20)),
+              label: Heading4Text(textPL: 'English', textENG: 'English', color: const Color.fromARGB(255, 57, 55, 55)),
+              icon: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: CountryFlag.fromCountryCode('gb', theme: ImageTheme(width: 30, height: 20)),
+              ),
             ),
             ButtonSegment<String>(
               value: 'pl',
-              label: Heading2Text(textPL: 'Polski', textENG: 'Polish'),
-              icon: CountryFlag.fromCountryCode('pl', theme: ImageTheme(width: 30, height: 20)),
+              label: Heading4Text(textPL: 'Polski', textENG: 'Polish', color: const Color.fromARGB(255, 57, 55, 55)),
+              icon: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: CountryFlag.fromCountryCode('pl', theme: ImageTheme(width: 30, height: 20)),
+              ),
             ),
           ],
           selected: <String>{currentLanguage},
@@ -73,8 +92,19 @@ class _LanguageSettingState extends State<LanguageSetting> {
               _scroll = true;
             });
           },
-        ),
+        ),),
+
         const SizedBox(height: 16),
+
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.format_quote_rounded, size: 16, color: Colors.red),
+            const SizedBox(width: 8),
+            Heading4Text(textPL: 'Ciekawostka', textENG: 'Fun Fact', color: Colors.grey),
+          ]
+        ),
+        SizedBox(height: 8),
         AbsorbPointer(
         child: SizedBox(
           width: MediaQuery.sizeOf(context).width,
@@ -84,12 +114,12 @@ class _LanguageSettingState extends State<LanguageSetting> {
             child: ListWheelScrollView.useDelegate(
             physics: const FixedExtentScrollPhysics(),
             diameterRatio: 0.7,
-            itemExtent: 40,
+            itemExtent: 50,
             controller: _scrollController,
             childDelegate: ListWheelChildLoopingListDelegate(
               children: List<Widget>.generate(
                 10,
-                (index) => Heading2Text(textPL: proverbList[index % proverbList.length], textENG: proverbList[index % proverbList.length], color: const Color.fromARGB(255, 58, 62, 67)),
+                (index) => Heading2Text(textPL: funfactList[index % funfactList.length], textENG: funfactList[index % funfactList.length], color: const Color.fromARGB(255, 58, 62, 67), fontstyle: FontStyle.italic, textAlign: TextAlign.center),
               ),
             ),
           ),)

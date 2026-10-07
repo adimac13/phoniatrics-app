@@ -5,7 +5,8 @@ import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 class TitleText extends StatelessWidget {
   final String textPL, textENG;
   final Color color;
-  const TitleText({super.key, required this.textPL, required this.textENG, this.color = Colors.black});
+  final FontStyle fontstyle;
+  const TitleText({super.key, required this.textPL, required this.textENG, this.color = Colors.black, this.fontstyle = FontStyle.normal});
 
   @override
   Widget build(BuildContext context) {
@@ -17,6 +18,7 @@ class TitleText extends StatelessWidget {
             fontWeight: FontWeight.w600,
             fontSize: 25,
             color: color,
+            fontStyle: fontstyle,
           ),
         );
   }
@@ -25,7 +27,8 @@ class TitleText extends StatelessWidget {
 class Heading1Text extends StatelessWidget {
   final String textPL, textENG;
   final Color color;
-  const Heading1Text({super.key, required this.textPL, required this.textENG, this.color = Colors.black});
+  final FontStyle fontstyle;  
+  const Heading1Text({super.key, required this.textPL, required this.textENG, this.color = Colors.black, this.fontstyle = FontStyle.normal});
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +41,7 @@ class Heading1Text extends StatelessWidget {
             fontWeight: FontWeight.w500,
             fontSize: 18,
             color: color,
+            fontStyle: fontstyle,
           ),
         );
   }
@@ -46,7 +50,9 @@ class Heading1Text extends StatelessWidget {
 class Heading2Text extends StatelessWidget {
   final String textPL, textENG;
   final Color color;
-  const Heading2Text({super.key, required this.textPL, required this.textENG, this.color = Colors.black});
+  final FontStyle fontstyle;
+  final TextAlign textAlign;
+  const Heading2Text({super.key, required this.textPL, required this.textENG, this.color = Colors.black, this.fontstyle = FontStyle.normal, this.textAlign = TextAlign.center});
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +65,9 @@ class Heading2Text extends StatelessWidget {
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: color,
+            fontStyle: fontstyle
           ),
+          textAlign: textAlign,
         );
   }
 }
@@ -67,7 +75,8 @@ class Heading2Text extends StatelessWidget {
 class Heading3Text extends StatelessWidget {
   final String textPL, textENG;
   final Color color;
-  const Heading3Text({super.key, required this.textPL, required this.textENG, this.color = Colors.black});
+  final FontStyle fontstyle;
+  const Heading3Text({super.key, required this.textPL, required this.textENG, this.color = Colors.black, this.fontstyle = FontStyle.normal});
 
   @override
   Widget build(BuildContext context) {
@@ -80,6 +89,30 @@ class Heading3Text extends StatelessWidget {
             fontWeight: FontWeight.w500,
             fontSize: 12,
             color: color,
+            fontStyle: fontstyle,
+          ),
+        );
+  }
+}
+
+class Heading4Text extends StatelessWidget {
+  final String textPL, textENG;
+  final Color color;
+  final FontStyle fontstyle;
+  const Heading4Text({super.key, required this.textPL, required this.textENG, this.color = Colors.black, this.fontstyle = FontStyle.normal});
+
+  @override
+  Widget build(BuildContext context) {
+     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
+
+      return 
+        Text(
+          isPolish ? textPL : textENG,
+          style: GoogleFonts.poppins(                  
+            fontWeight: FontWeight.w600,
+            fontSize: 14,
+            color: color,
+            fontStyle: fontstyle,
           ),
         );
   }
@@ -88,7 +121,8 @@ class Heading3Text extends StatelessWidget {
 class MainText extends StatelessWidget {
   final String textPL, textENG;
   final Color color;
-  const MainText({super.key, required this.textPL, required this.textENG, this.color = Colors.black});
+  final FontStyle fontstyle;
+  const MainText({super.key, required this.textPL, required this.textENG, this.color = Colors.black, this.fontstyle = FontStyle.normal});
 
   @override
   Widget build(BuildContext context) {
@@ -100,6 +134,7 @@ class MainText extends StatelessWidget {
             fontWeight: FontWeight.w600,
             fontSize: 40,
             color: color,
+            fontStyle: fontstyle,
           ),
         );
   }
@@ -108,7 +143,8 @@ class MainText extends StatelessWidget {
 class TileText extends StatelessWidget {
   final String textPL, textENG;
   final Color color;
-  const TileText({super.key, required this.textPL, required this.textENG, this.color = Colors.black});
+  final FontStyle fontstyle;
+  const TileText({super.key, required this.textPL, required this.textENG, this.color = Colors.black, this.fontstyle = FontStyle.normal});
 
   @override
   Widget build(BuildContext context) {
@@ -121,6 +157,7 @@ class TileText extends StatelessWidget {
             fontWeight: FontWeight.w600,
             fontSize: 15,
             color: color,
+            fontStyle: fontstyle,
           ),
         );
   }
