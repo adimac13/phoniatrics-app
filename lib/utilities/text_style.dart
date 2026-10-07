@@ -28,7 +28,8 @@ class Heading1Text extends StatelessWidget {
   final String textPL, textENG;
   final Color color;
   final FontStyle fontstyle;  
-  const Heading1Text({super.key, required this.textPL, required this.textENG, this.color = Colors.black, this.fontstyle = FontStyle.normal});
+  final TextAlign textAlign;
+  const Heading1Text({super.key, required this.textPL, required this.textENG, this.color = Colors.black, this.fontstyle = FontStyle.normal, this.textAlign = TextAlign.start});
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +43,8 @@ class Heading1Text extends StatelessWidget {
             fontSize: 18,
             color: color,
             fontStyle: fontstyle,
-          ),
+            ),
+          textAlign: textAlign,
         );
   }
 }

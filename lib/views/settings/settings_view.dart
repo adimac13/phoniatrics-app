@@ -26,7 +26,6 @@ class _SettingsViewState extends State<SettingsView> {
         ),
         child: SafeArea(
           child: SingleChildScrollView(
-            child: Padding(
             padding: const EdgeInsets.all(20),
             child: Column(
               children: const [
@@ -35,7 +34,6 @@ class _SettingsViewState extends State<SettingsView> {
                 ThemeSetting(),
               ],
             ),
-          ),
         ),
       ),
     )
