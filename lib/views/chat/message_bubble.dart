@@ -67,6 +67,8 @@ class _MessageBubbleState extends State<MessageBubble> with SingleTickerProvider
     return Heading2Text(
       textPL: widget.message.text, 
       textENG: widget.message.text, 
-      color: widget.message.isMe ? Colors.white : Colors.black);
+      color: widget.message.isMe ? Colors.white : Colors.black,
+      textAlign: TextAlign.start,
+    );
   }
 }

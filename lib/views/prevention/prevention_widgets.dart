@@ -47,6 +47,7 @@ class _NotificationSettingsTileState extends State<NotificationSettingsTile> {
           title: Heading2Text(
             textPL: "Otrzymuj codziennie powiadomienie o treningu głosowym o wybranej godzinie",
             textENG: "Receive a daily voice training reminder at a time of your choice",
+            textAlign: TextAlign.start,
           ),
           value: _notificationsEnabled,
           onChanged: _toggleNotifications,
