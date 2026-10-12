@@ -23,7 +23,7 @@ class ColorMenu extends StatelessWidget {
               children: [
                 Icon(Icons.circle, color: currentColor.color, size: 12),
                 const SizedBox(width: 8),
-                Heading4Text(textPL: labelPL, textENG: labelENG, color: const Color.fromARGB(255, 57, 55, 55)),
+                AppText.heading4(textPL: labelPL, textENG: labelENG, color: const Color.fromARGB(255, 57, 55, 55)),
               ],
             ),
             SizedBox(height: 8),
@@ -42,11 +42,11 @@ class ColorMenu extends StatelessWidget {
               dropdownMenuEntries: ThemeColor.values.map((themeColor) => themeColor.toDropdownMenuEntry(isPolish)).toList(),
 
               //TODO use text style from text_style
-              textStyle: GoogleFonts.poppins(                  
-                  fontWeight: FontWeight.w600,
-                  fontSize: 14,
-                  color: const Color.fromARGB(255, 112, 104, 104),
-                ),
+              textStyle: AppText.heading4(
+                textPL: '',
+                textENG: '',
+                color: const Color.fromARGB(255, 112, 104, 104)
+              ).textStyle,
               trailingIcon: const Icon(
                 Icons.keyboard_arrow_down_rounded,
                 size: 20,

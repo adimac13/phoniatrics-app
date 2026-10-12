@@ -75,12 +75,12 @@ class _PreventionViewState extends State<PreventionView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TitleText(textPL: "Powiadomienia", textENG: "Notifications"),
+                AppText.title(textPL: "Powiadomienia", textENG: "Notifications"),
                 NotificationSettingsTile(isPolish: isPolish),
                 const SizedBox(height: 16),
-                TitleText(textPL: "Podsumowanie", textENG: "Summary"),
+                AppText.title(textPL: "Podsumowanie", textENG: "Summary"),
                 const SizedBox(height: 16),
-                Heading2Text(
+                AppText.heading2(
                   textPL: 'Ilość zrealizowanych ćwiczeń w ostatnim tygodniu',
                   textENG: 'Number of exercises completed last week',
                 ),
@@ -125,7 +125,7 @@ class _PreventionViewState extends State<PreventionView> {
                               reservedSize: 30,
                               getTitlesWidget: (value, meta) {
                                 final i = value.toInt();
-                                return Heading2Text(textPL: days[i], textENG: days[i]);
+                                return AppText.heading2(textPL: days[i], textENG: days[i]);
                               },
                             ),
                           ),
@@ -153,7 +153,7 @@ class _PreventionViewState extends State<PreventionView> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                Heading2Text(
+                AppText.heading2(
                   textPL: 'Jakość głosu',
                   textENG: 'Voice Quality',
                 ),
@@ -190,7 +190,7 @@ class _PreventionViewState extends State<PreventionView> {
                             color: containterColor,
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: Heading3Text(textPL: '$value', textENG: '$value'),
+                          child: AppText.heading3(textPL: '$value', textENG: '$value'),
                         );
                       },
                     ),  

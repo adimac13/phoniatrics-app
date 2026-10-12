@@ -69,7 +69,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
           <ButtonSegment<String>>[
             ButtonSegment<String>(
               value: 'en',
-              label: Heading4Text(textPL: 'English', textENG: 'English', color: const Color.fromARGB(255, 57, 55, 55)),
+              label: AppText.heading4(textPL: 'English', textENG: 'English', color: const Color.fromARGB(255, 57, 55, 55)),
               icon: ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: CountryFlag.fromCountryCode('gb', theme: ImageTheme(width: 30, height: 20)),
@@ -77,7 +77,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
             ),
             ButtonSegment<String>(
               value: 'pl',
-              label: Heading4Text(textPL: 'Polski', textENG: 'Polish', color: const Color.fromARGB(255, 57, 55, 55)),
+              label: AppText.heading4(textPL: 'Polski', textENG: 'Polish', color: const Color.fromARGB(255, 57, 55, 55)),
               icon: ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: CountryFlag.fromCountryCode('pl', theme: ImageTheme(width: 30, height: 20)),
@@ -101,7 +101,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
           children: [
             Icon(Icons.format_quote_rounded, size: 16, color: Colors.red),
             const SizedBox(width: 8),
-            Heading4Text(textPL: 'Ciekawostka', textENG: 'Fun Fact', color: Colors.grey),
+            AppText.heading4(textPL: 'Ciekawostka', textENG: 'Fun Fact', color: Colors.grey),
           ]
         ),
         SizedBox(height: 8),
@@ -119,7 +119,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
             childDelegate: ListWheelChildLoopingListDelegate(
               children: List<Widget>.generate(
                 10,
-                (index) => Heading2Text(textPL: funfactList[index % funfactList.length], textENG: funfactList[index % funfactList.length], color: const Color.fromARGB(255, 58, 62, 67), fontstyle: FontStyle.italic, textAlign: TextAlign.center),
+                (index) => AppText.heading2(textPL: funfactList[index % funfactList.length], textENG: funfactList[index % funfactList.length], color: const Color.fromARGB(255, 58, 62, 67), fontStyle: FontStyle.italic, textAlign: TextAlign.center),
               ),
             ),
           ),)

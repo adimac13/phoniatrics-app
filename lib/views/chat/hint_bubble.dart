@@ -84,7 +84,7 @@ class _HintBubbleState extends State<HintBubble>
   }
 
   Widget _buildMessageContent() {
-    return Heading2Text(
+    return AppText.heading2(
       textPL: widget.message, 
       textENG: widget.message, 
       color: const Color.fromARGB(255, 0, 0, 0));

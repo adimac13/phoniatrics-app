@@ -24,7 +24,7 @@ class HomeMenuView extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
-                MainText(
+                AppText.main(
                   textPL: 'Na co masz ochotę?',
                   textENG: 'What do you want to do?',
                   color: Colors.red,

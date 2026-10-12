@@ -52,7 +52,7 @@ class _CountdownViewState extends State<CountdownView> {
           crossAxisAlignment: CrossAxisAlignment.center,
           spacing: 20,
           children: [
-                    TitleText(
+                    AppText.title(
                       textPL: "Przygotuj się!",
                       textENG: "Get ready!",
                       color: Colors.black,

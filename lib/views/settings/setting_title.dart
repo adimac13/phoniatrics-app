@@ -24,8 +24,8 @@ class SettingTitle extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Heading1Text(textPL: titlePL, textENG: titleENG),
-                  Heading2Text(textPL: subtitlePL, textENG: subtitleENG, color: Colors.grey),
+                  AppText.heading1(textPL: titlePL, textENG: titleENG),
+                  AppText.heading2(textPL: subtitlePL, textENG: subtitleENG, color: Colors.grey),
                 ],
               ),
             ],

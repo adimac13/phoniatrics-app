@@ -98,7 +98,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      TitleText(
+                      AppText.title(
                         textPL: "To twój głos",
                         textENG: "Here is your voice!",
                       ),
@@ -125,7 +125,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                               size: 20,
                             ),
                             SizedBox(width: 8),
-                            Heading1Text(
+                            AppText.heading1(
                               textPL: "Odtwórz",
                               textENG: "Play",
                               color: Colors.white,
@@ -170,10 +170,10 @@ class _AnalysisViewState extends State<AnalysisView> {
                                 width: 0.8,
                               ),
                             ),
-                            child: Heading2Text(
+                            child: AppText.heading2(
                               textPL: "Spektrogram Mela",
                               textENG: "Mel Spectrogram",
-                              fontstyle: FontStyle.italic,
+                              fontStyle: FontStyle.italic,
                             ),
                           ),
                         ],  
@@ -190,7 +190,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                       children: [
                         CircularProgressIndicator(),
                         SizedBox(height: 16),
-                        Heading1Text(textPL: "Ładuję model SI...", textENG: "Loading AI model...")
+                        AppText.heading1(textPL: "Ładuję model SI...", textENG: "Loading AI model...")
                       ],
                     ),
                   ),
@@ -215,7 +215,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                               color: Colors.white,
                               size: 20,
                             ),
-                          label: Heading1Text(
+                          label: AppText.heading1(
                               textPL: "Analiza prosta",
                               textENG: "Basic analysis",
                               color: Colors.white,
@@ -249,7 +249,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                               color: Colors.white,
                               size: 20,
                             ),
-                          label: Heading1Text(
+                          label: AppText.heading1(
                               textPL: "Analiza rozszerzona",
                               textENG: "Advanced analysis",
                               color: Colors.white,
@@ -304,7 +304,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                           ),
                           const SizedBox(width: 12),
                           Expanded(
-                            child: Heading1Text(
+                            child: AppText.heading1(
                               textPL: isHealthy!
                                   ? "Twój głos jest zdrowy"
                                   : "Twój głos jest chory",

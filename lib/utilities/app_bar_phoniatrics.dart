@@ -14,7 +14,7 @@ class AppBarPhoniatrics extends StatelessWidget implements PreferredSizeWidget{
   @override
   Widget build(BuildContext context) {
     return AppBar(
-        title: TitleText(
+        title: AppText.title(
           textPL: titlePL,
           textENG: titleENG,
           color: Colors.white,

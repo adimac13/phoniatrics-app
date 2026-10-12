@@ -29,7 +29,7 @@ class MenuTile extends StatelessWidget {
             children: [
               Icon(icon, size: 40, color: Theme.of(context).primaryColor),
               const SizedBox(height: 10),
-              TileText(
+              AppText.tile(
                 textPL: title,
                 textENG: title,
               ),

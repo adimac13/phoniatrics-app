@@ -44,7 +44,7 @@ class _NotificationSettingsTileState extends State<NotificationSettingsTile> {
       
       children: [
         SwitchListTile(
-          title: Heading2Text(
+          title: AppText.heading2(
             textPL: "Otrzymuj codziennie powiadomienie o treningu głosowym o wybranej godzinie",
             textENG: "Receive a daily voice training reminder at a time of your choice",
             textAlign: TextAlign.start,
@@ -72,9 +72,9 @@ class _NotificationSettingsTileState extends State<NotificationSettingsTile> {
               }
             }
           },
-          child: Heading2Text(textPL: 'Wybierz godzinę', textENG: 'Pick time'),
+          child: AppText.heading2(textPL: 'Wybierz godzinę', textENG: 'Pick time'),
         ),
-        Heading2Text(textPL: TimeOfDay(hour: _hour, minute: _minute).format(context), textENG: TimeOfDay(hour: _hour, minute: _minute).format(context)),
+        AppText.heading2(textPL: TimeOfDay(hour: _hour, minute: _minute).format(context), textENG: TimeOfDay(hour: _hour, minute: _minute).format(context)),
       ],
     );
   }

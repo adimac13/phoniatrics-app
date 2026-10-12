@@ -57,7 +57,7 @@ class _CheckingViewState extends State<CheckingView> {
                       ),
                     ],
                   ),
-                  child: Heading1Text(textPL: textPL, textENG: textENG)
+                  child: AppText.heading1(textPL: textPL, textENG: textENG)
                 ),
                 const SizedBox(height: 24),
                 SizedBox(
@@ -79,7 +79,7 @@ class _CheckingViewState extends State<CheckingView> {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: Heading1Text(
+                    child: AppText.heading1(
                       textPL: 'Rozpocznij test',
                       textENG: 'Start test',
                       color: Colors.white,

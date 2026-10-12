@@ -82,7 +82,7 @@ class _RecordingViewState extends State<RecordingView> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              TitleText(
+              AppText.title(
                 textPL: 'Nagrywanie...',
                 textENG: 'Recording...',
                 color: Colors.red,
@@ -118,7 +118,7 @@ class _RecordingViewState extends State<RecordingView> {
 
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: TitleText(textPL: 'Zatrzymaj nagrywanie', textENG: 'Stop recording', color: Colors.white),
+                    child: AppText.title(textPL: 'Zatrzymaj nagrywanie', textENG: 'Stop recording', color: Colors.white),
                   ),
                 
                 ),

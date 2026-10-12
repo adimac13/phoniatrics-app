@@ -111,14 +111,14 @@ class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Heading1Text(textPL: 'O tym ćwiczeniu', textENG: 'About this Excercise', color: CupertinoColors.secondaryLabel),
+                      AppText.heading1(textPL: 'O tym ćwiczeniu', textENG: 'About this Excercise', color: CupertinoColors.secondaryLabel),
                       const SizedBox(height: 12),
 
-                      Heading2Text(textPL: widget.exercise.subtitlePL, textENG: widget.exercise.subtitleENG, color: const Color(0xFF4B5563)),
+                      AppText.heading2(textPL: widget.exercise.subtitlePL, textENG: widget.exercise.subtitleENG, color: const Color(0xFF4B5563)),
 
                       const SizedBox(height: 28),
 
-                      Heading1Text(textPL: "Jak wykonać to ćwiczenie", textENG: "How to Perform this excercise", color: const Color(0xFF1F2937)),
+                      AppText.heading1(textPL: "Jak wykonać to ćwiczenie", textENG: "How to Perform this excercise", color: const Color(0xFF1F2937)),
 
                       const SizedBox(height: 20),
 
@@ -144,12 +144,12 @@ class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
                                   shape: BoxShape.circle,
                                 ),
                                 child: Center(
-                                  child: Heading1Text(textPL: '$stepNumber', textENG: '$stepNumber', color: Colors.purple.shade700)
+                                  child: AppText.heading1(textPL: '$stepNumber', textENG: '$stepNumber', color: Colors.purple.shade700)
                                 ),
                               ),
                               const SizedBox(width: 16),
                               Expanded(
-                                child: Heading2Text(textPL: stepText, textENG: stepText, color: const Color(0xFF4B5563)),
+                                child: AppText.heading2(textPL: stepText, textENG: stepText, color: const Color(0xFF4B5563)),
                               ),
                             ],
                           ),
@@ -174,7 +174,7 @@ class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
                             widget.progresState!.markAsCompleted(widget.exercise.id);
                             setState(() {});
                           },
-                          child: Heading1Text(
+                          child: AppText.heading1(
                             textPL: isCompleted ? 'Ukończono!' : 'Oznacz jako ukończone',
                             textENG: isCompleted ? 'Completed!' : 'Mark as completed',
                             color: Colors.white,

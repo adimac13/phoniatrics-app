@@ -60,7 +60,7 @@ class ExcercisesView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    TitleText(
+                    AppText.title(
                       textPL: 'Jakie ćwiczenia cię interesują?',
                       textENG: 'What exercises are you interested in?',
                       color: Colors.red,

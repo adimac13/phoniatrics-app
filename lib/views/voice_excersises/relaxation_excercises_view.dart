@@ -30,7 +30,7 @@ class RelaxationExcercisesView extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
-                TitleText(
+                AppText.title(
                   textPL: 'Wybierz ćwiczenie',
                   textENG: 'Choose excercise',
                   color: Colors.red,
