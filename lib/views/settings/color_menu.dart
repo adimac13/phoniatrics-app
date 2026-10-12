@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
 import 'package:phoniatrics_app/views/settings/theme_color.dart';
@@ -41,7 +40,6 @@ class ColorMenu extends StatelessWidget {
               initialSelection: colorIdx == 1 ? SettingsScope.of(context).color1 : SettingsScope.of(context).color2,
               dropdownMenuEntries: ThemeColor.values.map((themeColor) => themeColor.toDropdownMenuEntry(isPolish)).toList(),
 
-              //TODO use text style from text_style
               textStyle: AppText.heading4(
                 textPL: '',
                 textENG: '',
