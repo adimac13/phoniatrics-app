@@ -41,7 +41,7 @@ class _MessageInputState extends State<MessageInput> {
         color: Colors.grey[200],
         boxShadow: [
           BoxShadow(
-            color: const Color.fromARGB(255, 233, 58, 58),
+            color: Theme.of(context).primaryColor.withAlpha(200),
             spreadRadius: 1,
             blurRadius: 5,
             offset: const Offset(0, -3),
@@ -54,7 +54,7 @@ class _MessageInputState extends State<MessageInput> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 244, 190, 190),
+                color: Theme.of(context).primaryColor.withAlpha(100),
                 borderRadius: BorderRadius.circular(24),
               ),
               child: TextField(
@@ -77,7 +77,7 @@ class _MessageInputState extends State<MessageInput> {
               height: 48,
               child: Container(
                 decoration: BoxDecoration(
-                  color: _hasText ? const Color.fromARGB(255, 237, 59, 59) : const Color.fromARGB(255, 168, 86, 86),
+                  color: _hasText ? Theme.of(context).primaryColor : Theme.of(context).primaryColor.withAlpha(100),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(

@@ -23,6 +23,13 @@ class SettingsController extends ChangeNotifier {
   int get notificationsMinute => _settings.notificationsMinute;
   ThemeColor get color1 => _settings.color1;
   ThemeColor get color2 => _settings.color2;
+  Color get mainColor {
+    final blended = Color.lerp(color1.color, color2.color, 0.5)!;
+    final hsv = HSVColor.fromColor(blended);
+    return hsv
+        .withSaturation(0.6)
+        .toColor();
+  }
 
   Future<void> init() async {
     await _notificationService.init();

@@ -85,15 +85,15 @@ class _RecordingViewState extends State<RecordingView> {
               AppText.title(
                 textPL: 'Nagrywanie...',
                 textENG: 'Recording...',
-                color: Colors.red,
+                color: Theme.of(context).primaryColor,
               ),
               const SizedBox(height: 24),
               AudioWaveforms(
                 enableGesture: true,
                 size: Size(MediaQuery.of(context).size.width * 0.8, 120),
                 recorderController: recorderController,
-                waveStyle: const WaveStyle(
-                  waveColor: Colors.red,
+                waveStyle: WaveStyle(
+                  waveColor: Theme.of(context).primaryColor,
                   extendWaveform: true,
                   showMiddleLine: false,
                 ),
@@ -109,7 +109,7 @@ class _RecordingViewState extends State<RecordingView> {
                   onPressed: _stopRecording,
 
                   style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color.fromARGB(255, 219, 125, 125),
+                      backgroundColor: Theme.of(context).primaryColor.withAlpha(130),
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),

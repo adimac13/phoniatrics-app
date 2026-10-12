@@ -15,7 +15,7 @@ class SettingTitle extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: Colors.red.withAlpha(30),
+                  color: Theme.of(context).primaryColor.withAlpha(30),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: icon,

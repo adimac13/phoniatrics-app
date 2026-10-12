@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
-import 'package:phoniatrics_app/utilities/menu_title.dart';
+import 'package:phoniatrics_app/utilities/menu_tile.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
 
 class HomeMenuView extends StatelessWidget {
@@ -27,7 +27,7 @@ class HomeMenuView extends StatelessWidget {
                 AppText.main(
                   textPL: 'Na co masz ochotę?',
                   textENG: 'What do you want to do?',
-                  color: Colors.red,
+                  color: Theme.of(context).primaryColor,
                 ),
                 const SizedBox(height: 20),
                 Expanded(

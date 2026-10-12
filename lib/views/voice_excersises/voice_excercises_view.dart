@@ -63,7 +63,7 @@ class ExcercisesView extends StatelessWidget {
                     AppText.title(
                       textPL: 'Jakie ćwiczenia cię interesują?',
                       textENG: 'What exercises are you interested in?',
-                      color: Colors.red,
+                      color: Theme.of(context).primaryColor,
                     ),
                     const SizedBox(height: 40, width: 80),
                     Expanded(

@@ -200,7 +200,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                       Expanded(
                         child: ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Color.fromARGB(255, 224, 112, 112),
+                            backgroundColor: Theme.of(context).primaryColor.withAlpha(130),
                             shadowColor: Colors.black,
                             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 10),
                             shape: RoundedRectangleBorder(
@@ -227,7 +227,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                       Expanded(
                         child: ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color.fromARGB(255, 224, 112, 112),
+                            backgroundColor: Theme.of(context).primaryColor.withAlpha(130),
                             shadowColor: Colors.black,
                             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 10),
                             shape: RoundedRectangleBorder(

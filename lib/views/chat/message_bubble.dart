@@ -46,7 +46,7 @@ class _MessageBubbleState extends State<MessageBubble> with SingleTickerProvider
                   constraints: BoxConstraints(maxHeight: 280),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: widget.message.isMe ? const Color.fromARGB(255, 241, 53, 53) : const Color.fromARGB(255, 248, 186, 186),
+                    color: widget.message.isMe ? Theme.of(context).primaryColor.withAlpha(190) : Theme.of(context).primaryColor.withAlpha(70),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: _buildMessageContent(),

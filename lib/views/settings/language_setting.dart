@@ -48,7 +48,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
           titleENG: 'Language',
           subtitlePL: 'Wybierz język aplikacji',
           subtitleENG: 'Select app language',
-          icon: Icon(Icons.translate_rounded, size: 27, color: Colors.red),
+          icon: Icon(Icons.translate_rounded, size: 27, color: Theme.of(context).primaryColor),
         ),
 
         SizedBox(height: 16),
@@ -58,7 +58,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
           showSelectedIcon: false,
           style: SegmentedButton.styleFrom(
             backgroundColor: const Color.fromARGB(255, 250, 250, 250),
-            selectedBackgroundColor: const Color.fromARGB(255, 234, 103, 96),
+            selectedBackgroundColor: Theme.of(context).primaryColor.withAlpha(130),
             side: const BorderSide(color: Color(0xFFE2E8F0)),
             
             shape: RoundedRectangleBorder(
@@ -99,7 +99,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.format_quote_rounded, size: 16, color: Colors.red),
+            Icon(Icons.format_quote_rounded, size: 16, color: Theme.of(context).primaryColor),
             const SizedBox(width: 8),
             AppText.heading4(textPL: 'Ciekawostka', textENG: 'Fun Fact', color: Colors.grey),
           ]

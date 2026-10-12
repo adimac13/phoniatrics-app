@@ -32,7 +32,7 @@ class ArticulationExcercisesView extends StatelessWidget {
                 AppText.title(
                   textPL: 'Wybierz ćwiczenie',
                   textENG: 'Choose excercise',
-                  color: Colors.red,
+                  color: Theme.of(context).primaryColor,
                 ),
                 const SizedBox(height: 40, width: 80),
                 Expanded(

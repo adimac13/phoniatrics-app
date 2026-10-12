@@ -59,7 +59,7 @@ class _CountdownViewState extends State<CountdownView> {
                     ),
 
                     Text(seconds.toString(), style: GoogleFonts.poppins(
-                      color: Colors.red,
+                      color: Theme.of(context).primaryColor,
                       fontSize: 80.0,
                       fontWeight: FontWeight.w600,
                   ),

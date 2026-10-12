@@ -22,7 +22,7 @@ class ThemeSetting extends StatelessWidget {
           titleENG: 'Theme',
           subtitlePL: 'Wybierz motyw aplikacji',
           subtitleENG: 'Select app theme',
-          icon: Icon(Icons.palette_outlined, size: 27, color: Colors.red),
+          icon: Icon(Icons.palette_outlined, size: 27, color: Theme.of(context).primaryColor),
         ),
 
         SizedBox(height: 16),

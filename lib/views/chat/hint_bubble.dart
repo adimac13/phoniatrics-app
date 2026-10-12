@@ -42,12 +42,12 @@ class _HintBubbleState extends State<HintBubble>
                           vertical: 12,
                         ),
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color.fromARGB(255, 247, 194, 194), Color.fromARGB(255, 252, 83, 83)],
+                          gradient: LinearGradient(
+                            colors: [Theme.of(context).primaryColor.withAlpha(20), Theme.of(context).primaryColor.withAlpha(130)],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                           ),
-                          borderRadius: const BorderRadius.only(
+                          borderRadius: BorderRadius.only(
                             topLeft: Radius.circular(20),
                             topRight: Radius.circular(20),
                             bottomLeft: Radius.circular(20),
@@ -55,13 +55,12 @@ class _HintBubbleState extends State<HintBubble>
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color.fromARGB(255, 255, 0, 0)
-                                  .withValues(alpha: 0.35),
+                              color: Theme.of(context).primaryColor.withAlpha(60),
                               blurRadius: 6,
                             ),
                           ],
                           border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.35),
+                            color: Theme.of(context).primaryColor,
                             width: 1,
                           ),
                         ),
@@ -87,6 +86,6 @@ class _HintBubbleState extends State<HintBubble>
     return AppText.heading2(
       textPL: widget.message, 
       textENG: widget.message, 
-      color: const Color.fromARGB(255, 0, 0, 0));
+      color: Colors.black);
   }
 }

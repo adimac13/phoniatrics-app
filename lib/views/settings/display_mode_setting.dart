@@ -33,7 +33,7 @@ class _DisplayModeSettingState extends State<DisplayModeSetting> {
             icon: Icon(
               Icons.display_settings_rounded,
               size: 27,
-              color: Colors.red,
+              color: Theme.of(context).primaryColor,
             ),
           ),
 
@@ -47,7 +47,7 @@ class _DisplayModeSettingState extends State<DisplayModeSetting> {
                   Expanded(
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Color.fromARGB(255, 216, 115, 115),
+                        backgroundColor: Theme.of(context).primaryColor.withAlpha(130),
                         shadowColor: Colors.black26,
                         padding: const EdgeInsets.all(5),
                         shape: RoundedRectangleBorder(
@@ -93,7 +93,7 @@ class _DisplayModeSettingState extends State<DisplayModeSetting> {
                   Expanded(
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Color.fromARGB(255, 216, 115, 115),
+                        backgroundColor: Theme.of(context).primaryColor.withAlpha(130),
                         shadowColor: Colors.black26,
                         padding: const EdgeInsets.all(5),
                         shape: RoundedRectangleBorder(

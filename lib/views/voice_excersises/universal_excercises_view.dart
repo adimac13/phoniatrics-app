@@ -82,7 +82,7 @@ class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
                                     child: Icon(
                                       Icons.play_arrow,
                                       size: 35,
-                                      color: Colors.purple.shade700,
+                                      color: Theme.of(context).primaryColor.withAlpha(200),
                                     ),
                                   )
                                 : const SizedBox.expand(), 
@@ -140,11 +140,11 @@ class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
                                 width: 28,
                                 height: 28,
                                 decoration: BoxDecoration(
-                                  color: Colors.purple.shade50,
+                                  color: Theme.of(context).primaryColor.withAlpha(50),
                                   shape: BoxShape.circle,
                                 ),
                                 child: Center(
-                                  child: AppText.heading1(textPL: '$stepNumber', textENG: '$stepNumber', color: Colors.purple.shade700)
+                                  child: AppText.heading1(textPL: '$stepNumber', textENG: '$stepNumber', color: Theme.of(context).primaryColor.withAlpha(200))
                                 ),
                               ),
                               const SizedBox(width: 16),
@@ -165,7 +165,7 @@ class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
                             backgroundColor:
                                 widget.progresState!.isCompleted(widget.exercise.id)
                                 ? Colors.green
-                                : Colors.purple.shade700,
+                                : Theme.of(context).primaryColor.withAlpha(200),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(15),
                             ),

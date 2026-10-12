@@ -16,6 +16,7 @@ import 'package:phoniatrics_app/views/voice_excersises/voice_excercises_view.dar
 import 'package:phoniatrics_app/views/prevention/voice_pathology_prevention_view.dart';
 import 'package:phoniatrics_app/views/voice_test/voice_recording_view.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:color_type_converter/color_type_converter.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,8 +35,12 @@ void main() async{
   initializeDateFormatting().then((_) => runApp(
     SettingsScope(
       settingsController: settingsController,
-      child: MaterialApp(
-          theme: ThemeData(useMaterial3: false, primarySwatch: Colors.red),
+      child: Builder(
+        builder: (context) {
+          final mainColor = SettingsScope.of(context).mainColor;
+          
+          return MaterialApp(
+          theme: ThemeData(useMaterial3: false, primarySwatch: ColorConverter<MaterialColor>().convert(mainColor),),
           home: HomeMenuView(),
           routes: {
             '/exerciseRoute': (context) => ExcercisesView(
@@ -72,8 +77,9 @@ void main() async{
 
             '/userProfileRoute': (context) => UserProfileView(),
           },
-        ),
-      )
-    )
-  );
+        );
+        }
+      ),
+    ),
+  ));
 }
