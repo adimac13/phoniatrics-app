@@ -1,19 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:phoniatrics_app/utilities/text_style.dart';
 
 class ExcercisesTile extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final String progressText;
+  final String titlePL;
+  final String titleENG;
+  final String subtitlePL;
+  final String subtitleENG;
+  final String progressTextPL;
+  final String progressTextENG;
   final String percentText;
   final double progressValue;
   final IconData icon;
   final String routeName;
   const ExcercisesTile({
     super.key,
-    required this.title,
-    required this.subtitle,
-    required this.progressText,
+    required this.titlePL,
+    required this.titleENG,
+    required this.subtitlePL,
+    required this.subtitleENG,
+    required this.progressTextPL,
+    required this.progressTextENG,
     required this.percentText,
     required this.progressValue,
     required this.icon,
@@ -48,43 +54,17 @@ class ExcercisesTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      title,
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16,
-                        color: Colors.black87,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
+                    AppText.heading1(textPL: titlePL, textENG: titleENG),
 
-                    Text(
-                      subtitle,
-                      style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        color: Colors.grey.shade600,
-                      ),
-                    ),
+                    const SizedBox(height: 4),
+                    AppText.heading3(textPL: subtitlePL, textENG: subtitleENG, color: Colors.grey.shade600),
                     const SizedBox(height: 16),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          progressText,
-                          style: GoogleFonts.poppins(
-                            fontSize: 11,
-                            color: Colors.grey.shade600,
-                          ),
-                        ),
-                        Text(
-                          percentText,
-                          style: GoogleFonts.poppins(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.blue.shade700,
-                          ),
-                        ),
+                        AppText.heading3(textPL: progressTextPL, textENG: progressTextENG, color: Colors.grey.shade600),
+                        AppText.heading3(textPL: percentText, textENG: percentText, color: Colors.blue.shade700),
                       ],
                     ),
                     const SizedBox(height: 6),

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/utilities/exercise.dart';
 import 'package:phoniatrics_app/utilities/progres_state.dart';
-import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
+import 'package:phoniatrics_app/utilities/text_style.dart';
 import 'package:phoniatrics_app/views/voice_excersises/universal_excercises_view.dart';
 
 class Excercisesv2Tile extends StatelessWidget {
@@ -17,7 +16,6 @@ class Excercisesv2Tile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
 
     return AnimatedBuilder(
       animation: Listenable.merge([progresState]),
@@ -47,29 +45,22 @@ class Excercisesv2Tile extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          exercise.title(isPolish),
-                          style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 16,
-                            color: Colors.black87,
-                          ),
+                        AppText.heading1(
+                          textPL: exercise.titlePL,
+                          textENG: exercise.titleENG,
+                          color: Colors.black87,
                         ),
                         const SizedBox(height: 4),
-                        Text(
-                          exercise.subtitle(isPolish),
-                          style: GoogleFonts.poppins(
-                            fontSize: 12,
-                            color: Colors.grey.shade600,
-                          ),
+                        AppText.heading3(
+                          textPL: exercise.subtitlePL,
+                          textENG: exercise.subtitleENG,
+                          color: Colors.grey.shade600,
                         ),
                         const SizedBox(height: 10),
-                        Text(
-                          exercise.time,
-                          style: GoogleFonts.poppins(
-                            fontSize: 10,
-                            color: Colors.grey.shade600,
-                          ),
+                        AppText.heading3(
+                          textPL: exercise.time,
+                          textENG: exercise.time,
+                          color: Colors.grey.shade600,
                         ),
                         const SizedBox(height: 16),
                       ],

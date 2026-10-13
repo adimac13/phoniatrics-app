@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/views/settings/theme_color.dart';
+import 'package:phoniatrics_app/views/settings/display_mode.dart';
 
 class AppSettings {
   final Locale appLanguage;
@@ -7,6 +8,7 @@ class AppSettings {
   final int notificationsHour;
   final int notificationsMinute;
   final ThemeColor color1, color2;
+  final DisplayMode displayMode;
 
   const AppSettings({ required this.appLanguage,
     required this.notificationsEnabled,
@@ -14,6 +16,7 @@ class AppSettings {
     required this.notificationsMinute,
     required this.color1,
     required this.color2,
+    required this.displayMode,
   });
 
   AppSettings copyWith({
@@ -23,6 +26,7 @@ class AppSettings {
     int? notificationsMinute,
     ThemeColor? color1,
     ThemeColor? color2,
+    DisplayMode? displayMode,
   }) {
     return AppSettings(
       appLanguage: appLanguage ?? this.appLanguage,
@@ -31,6 +35,7 @@ class AppSettings {
       notificationsMinute: notificationsMinute ?? this.notificationsMinute,
       color1: color1 ?? this.color1,
       color2: color2 ?? this.color2,
+      displayMode: displayMode ?? this.displayMode,
     );
   }
 }

@@ -21,12 +21,14 @@ class SettingTitle extends StatelessWidget {
                 child: icon,
               ),
               const SizedBox(width: 8),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText.heading1(textPL: titlePL, textENG: titleENG),
-                  AppText.heading2(textPL: subtitlePL, textENG: subtitleENG, color: Colors.grey),
-                ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppText.heading1(textPL: titlePL, textENG: titleENG),
+                    AppText.heading2(textPL: subtitlePL, textENG: subtitleENG, color: Colors.grey),
+                  ],
+                ),
               ),
             ],
           );

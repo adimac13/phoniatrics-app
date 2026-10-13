@@ -40,22 +40,11 @@ class RelaxationExcercisesView extends StatelessWidget {
                   child: Column(
                     spacing: 20,
                     children: [
-                      Excercisesv2Tile(
-                        exercise: relaxationExercises[0],
-                        progresState: progresState,
-                      ),
-                      Excercisesv2Tile(
-                        exercise: relaxationExercises[1],
-                        progresState: progresState,
-                      ),
-                      Excercisesv2Tile(
-                        exercise: relaxationExercises[2],
-                        progresState: progresState,
-                      ),
-                      Excercisesv2Tile(
-                        exercise: relaxationExercises[3],
-                        progresState: progresState,
-                      ),
+                      for (var exercise in relaxationExercises)
+                        Excercisesv2Tile(
+                          exercise: exercise,
+                          progresState: progresState,
+                        ),
                     ],
                   ),
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
+import 'package:phoniatrics_app/views/settings/display_mode.dart';
 import 'package:phoniatrics_app/views/settings/setting_title.dart';
 
 class DisplayModeSetting extends StatefulWidget {
@@ -54,7 +55,9 @@ class _DisplayModeSettingState extends State<DisplayModeSetting> {
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                      onPressed: () async {},
+                      onPressed: () async {
+                        await SettingsScope.of(context).setDisplayMode(DisplayMode.standard);
+                      },
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -100,7 +103,9 @@ class _DisplayModeSettingState extends State<DisplayModeSetting> {
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                      onPressed: () async {},
+                      onPressed: () async {
+                        await SettingsScope.of(context).setDisplayMode(DisplayMode.simplified);
+                      },
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [

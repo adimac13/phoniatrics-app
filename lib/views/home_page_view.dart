@@ -3,6 +3,7 @@ import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/menu_tile.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
+import 'package:phoniatrics_app/views/settings/display_mode.dart';
 
 class HomeMenuView extends StatelessWidget {
   const HomeMenuView({super.key});
@@ -10,6 +11,9 @@ class HomeMenuView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
+
+    // TODO clean up the display mode handling
+    final isStandard = SettingsScope.of(context).displayMode == DisplayMode.standard;
 
     return Scaffold(
       appBar: AppBarPhoniatrics(titlePL: "Zdrowie głosu", titleENG: "Voice health"),
@@ -21,7 +25,7 @@ class HomeMenuView extends StatelessWidget {
         ),
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.only(left: 20, right: 20, top: 20),
             child: Column(
               children: [
                 AppText.main(
@@ -32,7 +36,7 @@ class HomeMenuView extends StatelessWidget {
                 const SizedBox(height: 20),
                 Expanded(
                   child: GridView.count(
-                    crossAxisCount: 2,
+                    crossAxisCount: isStandard ? 2 : 1,
                     crossAxisSpacing: 20,
                     mainAxisSpacing: 20,
                     children: [
@@ -48,12 +52,12 @@ class HomeMenuView extends StatelessWidget {
                         icon: Icons.fitness_center,
                         routeName: '/exerciseRoute',
                       ),
-                      MenuTile(
+                      if (isStandard) MenuTile(
                         title: isPolish ? 'Profilaktyka' : 'Prevention',
                         icon: Icons.health_and_safety,
                         routeName: '/preventionRoute',
                       ),
-                      MenuTile(
+                      if (isStandard) MenuTile(
                         title: isPolish ? 'Czat' : 'Chat',
                         icon: Icons.question_answer_outlined,
                         routeName: '/chatRoute',
@@ -63,10 +67,10 @@ class HomeMenuView extends StatelessWidget {
                         icon: Icons.settings,
                         routeName: '/settingsRoute',
                       ),
-                      MenuTile(
-                        title: isPolish ? 'Profil użytkownika' : 'User Profile',
-                        icon: Icons.person,
-                        routeName: '/userProfileRoute',
+                      if (isStandard) MenuTile(
+                        title: isPolish ? 'Dowiedz się więcej' : 'Learn more',
+                        icon: Icons.medical_information,
+                        routeName: '/informationRoute',
                       )
                     ],
                   ),

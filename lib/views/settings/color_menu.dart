@@ -44,7 +44,7 @@ class ColorMenu extends StatelessWidget {
                 textPL: '',
                 textENG: '',
                 color: const Color.fromARGB(255, 112, 104, 104)
-              ).textStyle,
+              ).textStyle(context),
               trailingIcon: const Icon(
                 Icons.keyboard_arrow_down_rounded,
                 size: 20,

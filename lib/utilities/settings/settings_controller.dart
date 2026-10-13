@@ -3,6 +3,7 @@ import 'package:phoniatrics_app/utilities/settings/app_settings.dart';
 import 'package:phoniatrics_app/utilities/settings/notification_service.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_service.dart';
 import 'package:phoniatrics_app/views/settings/theme_color.dart';
+import 'package:phoniatrics_app/views/settings/display_mode.dart';
 
 class SettingsController extends ChangeNotifier {
   AppSettings _settings = AppSettings(
@@ -12,6 +13,7 @@ class SettingsController extends ChangeNotifier {
     notificationsMinute: 0,
     color1: ThemeColor.white,
     color2: ThemeColor.red,
+    displayMode: DisplayMode.standard,
   );
 
   final NotificationService _notificationService = NotificationService();
@@ -23,6 +25,7 @@ class SettingsController extends ChangeNotifier {
   int get notificationsMinute => _settings.notificationsMinute;
   ThemeColor get color1 => _settings.color1;
   ThemeColor get color2 => _settings.color2;
+  DisplayMode get displayMode => _settings.displayMode;
   Color get mainColor {
     final blended = Color.lerp(color1.color, color2.color, 0.5)!;
     final hsv = HSVColor.fromColor(blended);
@@ -81,6 +84,14 @@ class SettingsController extends ChangeNotifier {
       await _settingService.updateNotificationsTime(hour, minute);
     }
 
+  }
+
+  Future<void> setDisplayMode(DisplayMode displayMode) async {
+    if (_settings.displayMode == displayMode) return;
+
+    _settings = _settings.copyWith(displayMode: displayMode);
+    notifyListeners();
+    await _settingService.updateDisplayMode(displayMode);
   }
 
 }

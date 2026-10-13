@@ -21,8 +21,7 @@ class Exercise {
     required this.video
   });
 
-  String title(bool isPolish) => isPolish ? titlePL : titleENG;
-  String subtitle(bool isPolish) => isPolish ? subtitlePL : subtitleENG;
+
   String instruction(bool isPolish) =>
       isPolish ? instructionPL : instructionENG;
 }

@@ -5,7 +5,7 @@ import 'package:phoniatrics_app/utilities/settings/settings_controller.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/views/chat/chat_view.dart';
 import 'package:phoniatrics_app/views/settings/settings_view.dart';
-import 'package:phoniatrics_app/views/user_profile/user_profile_view.dart';
+import 'package:phoniatrics_app/views/information/information_view.dart';
 import 'package:phoniatrics_app/views/voice_excersises/articulation_excercises_view.dart';
 import 'package:phoniatrics_app/views/voice_excersises/breathing_excercise_view.dart';
 import 'package:phoniatrics_app/views/home_page_view.dart';
@@ -75,7 +75,7 @@ void main() async{
 
             '/settingsRoute': (context) => SettingsView(),
 
-            '/userProfileRoute': (context) => UserProfileView(),
+            '/informationRoute': (context) => InformationView(),
           },
         );
         }

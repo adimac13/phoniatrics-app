@@ -39,26 +39,11 @@ class ArticulationExcercisesView extends StatelessWidget {
                   child: Column(
                     spacing: 20,
                     children: [
-                      Excercisesv2Tile(
-                        exercise: articulationExercises[0],
-                        // languageState: languageState,
-                        progresState: progresState,
-                      ),
-                      Excercisesv2Tile(
-                        exercise: articulationExercises[1],
-                        // languageState: languageState,
-                        progresState: progresState,
-                      ),
-                      Excercisesv2Tile(
-                        exercise: articulationExercises[2],
-                        // languageState: languageState,
-                        progresState: progresState,
-                      ),
-                      Excercisesv2Tile(
-                        exercise: articulationExercises[3],
-                        // languageState: languageState,
-                        progresState: progresState,
-                      ),
+                      for (var exercise in articulationExercises)
+                        Excercisesv2Tile(
+                          exercise: exercise,
+                          progresState: progresState,
+                        ),
                     ],
                   ),
                 ),

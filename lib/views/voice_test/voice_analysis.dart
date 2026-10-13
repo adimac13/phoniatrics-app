@@ -223,13 +223,13 @@ class _AnalysisViewState extends State<AnalysisView> {
                             ),
                         ),
                       ),
-                      const SizedBox(width: 16),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Theme.of(context).primaryColor.withAlpha(130),
                             shadowColor: Colors.black,
-                            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 10),
+                            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 4),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                             ),

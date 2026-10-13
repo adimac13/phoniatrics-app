@@ -32,6 +32,7 @@ class MenuTile extends StatelessWidget {
               AppText.tile(
                 textPL: title,
                 textENG: title,
+                textAlign: TextAlign.center,
               ),
             ],
           ),

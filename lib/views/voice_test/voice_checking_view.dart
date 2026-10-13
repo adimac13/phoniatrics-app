@@ -15,9 +15,6 @@ class _CheckingViewState extends State<CheckingView> {
 
   @override
   Widget build(BuildContext context) {
-    // final isPolish = widget.languageState?.locale.languageCode == 'pl';
-    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
-
     String textPL = 'Przed rozpoczęciem testu upewnij się, że spełnione są poniższe warunki.\n\n'
                                   '1. W pomieszczeniu panuje cisza.\n\n'
                                   '2. Znajdujesz się w odległości ok. 20 cm od głośnika.\n\n'

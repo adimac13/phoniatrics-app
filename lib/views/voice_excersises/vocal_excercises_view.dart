@@ -39,22 +39,11 @@ class VocalView extends StatelessWidget {
                   child: Column(
                     spacing: 20,
                     children: [
-                      Excercisesv2Tile(
-                        exercise: vocalExercises[0],
-                        progresState: progresState,
-                      ),
-                      Excercisesv2Tile(
-                        exercise: vocalExercises[1],
-                        progresState: progresState,
-                      ),
-                      Excercisesv2Tile(
-                        exercise: vocalExercises[2],
-                        progresState: progresState,
-                      ),
-                      Excercisesv2Tile(
-                        exercise: vocalExercises[3],
-                        progresState: progresState,
-                      ),
+                      for (var exercise in vocalExercises)
+                        Excercisesv2Tile(
+                          exercise: exercise,
+                          progresState: progresState,
+                        ),
                     ],
                   ),
                 ),

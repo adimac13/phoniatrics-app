@@ -15,7 +15,6 @@ class ExcercisesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
     progresState?.resetStatistics();
     
     return AnimatedBuilder(
@@ -55,83 +54,73 @@ class ExcercisesView extends StatelessWidget {
               ),
             ),
             child: SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText.title(
-                      textPL: 'Jakie ćwiczenia cię interesują?',
-                      textENG: 'What exercises are you interested in?',
-                      color: Theme.of(context).primaryColor,
-                    ),
-                    const SizedBox(height: 40, width: 80),
-                    Expanded(
-                      child: Column(
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppText.title(
+                        textPL: 'Jakie ćwiczenia cię interesują?',
+                        textENG: 'What exercises are you interested in?',
+                        color: Theme.of(context).primaryColor,
+                      ),
+                      const SizedBox(height: 40, width: 80),
+                      Column(
                         spacing: 20,
                         children: [
-                          ExcercisesTile(
-                            title: isPolish
-                                ? 'Ćwiczenia oddechowe'
-                                : 'Breathing Excercises',
-                            subtitle: isPolish
-                                ? 'Popraw kontrolę oddechu'
-                                : 'Improve breath control',
-                            progressText: isPolish
-                                ? '$completedBreathing z ${breathingExercises.length} ćwiczeń ukończonych'
-                                : '$completedBreathing of ${breathingExercises.length} exercises completed',
-                            percentText: '${(valBreathing * 100).toInt()}%',
-                            progressValue: valBreathing,
-                            icon: Icons.air,
-                            routeName: '/breathingRoute',
-                          ),
-                          ExcercisesTile(
-                            title: isPolish
-                                ? 'Rozgrzewka wokalna'
-                                : 'Vocal Warm-ups',
-                            subtitle: isPolish
-                                ? 'Przygotuj swój głos do pracy'
-                                : 'Prepare your voice for work',
-                            progressText: isPolish
-                                ? '$completedVocal z ${vocalExercises.length} ćwiczeń ukończonych'
-                                : '$completedVocal of ${vocalExercises.length} exercises completed',
-                            percentText: '${(valVocal * 100).toInt()}%',
-                            progressValue: valVocal,
-                            icon: Icons.music_note,
-                            routeName: '/vocalRoute',
-                          ),
-                          ExcercisesTile(
-                            title: isPolish ? 'Artykulacja' : 'Articulation',
-                            subtitle: isPolish
-                                ? 'Ćwicz wyraźną wymowę'
-                                : 'Practice clear pronunciation',
-                            progressText: isPolish
-                                ? '$completedArtic z ${articulationExercises.length} ćwiczeń ukończonych'
-                                : '$completedArtic of ${articulationExercises.length} exercises completed',
-                            percentText: '${(valArtic * 100).toInt()}%',
-                            progressValue: valArtic,
-                            icon: Icons.theater_comedy,
-                            routeName: '/articulationRoute',
-                          ),
-                          ExcercisesTile(
-                            title: isPolish
-                                ? 'Techniki relaksacyjne'
-                                : 'Relaxation Techniques',
-                            subtitle: isPolish
-                                ? 'Zmniejsz napięcie mięśniowe'
-                                : 'Reduce muscle tension',
-                            progressText: isPolish
-                                ? '$completedRelax z ${relaxationExercises.length} ćwiczeń ukończonych'
-                                : '$completedRelax of ${relaxationExercises.length} exercises completed',
-                            percentText: '${(valRelax * 100).toInt()}%',
-                            progressValue: valRelax,
-                            icon: Icons.self_improvement,
-                            routeName: '/relaxationRoute',
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                            ExcercisesTile(
+                              titlePL: "Ćwiczenia oddechowe",
+                              titleENG: "Breathing Excercises",
+                              subtitlePL: 'Popraw kontrolę oddechu',
+                              subtitleENG: 'Improve breath control',
+                              progressTextPL: '$completedBreathing z ${breathingExercises.length} ćwiczeń ukończonych',
+                              progressTextENG: '$completedBreathing of ${breathingExercises.length} exercises completed',
+                              percentText: '${(valBreathing * 100).toInt()}%',
+                              progressValue: valBreathing,
+                              icon: Icons.air,
+                              routeName: '/breathingRoute',
+                            ),
+                            ExcercisesTile(
+                              titlePL: 'Rozgrzewka wokalna',
+                              titleENG: 'Vocal Warm-ups',
+                              subtitlePL: 'Przygotuj swój głos do pracy',
+                              subtitleENG: 'Prepare your voice for work',
+                              progressTextPL: '$completedVocal z ${vocalExercises.length} ćwiczeń ukończonych',
+                              progressTextENG: '$completedVocal of ${vocalExercises.length} exercises completed',
+                              percentText: '${(valVocal * 100).toInt()}%',
+                              progressValue: valVocal,
+                              icon: Icons.music_note,
+                              routeName: '/vocalRoute',
+                            ),
+                            ExcercisesTile(
+                              titlePL: 'Artykulacja',
+                              titleENG: 'Articulation',
+                              subtitlePL: 'Ćwicz wyraźną wymowę',
+                              subtitleENG: 'Practice clear pronunciation',
+                              progressTextPL: '$completedArtic z ${articulationExercises.length} ćwiczeń ukończonych',
+                              progressTextENG: '$completedArtic of ${articulationExercises.length} exercises completed',
+                              percentText: '${(valArtic * 100).toInt()}%',
+                              progressValue: valArtic,
+                              icon: Icons.theater_comedy,
+                              routeName: '/articulationRoute',
+                            ),
+                            ExcercisesTile(
+                              titlePL: 'Techniki relaksacyjne',
+                              titleENG: 'Relaxation Techniques',
+                              subtitlePL: 'Zmniejsz napięcie mięśniowe',
+                              subtitleENG: 'Reduce muscle tension',
+                              progressTextPL: '$completedRelax z ${relaxationExercises.length} ćwiczeń ukończonych',
+                              progressTextENG: '$completedRelax of ${relaxationExercises.length} exercises completed',
+                              percentText: '${(valRelax * 100).toInt()}%',
+                              progressValue: valRelax,
+                              icon: Icons.self_improvement,
+                              routeName: '/relaxationRoute',
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),

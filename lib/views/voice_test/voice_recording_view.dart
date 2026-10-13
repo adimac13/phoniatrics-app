@@ -68,7 +68,6 @@ class _RecordingViewState extends State<RecordingView> {
 
   @override
   Widget build(BuildContext context) {
-    final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
     return Scaffold(
       body: Container(
         width: double.infinity,
