@@ -19,13 +19,15 @@ class VocalView extends StatelessWidget {
       appBar: AppBarPhoniatrics(titlePL: "Ćwiczenia", titleENG: "Excersises"),
       
       body: Container(
+        width: double.infinity,
+        height: double.infinity,
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [SettingsScope.of(context).color1.color, SettingsScope.of(context).color2.color],
           ),
         ),
         child: SafeArea(
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
@@ -35,8 +37,7 @@ class VocalView extends StatelessWidget {
                   color: Theme.of(context).primaryColor,
                 ),
                 const SizedBox(height: 40, width: 80),
-                Expanded(
-                  child: Column(
+                Column(
                     spacing: 20,
                     children: [
                       for (var exercise in vocalExercises)
@@ -46,12 +47,11 @@ class VocalView extends StatelessWidget {
                         ),
                     ],
                   ),
-                ),
               ],
             ),
-          ),
         ),
       ),
+      )
     );
   }
 }

@@ -98,7 +98,7 @@ class _PreventionViewState extends State<PreventionView> {
                       curve: Curves.easeOutCubic,
                       BarChartData(
                         alignment: BarChartAlignment.spaceAround,
-                        maxY: 16,
+                        maxY: widget.progresState.getNumberOfExcercises().toDouble(),
                         barTouchData: BarTouchData(enabled: true),
                         borderData: FlBorderData(show: false),
                         gridData: FlGridData(
@@ -141,7 +141,7 @@ class _PreventionViewState extends State<PreventionView> {
                                 width: 14,
                                 backDrawRodData: BackgroundBarChartRodData(
                                   show: true,
-                                  toY: 16,
+                                  toY: widget.progresState.getNumberOfExcercises().toDouble(),
                                   color: Colors.grey.withValues(alpha: 0.08),
                                 ),
                               ),

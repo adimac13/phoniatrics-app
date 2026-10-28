@@ -22,12 +22,16 @@ class UniversalExcercisesView extends StatefulWidget {
 }
 
 class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
-  late VideoPlayerController _controller;
+  VideoPlayerController? _controller;
 
   @override
   void initState() {
     super.initState();
-    _controller = VideoPlayerController.asset(widget.exercise.video)
+    if (widget.exercise.video.isNotEmpty) initController();
+  }
+
+  void initController() {
+      _controller = VideoPlayerController.asset(widget.exercise.video)
       ..initialize().then((_) {
         setState(() {});
       });
@@ -35,7 +39,7 @@ class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
 
   @override
   void dispose() {
-    _controller.dispose();
+    _controller?.dispose();
     super.dispose();
   }
 
@@ -57,25 +61,25 @@ class _UniversalExcercisesViewState extends State<UniversalExcercisesView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (_controller.value.isInitialized)
+                if (_controller != null && _controller!.value.isInitialized)
                   ClipRRect(
                     borderRadius: BorderRadius.circular(20),
                     child: AspectRatio(
-                      aspectRatio: _controller.value.aspectRatio,
+                      aspectRatio: _controller!.value.aspectRatio,
                       child: Stack(
                         alignment: Alignment.center,
                         children: [
-                          VideoPlayer(_controller),
+                          VideoPlayer(_controller!),
                           GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             onTap: () {
                               setState(() {
-                                _controller.value.isPlaying
-                                    ? _controller.pause()
-                                    : _controller.play();
+                                _controller!.value.isPlaying
+                                    ? _controller!.pause()
+                                    : _controller!.play();
                               });
                             },
-                              child: !_controller.value.isPlaying
+                              child: !_controller!.value.isPlaying
                                 ? CircleAvatar(
                                     radius: 30,
                                     backgroundColor: Colors.white,

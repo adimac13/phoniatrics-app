@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phoniatrics_app/constants.dart';
 import 'package:phoniatrics_app/utilities/data_handle.dart';
 import 'package:phoniatrics_app/utilities/exercise.dart';
 
@@ -97,5 +98,9 @@ class ProgresState extends ChangeNotifier {
 
   String getStringDate(DateTime date) {
     return date.toIso8601String();
+  }
+
+  int getNumberOfExcercises() {
+    return breathingExercises.length + vocalExercises.length + articulationExercises.length + relaxationExercises.length;
   }
 }
