@@ -55,6 +55,9 @@ class ExcercisesView extends StatelessWidget {
             ),
             child: SafeArea(
               child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
+                ),
                 child: Padding(
                   padding: const EdgeInsets.all(20),
                   child: Column(

@@ -31,7 +31,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
   final funfactList = isPolish ? funfactPL : funfactENG;
   String currentLanguage = SettingsScope.of(context).appLanguage.languageCode;
 
-  animateScroll();
+  animateScroll(funfactList);
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -108,18 +108,18 @@ class _LanguageSettingState extends State<LanguageSetting> {
         AbsorbPointer(
         child: SizedBox(
           width: MediaQuery.sizeOf(context).width,
-          height: 90.0,
+          height: 80.0,
           child: Align(
             alignment: Alignment.center,
             child: ListWheelScrollView.useDelegate(
             physics: const FixedExtentScrollPhysics(),
-            diameterRatio: 0.7,
-            itemExtent: 50,
+            diameterRatio: 1.1,
+            itemExtent: 70,
             controller: _scrollController,
             childDelegate: ListWheelChildLoopingListDelegate(
               children: List<Widget>.generate(
                 10,
-                (index) => AppText.heading2(textPL: funfactList[index % funfactList.length], textENG: funfactList[index % funfactList.length], color: const Color.fromARGB(255, 58, 62, 67), fontStyle: FontStyle.italic, textAlign: TextAlign.center),
+                (index) => Container(alignment: Alignment.center, child: AppText.heading2(textPL: funfactList[index % funfactList.length], textENG: funfactList[index % funfactList.length], color: const Color.fromARGB(255, 58, 62, 67), fontStyle: FontStyle.italic, textAlign: TextAlign.center)),
               ),
             ),
           ),)
@@ -130,20 +130,20 @@ class _LanguageSettingState extends State<LanguageSetting> {
     );
   }
 
-  void animateScroll() async {
+  void animateScroll(List<String> funfactList) async {
     if (_scroll) {
       if (mounted) {
         await _scrollController.animateToItem(
           _scrollController.selectedItem + 10,
           duration: const Duration(milliseconds: 500),
-          curve: Curves.easeIn,
+          curve: Curves.easeInBack,
         );
       }
 
       if (mounted) {
         await _scrollController.animateToItem(
-          _scrollController.selectedItem + 6 + Random().nextInt(6),
-          duration: const Duration(milliseconds: 1000),
+          _scrollController.selectedItem + Random().nextInt(funfactList.length),
+          duration: const Duration(milliseconds: 1500),
           curve: Curves.easeOutBack,
         );
       if (mounted) {    

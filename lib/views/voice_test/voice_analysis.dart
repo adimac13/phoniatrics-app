@@ -76,6 +76,9 @@ class _AnalysisViewState extends State<AnalysisView> {
 
         child: SafeArea(
           child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(
+              parent: BouncingScrollPhysics(),
+            ),
             padding: const EdgeInsets.all(15.0),
             child: Container(
               padding: const EdgeInsets.all(20.0),

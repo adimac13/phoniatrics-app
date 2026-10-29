@@ -29,6 +29,9 @@ class RelaxationExcercisesView extends StatelessWidget {
         ),
         child: SafeArea(
           child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(
+              parent: BouncingScrollPhysics(),
+            ),
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
+import 'package:phoniatrics_app/views/settings/display_mode.dart';
 
 class MenuTile extends StatelessWidget {
   final String title;
@@ -14,6 +16,7 @@ class MenuTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isStandard = SettingsScope.of(context).displayMode == DisplayMode.standard;
     return Material(
       color: Colors.white,
       borderRadius: BorderRadius.circular(50),
@@ -23,7 +26,7 @@ class MenuTile extends StatelessWidget {
           Navigator.pushNamed(context, routeName);
         },
         child: Padding(
-          padding: const EdgeInsets.all(10),
+          padding: EdgeInsets.all(isStandard ? 10 : 40),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
