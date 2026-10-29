@@ -120,6 +120,15 @@ class _PreventionViewState extends State<PreventionView> {
                               showTitles: true,
                               reservedSize: 30,
                               interval: 4,
+                              getTitlesWidget: (value, meta) {
+                                if (value.toInt() % 4 == 0){
+                                  return AppText.heading2(
+                                    textPL: value.toInt().toString(),
+                                    textENG: value.toInt().toString(),
+                                  );
+                                }
+                                return const SizedBox.shrink();
+                              },
                             ),
                           ),
                           bottomTitles: AxisTitles(

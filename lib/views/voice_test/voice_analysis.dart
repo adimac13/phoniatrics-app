@@ -146,22 +146,25 @@ class _AnalysisViewState extends State<AnalysisView> {
                       widthFactor: 1.0,
                       child: Column(
                         children: [
-                          Container( // TODO Add making spectrogram, than waiting indicator for that method
-                            height: 230,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(15),
-                              border: Border.all(
-                                  color: Colors.grey.shade300,
-                                  width: 1.5,
-                              ),
-                              image: DecorationImage(
-                                image: AssetImage(
-                                  'assets/spectrograms_test/pathological.png',
+                            Container( // TODO Add making spectrogram, than waiting indicator for that method
+                              height: 230,
+                              width: double.infinity,
+                               decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(15),
+                                border: Border.all(
+                                    color: Colors.grey.shade300,
+                                    width: 1.5,
+                                ),),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(15),
+                                child: InteractiveViewer(
+                                  child: Image.asset(
+                                    'assets/spectrograms_test/pathological.png',
+                                    fit: BoxFit.fill,
+                                  ),
                                 ),
-                                fit: BoxFit.fill,
                               ),
                             ),
-                          ),
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                             margin: EdgeInsets.only(top: 8),
