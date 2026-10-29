@@ -10,7 +10,8 @@ class AppSettings {
   final ThemeColor color1, color2;
   final DisplayMode displayMode;
 
-  const AppSettings({ required this.appLanguage,
+  const AppSettings({
+    required this.appLanguage,
     required this.notificationsEnabled,
     required this.notificationsHour,
     required this.notificationsMinute,

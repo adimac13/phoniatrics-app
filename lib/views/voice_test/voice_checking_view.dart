@@ -12,28 +12,35 @@ class CheckingView extends StatefulWidget {
 }
 
 class _CheckingViewState extends State<CheckingView> {
-
   @override
   Widget build(BuildContext context) {
-    String textPL = 'Przed rozpoczęciem testu upewnij się, że spełnione są poniższe warunki.\n\n'
-                                  '1. W pomieszczeniu panuje cisza.\n\n'
-                                  '2. Znajdujesz się w odległości ok. 20 cm od głośnika.\n\n'
-                                  '3. Nie masz połączonych słuchwek bluetooth z telefonem.\n\n';
-    
-    String textENG = 'Before starting the test, make sure the following conditions are met.\n\n'
-                                  '1. The room is quiet.\n\n'
-                                  '2. You are standing approximately 20 cm away from the speaker.\n\n'
-                                  '3. You do not have any Bluetooth headphones connected to your phone.\n\n';
+    String textPL =
+        'Przed rozpoczęciem testu upewnij się, że spełnione są poniższe warunki.\n\n'
+        '1. W pomieszczeniu panuje cisza.\n\n'
+        '2. Znajdujesz się w odległości ok. 20 cm od głośnika.\n\n'
+        '3. Nie masz połączonych słuchwek bluetooth z telefonem.\n\n';
+
+    String textENG =
+        'Before starting the test, make sure the following conditions are met.\n\n'
+        '1. The room is quiet.\n\n'
+        '2. You are standing approximately 20 cm away from the speaker.\n\n'
+        '3. You do not have any Bluetooth headphones connected to your phone.\n\n';
 
     return Scaffold(
-      appBar: AppBarPhoniatrics(titlePL: "Badanie głosu", titleENG: "Voice test"),
-      
+      appBar: AppBarPhoniatrics(
+        titlePL: "Badanie głosu",
+        titleENG: "Voice test",
+      ),
+
       body: Container(
         width: double.infinity,
         height: double.infinity,
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [SettingsScope.of(context).color1.color, SettingsScope.of(context).color2.color],
+            colors: [
+              SettingsScope.of(context).color1.color,
+              SettingsScope.of(context).color2.color,
+            ],
           ),
         ),
         child: SafeArea(
@@ -54,7 +61,7 @@ class _CheckingViewState extends State<CheckingView> {
                       ),
                     ],
                   ),
-                  child: AppText.heading1(textPL: textPL, textENG: textENG)
+                  child: AppText.heading1(textPL: textPL, textENG: textENG),
                 ),
                 const SizedBox(height: 24),
                 SizedBox(
@@ -63,10 +70,7 @@ class _CheckingViewState extends State<CheckingView> {
                     onPressed: () async {
                       await Navigator.push(
                         context,
-                        MaterialPageRoute(
-                          builder: (_) => CountdownView(
-                          ),
-                        ),
+                        MaterialPageRoute(builder: (_) => CountdownView()),
                       );
                     },
                     style: ElevatedButton.styleFrom(
@@ -87,10 +91,7 @@ class _CheckingViewState extends State<CheckingView> {
             ),
           ),
         ),
-      )
-
+      ),
     );
   }
-
-
 }

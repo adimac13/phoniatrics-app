@@ -37,8 +37,8 @@ class _PreventionViewState extends State<PreventionView> {
     });
   }
 
-  DateTime _normalizeDate(DateTime date) => DateTime.utc(date.year, date.month, date.day);
-      
+  DateTime _normalizeDate(DateTime date) =>
+      DateTime.utc(date.year, date.month, date.day);
 
   @override
   Widget build(BuildContext context) {
@@ -48,12 +48,12 @@ class _PreventionViewState extends State<PreventionView> {
     // TODO For now it is hardcoded here. Later it will be loaded from Voice Test module
     late final Map<DateTime, int> dayValues;
     final today = DateTime.now();
-      dayValues = {
+    dayValues = {
       _normalizeDate(today.subtract(const Duration(days: 16))): 50,
       _normalizeDate(today.subtract(const Duration(days: 12))): 70,
       _normalizeDate(today.subtract(const Duration(days: 9))): 20,
       _normalizeDate(today.subtract(const Duration(days: 2))): 100,
-      _normalizeDate(today): 30,  
+      _normalizeDate(today): 30,
     };
 
     return Scaffold(
@@ -66,7 +66,10 @@ class _PreventionViewState extends State<PreventionView> {
         height: double.infinity,
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [SettingsScope.of(context).color1.color, SettingsScope.of(context).color2.color],
+            colors: [
+              SettingsScope.of(context).color1.color,
+              SettingsScope.of(context).color2.color,
+            ],
           ),
         ),
         child: SafeArea(
@@ -78,7 +81,10 @@ class _PreventionViewState extends State<PreventionView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppText.title(textPL: "Powiadomienia", textENG: "Notifications"),
+                AppText.title(
+                  textPL: "Powiadomienia",
+                  textENG: "Notifications",
+                ),
                 NotificationSettingsTile(isPolish: isPolish),
                 const SizedBox(height: 16),
                 AppText.title(textPL: "Podsumowanie", textENG: "Summary"),
@@ -101,7 +107,9 @@ class _PreventionViewState extends State<PreventionView> {
                       curve: Curves.easeOutCubic,
                       BarChartData(
                         alignment: BarChartAlignment.spaceAround,
-                        maxY: widget.progresState.getNumberOfExcercises().toDouble(),
+                        maxY: widget.progresState
+                            .getNumberOfExcercises()
+                            .toDouble(),
                         barTouchData: BarTouchData(enabled: true),
                         borderData: FlBorderData(show: false),
                         gridData: FlGridData(
@@ -121,7 +129,7 @@ class _PreventionViewState extends State<PreventionView> {
                               reservedSize: 30,
                               interval: 4,
                               getTitlesWidget: (value, meta) {
-                                if (value.toInt() % 4 == 0){
+                                if (value.toInt() % 4 == 0) {
                                   return AppText.heading2(
                                     textPL: value.toInt().toString(),
                                     textENG: value.toInt().toString(),
@@ -137,7 +145,10 @@ class _PreventionViewState extends State<PreventionView> {
                               reservedSize: 30,
                               getTitlesWidget: (value, meta) {
                                 final i = value.toInt();
-                                return AppText.heading2(textPL: days[i], textENG: days[i]);
+                                return AppText.heading2(
+                                  textPL: days[i],
+                                  textENG: days[i],
+                                );
                               },
                             ),
                           ),
@@ -153,7 +164,9 @@ class _PreventionViewState extends State<PreventionView> {
                                 width: 14,
                                 backDrawRodData: BackgroundBarChartRodData(
                                   show: true,
-                                  toY: widget.progresState.getNumberOfExcercises().toDouble(),
+                                  toY: widget.progresState
+                                      .getNumberOfExcercises()
+                                      .toDouble(),
                                   color: Colors.grey.withValues(alpha: 0.08),
                                 ),
                               ),
@@ -170,44 +183,58 @@ class _PreventionViewState extends State<PreventionView> {
                   textENG: 'Voice Quality',
                 ),
                 const SizedBox(height: 10),
-                Container(padding: const EdgeInsets.all(20),
+                Container(
+                  padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.9),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: TableCalendar(
                     locale: SettingsScope.of(context).appLanguage.languageCode,
-                    firstDay: _normalizeDate(today.subtract(const Duration(days: 365))),
+                    firstDay: _normalizeDate(
+                      today.subtract(const Duration(days: 365)),
+                    ),
                     lastDay: _normalizeDate(today),
                     focusedDay: _normalizeDate(today),
                     headerStyle: const HeaderStyle(
                       formatButtonVisible: false,
-                      titleCentered: true
+                      titleCentered: true,
                     ),
-                    
-                    calendarBuilders: CalendarBuilders(
-                    markerBuilder: (context, day, events) {
-                      final value = dayValues[day];
-                      if (value == null) return null;
-                      final Color containterColor;
-                      
-                      if (value <= 25) {containterColor = Colors.redAccent;}
-                      else if (value <= 50) {containterColor = Colors.orangeAccent;}
-                      else if (value <= 75) {containterColor = Colors.lightGreen;}
-                      else {containterColor = Colors.green;}
 
-                      return Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                    calendarBuilders: CalendarBuilders(
+                      markerBuilder: (context, day, events) {
+                        final value = dayValues[day];
+                        if (value == null) return null;
+                        final Color containterColor;
+
+                        if (value <= 25) {
+                          containterColor = Colors.redAccent;
+                        } else if (value <= 50) {
+                          containterColor = Colors.orangeAccent;
+                        } else if (value <= 75) {
+                          containterColor = Colors.lightGreen;
+                        } else {
+                          containterColor = Colors.green;
+                        }
+
+                        return Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 5,
+                            vertical: 1,
+                          ),
                           decoration: BoxDecoration(
                             color: containterColor,
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: AppText.heading3(textPL: '$value', textENG: '$value'),
+                          child: AppText.heading3(
+                            textPL: '$value',
+                            textENG: '$value',
+                          ),
                         );
                       },
-                    ),  
+                    ),
                   ),
-                )
+                ),
               ],
             ),
           ),

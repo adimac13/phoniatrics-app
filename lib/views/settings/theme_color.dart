@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-enum ThemeColor{
+enum ThemeColor {
   red(
     color: Color.fromARGB(255, 223, 108, 127),
     labelPL: 'Czerwony',
@@ -25,12 +25,7 @@ enum ThemeColor{
     labelENG: 'Yellow',
     id: 4,
   ),
-  white(
-    color: Colors.white,
-    labelPL: 'Biały',
-    labelENG: 'White',
-    id: 5,
-  ),
+  white(color: Colors.white, labelPL: 'Biały', labelENG: 'White', id: 5),
   purple(
     color: Color.fromARGB(255, 212, 138, 225),
     labelPL: 'Fioletowy',

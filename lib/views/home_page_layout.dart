@@ -6,7 +6,7 @@ import 'package:phoniatrics_app/views/settings/display_mode.dart';
 class HomePageLayout extends StatelessWidget {
   const HomePageLayout({super.key});
 
-  Widget simplifiedLayout(bool isPolish){
+  Widget simplifiedLayout(bool isPolish) {
     return Expanded(
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(
@@ -24,9 +24,7 @@ class HomePageLayout extends StatelessWidget {
               routeName: '/checking',
             ),
             MenuTile(
-              title: isPolish
-                  ? 'Ćwiczenia głosowe'
-                  : 'Voice excersises',
+              title: isPolish ? 'Ćwiczenia głosowe' : 'Voice excersises',
               icon: Icons.fitness_center,
               routeName: '/exerciseRoute',
             ),
@@ -36,14 +34,13 @@ class HomePageLayout extends StatelessWidget {
               routeName: '/settingsRoute',
             ),
           ],
-        
         ),
       ),
     );
   }
 
-  Widget standardLayout(bool isPolish){
-    return  Expanded(
+  Widget standardLayout(bool isPolish) {
+    return Expanded(
       child: GridView.count(
         physics: const AlwaysScrollableScrollPhysics(
           parent: BouncingScrollPhysics(),
@@ -58,9 +55,7 @@ class HomePageLayout extends StatelessWidget {
             routeName: '/checking',
           ),
           MenuTile(
-            title: isPolish
-                ? 'Ćwiczenia głosowe'
-                : 'Voice excersises',
+            title: isPolish ? 'Ćwiczenia głosowe' : 'Voice excersises',
             icon: Icons.fitness_center,
             routeName: '/exerciseRoute',
           ),
@@ -83,7 +78,7 @@ class HomePageLayout extends StatelessWidget {
             title: isPolish ? 'Dowiedz się więcej' : 'Learn more',
             icon: Icons.medical_information,
             routeName: '/informationRoute',
-          )
+          ),
         ],
       ),
     );
@@ -92,8 +87,9 @@ class HomePageLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
-    final isStandard = SettingsScope.of(context).displayMode == DisplayMode.standard;
-    
+    final isStandard =
+        SettingsScope.of(context).displayMode == DisplayMode.standard;
+
     return isStandard ? standardLayout(isPolish) : simplifiedLayout(isPolish);
   }
 }

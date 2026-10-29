@@ -28,30 +28,33 @@ class TypingIndicator extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                for (int i = 0; i<3; i++) AnimatedBuilder(
-                  animation: animation,
-                  builder: (context, child) {
-                    return Container(
-                      margin: EdgeInsets.only(right: i < 2 ? 4 : 0),
-                      child: Transform.scale(
-                        scale: math.sin(animation.value * 1 * math.pi + i * 0.5),
-                        child: Container(
-                          width: 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            color: Colors.grey,
-                            shape: BoxShape.circle,
+                for (int i = 0; i < 3; i++)
+                  AnimatedBuilder(
+                    animation: animation,
+                    builder: (context, child) {
+                      return Container(
+                        margin: EdgeInsets.only(right: i < 2 ? 4 : 0),
+                        child: Transform.scale(
+                          scale: math.sin(
+                            animation.value * 1 * math.pi + i * 0.5,
+                          ),
+                          child: Container(
+                            width: 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: Colors.grey,
+                              shape: BoxShape.circle,
+                            ),
                           ),
                         ),
-                      )
-                    );
-                  },
-                ),
+                      );
+                    },
+                  ),
               ],
-            )
+            ),
           ),
-        ]
-      )
+        ],
+      ),
     );
   }
 }

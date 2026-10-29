@@ -16,7 +16,8 @@ class MenuTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isStandard = SettingsScope.of(context).displayMode == DisplayMode.standard;
+    bool isStandard =
+        SettingsScope.of(context).displayMode == DisplayMode.standard;
     return Material(
       color: Colors.white,
       borderRadius: BorderRadius.circular(50),

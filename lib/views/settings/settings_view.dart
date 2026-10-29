@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
+
 import 'language_setting.dart';
 import 'theme_setting.dart';
 import 'display_mode_setting.dart';
@@ -18,11 +19,14 @@ class _SettingsViewState extends State<SettingsView> {
     return Scaffold(
       appBar: AppBarPhoniatrics(titlePL: 'Ustawienia', titleENG: 'Settings'),
       body: Container(
-                width: double.infinity,
+        width: double.infinity,
         height: double.infinity,
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [SettingsScope.of(context).color1.color, SettingsScope.of(context).color2.color],
+            colors: [
+              SettingsScope.of(context).color1.color,
+              SettingsScope.of(context).color2.color,
+            ],
           ),
         ),
         child: SafeArea(
@@ -37,12 +41,12 @@ class _SettingsViewState extends State<SettingsView> {
                 SizedBox(height: 16),
                 ThemeSetting(),
                 SizedBox(height: 16),
-                DisplayModeSetting(), 
+                DisplayModeSetting(),
               ],
             ),
+          ),
         ),
       ),
-    )
     );
   }
-} 
+}

@@ -18,9 +18,8 @@ class Exercise {
     required this.instructionPL,
     required this.instructionENG,
     required this.time,
-    required this.video
+    required this.video,
   });
-
 
   String instruction(bool isPolish) =>
       isPolish ? instructionPL : instructionENG;

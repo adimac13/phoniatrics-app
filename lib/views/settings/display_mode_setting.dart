@@ -44,105 +44,109 @@ class _DisplayModeSettingState extends State<DisplayModeSetting> {
             height: 150,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Theme.of(context).primaryColor.withAlpha(130),
-                        shadowColor: Colors.black26,
-                        padding: const EdgeInsets.all(5),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                      ),
-                      onPressed: () async {
-                        await SettingsScope.of(context).setDisplayMode(DisplayMode.standard);
-                      },
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            Icons.widgets_rounded,
-                            color: Colors.white,
-                            size: 24,
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            isPolish ? 'Standardowy' : 'Standard',
-                            textAlign: TextAlign.center,
-                            style: GoogleFonts.poppins(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.white,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            isPolish
-                                ? 'Pełna funkcjonalność\ni klasyczny wygląd'
-                                : 'Full features and\nclassic layout',
-                            textAlign: TextAlign.center,
-                            style: GoogleFonts.poppins(
-                              fontSize: 12,
-                              fontWeight: FontWeight.normal,
-                              color: Colors.white70,
-                            ),
-                          ),
-                        ],
+              children: [
+                Expanded(
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Theme.of(context).primaryColor
+                          .withAlpha(130),
+                      shadowColor: Colors.black26,
+                      padding: const EdgeInsets.all(5),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Theme.of(context).primaryColor.withAlpha(130),
-                        shadowColor: Colors.black26,
-                        padding: const EdgeInsets.all(5),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                    onPressed: () async {
+                      await SettingsScope.of(context)
+                          .setDisplayMode(DisplayMode.standard);
+                    },
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.widgets_rounded,
+                          color: Colors.white,
+                          size: 24,
                         ),
-                      ),
-                      onPressed: () async {
-                        await SettingsScope.of(context).setDisplayMode(DisplayMode.simplified);
-                      },
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            Icons.view_headline_rounded,
+                        const SizedBox(height: 8),
+                        Text(
+                          isPolish ? 'Standardowy' : 'Standard',
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.poppins(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
                             color: Colors.white,
-                            size: 34,
                           ),
-                          const SizedBox(height: 8),
-                          Text(
-                            isPolish ? 'Uproszczony' : 'Simplified',
-                            textAlign: TextAlign.center,
-                            style: GoogleFonts.poppins(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                            ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          isPolish
+                              ? 'Pełna funkcjonalność\ni klasyczny wygląd'
+                              : 'Full features and\nclassic layout',
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.poppins(
+                            fontSize: 12,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.white70,
                           ),
-                          const SizedBox(height: 4),
-                          Text(
-                            isPolish
-                                ? 'Tryb uproszczony przeznaczony\ndla osób starszych'
-                                : 'Simplified mode designed\nfor elderly users',
-                            textAlign: TextAlign.center,
-                            style: GoogleFonts.poppins(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
-          )
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Theme.of(context).primaryColor
+                          .withAlpha(130),
+                      shadowColor: Colors.black26,
+                      padding: const EdgeInsets.all(5),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                    onPressed: () async {
+                      await SettingsScope.of(context)
+                          .setDisplayMode(DisplayMode.simplified);
+                    },
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.view_headline_rounded,
+                          color: Colors.white,
+                          size: 34,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          isPolish ? 'Uproszczony' : 'Simplified',
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.poppins(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          isPolish
+                              ? 'Tryb uproszczony przeznaczony\ndla osób starszych'
+                              : 'Simplified mode designed\nfor elderly users',
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.poppins(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

@@ -9,6 +9,8 @@ class SettingsScope extends InheritedNotifier<SettingsController> {
   }) : super(notifier: settingsController);
 
   static SettingsController of(BuildContext context) {
-    return context.dependOnInheritedWidgetOfExactType<SettingsScope>()!.notifier!;
+    return context
+        .dependOnInheritedWidgetOfExactType<SettingsScope>()!
+        .notifier!;
   }
 }

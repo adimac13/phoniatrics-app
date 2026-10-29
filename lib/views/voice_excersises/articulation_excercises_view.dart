@@ -8,14 +8,10 @@ import 'package:phoniatrics_app/utilities/text_style.dart';
 
 class ArticulationExcercisesView extends StatelessWidget {
   final ProgresState? progresState;
-  const ArticulationExcercisesView({
-    super.key,
-    required this.progresState,
-  });
+  const ArticulationExcercisesView({super.key, required this.progresState});
 
   @override
   Widget build(BuildContext context) {
-    
     return Scaffold(
       appBar: AppBarPhoniatrics(titlePL: "Ćwiczenia", titleENG: "Exercises"),
       body: Container(
@@ -23,7 +19,10 @@ class ArticulationExcercisesView extends StatelessWidget {
         height: double.infinity,
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [SettingsScope.of(context).color1.color, SettingsScope.of(context).color2.color],
+            colors: [
+              SettingsScope.of(context).color1.color,
+              SettingsScope.of(context).color2.color,
+            ],
           ),
         ),
         child: SafeArea(
@@ -41,15 +40,15 @@ class ArticulationExcercisesView extends StatelessWidget {
                 ),
                 const SizedBox(height: 40, width: 80),
                 Column(
-                    spacing: 20,
-                    children: [
-                      for (var exercise in articulationExercises)
-                        Excercisesv2Tile(
-                          exercise: exercise,
-                          progresState: progresState,
-                        ),
-                    ],
-                  ),
+                  spacing: 20,
+                  children: [
+                    for (var exercise in articulationExercises)
+                      Excercisesv2Tile(
+                        exercise: exercise,
+                        progresState: progresState,
+                      ),
+                  ],
+                ),
               ],
             ),
           ),

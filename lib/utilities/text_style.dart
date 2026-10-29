@@ -28,10 +28,14 @@ class AppText extends StatelessWidget {
   });
 
   TextStyle textStyle(BuildContext context) => GoogleFonts.poppins(
-        fontSize: SettingsScope.of(context).displayMode == DisplayMode.standard ? fontSizeNormal : fontSizeSimplified,
-        fontWeight: SettingsScope.of(context).displayMode == DisplayMode.standard ? fontWeightNormal : fontWeightSimplified,
-        color: color,
-        fontStyle: fontStyle,
+    fontSize: SettingsScope.of(context).displayMode == DisplayMode.standard
+        ? fontSizeNormal
+        : fontSizeSimplified,
+    fontWeight: SettingsScope.of(context).displayMode == DisplayMode.standard
+        ? fontWeightNormal
+        : fontWeightSimplified,
+    color: color,
+    fontStyle: fontStyle,
   );
 
   factory AppText.title({
@@ -123,7 +127,7 @@ class AppText extends StatelessWidget {
     );
   }
 
-    factory AppText.heading4({
+  factory AppText.heading4({
     Key? key,
     required String textPL,
     required String textENG,
@@ -145,7 +149,7 @@ class AppText extends StatelessWidget {
     );
   }
 
-    factory AppText.main({
+  factory AppText.main({
     Key? key,
     required String textPL,
     required String textENG,
@@ -160,7 +164,7 @@ class AppText extends StatelessWidget {
       fontSizeNormal: 40,
       fontSizeSimplified: 42,
       fontWeightNormal: FontWeight.w600,
-      fontWeightSimplified: FontWeight.w700,  
+      fontWeightSimplified: FontWeight.w700,
       color: color,
       fontStyle: fontStyle,
       textAlign: textAlign,
@@ -196,8 +200,12 @@ class AppText extends StatelessWidget {
     return Text(
       isPolish ? textPL : textENG,
       style: GoogleFonts.poppins(
-        fontSize: displayMode == DisplayMode.standard ? fontSizeNormal : fontSizeSimplified,
-        fontWeight: displayMode == DisplayMode.standard ? fontWeightNormal : fontWeightSimplified,
+        fontSize: displayMode == DisplayMode.standard
+            ? fontSizeNormal
+            : fontSizeSimplified,
+        fontWeight: displayMode == DisplayMode.standard
+            ? fontWeightNormal
+            : fontWeightSimplified,
         color: color,
         fontStyle: fontStyle,
       ),

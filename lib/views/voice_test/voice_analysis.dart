@@ -133,7 +133,6 @@ class _AnalysisViewState extends State<AnalysisView> {
                               textENG: "Play",
                               color: Colors.white,
                             ),
-                            
                           ],
                         ),
                       ),
@@ -146,27 +145,32 @@ class _AnalysisViewState extends State<AnalysisView> {
                       widthFactor: 1.0,
                       child: Column(
                         children: [
-                            Container( // TODO Add making spectrogram, than waiting indicator for that method
-                              height: 230,
-                              width: double.infinity,
-                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(15),
-                                border: Border.all(
-                                    color: Colors.grey.shade300,
-                                    width: 1.5,
-                                ),),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(15),
-                                child: InteractiveViewer(
-                                  child: Image.asset(
-                                    'assets/spectrograms_test/pathological.png',
-                                    fit: BoxFit.fill,
-                                  ),
+                          Container(
+                            // TODO Add making spectrogram, than waiting indicator for that method
+                            height: 230,
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(15),
+                              border: Border.all(
+                                color: Colors.grey.shade300,
+                                width: 1.5,
+                              ),
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(15),
+                              child: InteractiveViewer(
+                                child: Image.asset(
+                                  'assets/spectrograms_test/pathological.png',
+                                  fit: BoxFit.fill,
                                 ),
                               ),
                             ),
+                          ),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 4,
+                            ),
                             margin: EdgeInsets.only(top: 8),
                             decoration: BoxDecoration(
                               color: Colors.grey.shade100,
@@ -182,7 +186,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                               fontStyle: FontStyle.italic,
                             ),
                           ),
-                        ],  
+                        ],
                       ),
                     ),
                   ),
@@ -190,87 +194,97 @@ class _AnalysisViewState extends State<AnalysisView> {
                   SizedBox(height: 40),
 
                   // TODO Let all below appear only after the spectrogram is generated
-                  if (!isReady) Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        CircularProgressIndicator(),
-                        SizedBox(height: 16),
-                        AppText.heading1(textPL: "Ładuję model SI...", textENG: "Loading AI model...")
-                      ],
-                    ),
-                  ),
-
-                  if (isReady) Row(
-                    children: [
-                      Expanded(
-                        child: ElevatedButton.icon(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Theme.of(context).primaryColor.withAlpha(130),
-                            shadowColor: Colors.black,
-                            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 10),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
+                  if (!isReady)
+                    Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CircularProgressIndicator(),
+                          SizedBox(height: 16),
+                          AppText.heading1(
+                            textPL: "Ładuję model SI...",
+                            textENG: "Loading AI model...",
                           ),
-                          onPressed: () async {
-                            
-                          },
-                          icon: const Icon(
+                        ],
+                      ),
+                    ),
+
+                  if (isReady)
+                    Row(
+                      children: [
+                        Expanded(
+                          child: ElevatedButton.icon(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Theme.of(context).primaryColor
+                                  .withAlpha(130),
+                              shadowColor: Colors.black,
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 16,
+                                horizontal: 10,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            onPressed: () async {},
+                            icon: const Icon(
                               Icons.speed_rounded,
                               color: Colors.white,
                               size: 20,
                             ),
-                          label: AppText.heading1(
+                            label: AppText.heading1(
                               textPL: "Analiza prosta",
                               textENG: "Basic analysis",
                               color: Colors.white,
                               textAlign: TextAlign.center,
                             ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: ElevatedButton.icon(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Theme.of(context).primaryColor.withAlpha(130),
-                            shadowColor: Colors.black,
-                            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 4),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
                           ),
-                          onPressed: () async {
-                            setState(() {
-                              isAnalyzing = true;
-                            });
-                            await performAdvancedAnalysis();
-                            setState(() {
-                              isAnalyzing = false;
-                            });
-                          },
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: ElevatedButton.icon(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Theme.of(context).primaryColor
+                                  .withAlpha(130),
+                              shadowColor: Colors.black,
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 16,
+                                horizontal: 4,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            onPressed: () async {
+                              setState(() {
+                                isAnalyzing = true;
+                              });
+                              await performAdvancedAnalysis();
+                              setState(() {
+                                isAnalyzing = false;
+                              });
+                            },
 
-                          icon: const Icon(
+                            icon: const Icon(
                               Icons.auto_awesome_rounded,
                               color: Colors.white,
                               size: 20,
                             ),
-                          label: AppText.heading1(
+                            label: AppText.heading1(
                               textPL: "Analiza rozszerzona",
                               textENG: "Advanced analysis",
                               color: Colors.white,
                               textAlign: TextAlign.center,
                             ),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
 
                   SizedBox(height: 25),
 
-                  if (isAnalyzing)
-                    CircularProgressIndicator(),
-                  
+                  if (isAnalyzing) CircularProgressIndicator(),
+
                   if (!isAnalyzing && isHealthy != null)
                     Container(
                       padding: const EdgeInsets.symmetric(
@@ -325,7 +339,6 @@ class _AnalysisViewState extends State<AnalysisView> {
                         ],
                       ),
                     ),
-                  
                 ],
               ),
             ),
@@ -335,27 +348,29 @@ class _AnalysisViewState extends State<AnalysisView> {
     );
   }
 
-  Future<void> performAdvancedAnalysis() async { // primitive way, only for demo
-    final inputTensor = await loadSpectrogram("assets/spectrograms_test/pathological.png");
+  Future<void> performAdvancedAnalysis() async {
+    // primitive way, only for demo
+    final inputTensor = await loadSpectrogram(
+      "assets/spectrograms_test/pathological.png",
+    );
     final outputTensor = List.filled(2, 0.0).reshape([1, 2]);
     await aiModel.run(inputTensor, outputTensor);
     print("Advanced analysis output: $outputTensor");
     isHealthy = outputTensor[0][1] < 0.4;
-
   }
 
   Future<List> loadSpectrogram(String filePath) async {
     final bytes = await rootBundle.load(filePath);
     final decoded = img.decodeImage(bytes.buffer.asUint8List());
 
-    final processed = img.grayscale(img.copyResize(decoded!, width: 188, height: 188));
+    final processed = img.grayscale(
+      img.copyResize(decoded!, width: 188, height: 188),
+    );
 
     final pixels = [
       for (int y = 0; y < 128; y++)
-        for (int x = 0; x < 188; x++)
-          processed.getPixel(x, y).r / 255.0,
+        for (int x = 0; x < 188; x++) processed.getPixel(x, y).r / 255.0,
     ];
-    return pixels.reshape([1,1,128,188]);
+    return pixels.reshape([1, 1, 128, 188]);
   }
-
 }

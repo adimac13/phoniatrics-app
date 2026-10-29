@@ -4,7 +4,15 @@ import 'package:phoniatrics_app/utilities/text_style.dart';
 class InformationTile extends StatefulWidget {
   // final IconData icon;
   final String titlePL, titleENG, subtitlePL, subtitleENG, textPL, textENG;
-  const InformationTile({super.key,required this.titlePL, required this.titleENG, required this.subtitlePL, required this.subtitleENG, required this.textPL, required this.textENG});
+  const InformationTile({
+    super.key,
+    required this.titlePL,
+    required this.titleENG,
+    required this.subtitlePL,
+    required this.subtitleENG,
+    required this.textPL,
+    required this.textENG,
+  });
 
   @override
   State<InformationTile> createState() => _InformationTileState();
@@ -42,8 +50,15 @@ class _InformationTileState extends State<InformationTile> {
         //     size: 30,
         //   ),
         // ),
-        title: AppText.heading1(textPL: widget.titlePL, textENG: widget.titleENG),
-        subtitle: AppText.heading3(textPL: widget.subtitlePL, textENG: widget.subtitleENG, color: Colors.grey),
+        title: AppText.heading1(
+          textPL: widget.titlePL,
+          textENG: widget.titleENG,
+        ),
+        subtitle: AppText.heading3(
+          textPL: widget.subtitlePL,
+          textENG: widget.subtitleENG,
+          color: Colors.grey,
+        ),
         iconColor: Theme.of(context).primaryColor,
         collapsedIconColor: Theme.of(context).primaryColor,
         children: <Widget>[

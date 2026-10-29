@@ -21,32 +21,33 @@ class AIModel {
     return outputTensor;
   }
 
-  Future<void> _printModelTensorInfo() async { //Only for debug
-  try {
-    _interpreter!.allocateTensors();
-    void printTensors(String label, List<Tensor> tensors) {
-      print('$label (${tensors.length}):');
+  Future<void> _printModelTensorInfo() async {
+    //Only for debug
+    try {
+      _interpreter!.allocateTensors();
+      void printTensors(String label, List<Tensor> tensors) {
+        print('$label (${tensors.length}):');
 
-      for (var i = 0; i < tensors.length; i++) {
-        final tensor = tensors[i];
-        final quant = tensor.params;
+        for (var i = 0; i < tensors.length; i++) {
+          final tensor = tensors[i];
+          final quant = tensor.params;
 
-        print(
-          '  [$i] name=${tensor.name}, '
-          'shape=${tensor.shape}, '
-          'type=${tensor.type}, '
-          'elements=${tensor.numElements()}, '
-          'bytes=${tensor.numBytes()}, '
-          'quantization=(scale=${quant.scale}, '
-          'zeroPoint=${quant.zeroPoint})',
-        );
+          print(
+            '  [$i] name=${tensor.name}, '
+            'shape=${tensor.shape}, '
+            'type=${tensor.type}, '
+            'elements=${tensor.numElements()}, '
+            'bytes=${tensor.numBytes()}, '
+            'quantization=(scale=${quant.scale}, '
+            'zeroPoint=${quant.zeroPoint})',
+          );
+        }
       }
-    }
 
-    printTensors('Inputs', _interpreter!.getInputTensors());
-    printTensors('Outputs', _interpreter!.getOutputTensors());
-  } finally {
-    _interpreter!.close();
+      printTensors('Inputs', _interpreter!.getInputTensors());
+      printTensors('Outputs', _interpreter!.getOutputTensors());
+    } finally {
+      _interpreter!.close();
+    }
   }
-}
 }

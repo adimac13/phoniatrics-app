@@ -5,7 +5,6 @@ import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
 import 'package:phoniatrics_app/views/voice_test/voice_analysis.dart';
 
-
 class RecordingView extends StatefulWidget {
   const RecordingView({super.key});
 
@@ -24,7 +23,7 @@ class _RecordingViewState extends State<RecordingView> {
     _startRecording();
   }
 
-  Future <void> _startRecording() async{
+  Future<void> _startRecording() async {
     final hasPermission = await recorderController.checkPermission();
     if (!hasPermission) return;
 
@@ -55,8 +54,10 @@ class _RecordingViewState extends State<RecordingView> {
       debugPrint('Saved recording: $path');
     }
 
-    Navigator.pushReplacement(context, 
-    MaterialPageRoute(builder: (_) => AnalysisView(recordingPath: path)));
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => AnalysisView(recordingPath: path)),
+    );
   }
 
   @override
@@ -64,7 +65,6 @@ class _RecordingViewState extends State<RecordingView> {
     recorderController.dispose();
     super.dispose();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +74,10 @@ class _RecordingViewState extends State<RecordingView> {
         height: double.infinity,
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [SettingsScope.of(context).color1.color, SettingsScope.of(context).color2.color],
+            colors: [
+              SettingsScope.of(context).color1.color,
+              SettingsScope.of(context).color2.color,
+            ],
           ),
         ),
         child: Center(
@@ -105,27 +108,30 @@ class _RecordingViewState extends State<RecordingView> {
               ),
               const SizedBox(height: 30),
               ElevatedButton(
-                  onPressed: _stopRecording,
+                onPressed: _stopRecording,
 
-                  style: ElevatedButton.styleFrom(
-                      backgroundColor: Theme.of(context).primaryColor.withAlpha(130),
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: AppText.title(textPL: 'Zatrzymaj nagrywanie', textENG: 'Stop recording', color: Colors.white),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Theme.of(context).primaryColor
+                      .withAlpha(130),
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
                   ),
-                
                 ),
+
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: AppText.title(
+                    textPL: 'Zatrzymaj nagrywanie',
+                    textENG: 'Stop recording',
+                    color: Colors.white,
+                  ),
+                ),
+              ),
             ],
           ),
         ),
       ),
     );
   }
-
 }

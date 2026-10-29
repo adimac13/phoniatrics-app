@@ -16,7 +16,6 @@ class Excercisesv2Tile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return AnimatedBuilder(
       animation: Listenable.merge([progresState]),
       builder: (context, child) {
@@ -67,7 +66,17 @@ class Excercisesv2Tile extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  progresState!.isCompleted(exercise.id) ? Icon(Icons.check_circle, size: 29, color: Colors.green.shade700) : Icon(Icons.arrow_forward_ios, size: 29, color: Colors.blue.shade700),
+                  progresState!.isCompleted(exercise.id)
+                      ? Icon(
+                          Icons.check_circle,
+                          size: 29,
+                          color: Colors.green.shade700,
+                        )
+                      : Icon(
+                          Icons.arrow_forward_ios,
+                          size: 29,
+                          color: Colors.blue.shade700,
+                        ),
                 ],
               ),
             ),

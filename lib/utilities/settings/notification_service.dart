@@ -9,43 +9,47 @@ class NotificationService {
   // factory NotificationService() => _instance;
   // NotificationService._internal();
 
-  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+      FlutterLocalNotificationsPlugin();
 
-  Future<void> init() async{
+  Future<void> init() async {
     // Initialization of the notification service
     tz.initializeTimeZones();
     final timeZoneInfo = await FlutterTimezone.getLocalTimezone();
     tz.setLocalLocation(tz.getLocation(timeZoneInfo.identifier));
 
-    const AndroidInitializationSettings androidInitializationSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
-    final DarwinInitializationSettings darwinInitializationSettings = DarwinInitializationSettings();
+    const AndroidInitializationSettings androidInitializationSettings =
+        AndroidInitializationSettings('@mipmap/ic_launcher');
+    final DarwinInitializationSettings darwinInitializationSettings =
+        DarwinInitializationSettings();
 
-    final InitializationSettings initializationSettings = InitializationSettings(
-      android: androidInitializationSettings,
-      iOS: darwinInitializationSettings
+    final InitializationSettings initializationSettings =
+        InitializationSettings(
+          android: androidInitializationSettings,
+          iOS: darwinInitializationSettings,
+        );
+
+    await flutterLocalNotificationsPlugin.initialize(
+      settings: initializationSettings,
     );
-
-    await flutterLocalNotificationsPlugin.initialize(settings: initializationSettings);
 
     final bool? resultAndroid1 = await flutterLocalNotificationsPlugin
-      .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>()
-      ?.requestNotificationsPermission();
-    
-    final bool? resultAndroid2 = await flutterLocalNotificationsPlugin
-      .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>()
-      ?.requestExactAlarmsPermission();
-    
-    final bool? resultIOS = await flutterLocalNotificationsPlugin
-    .resolvePlatformSpecificImplementation<
-        IOSFlutterLocalNotificationsPlugin>()
-    ?.requestPermissions(
-    alert: true,
-    badge: true,
-    sound: true,
-    );
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.requestNotificationsPermission();
 
+    final bool? resultAndroid2 = await flutterLocalNotificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.requestExactAlarmsPermission();
+
+    final bool? resultIOS = await flutterLocalNotificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >()
+        ?.requestPermissions(alert: true, badge: true, sound: true);
   }
 
   tz.TZDateTime _nextInstanceOfTime(int hour, int minute) {
@@ -66,12 +70,20 @@ class NotificationService {
     return scheduledDate;
   }
 
-  Future<void> scheduleDailyNotification({required int hour, required int minute, required String title, required String body, required bool isPolish}) async{
+  Future<void> scheduleDailyNotification({
+    required int hour,
+    required int minute,
+    required String title,
+    required String body,
+    required bool isPolish,
+  }) async {
     final notificationDetails = NotificationDetails(
       android: AndroidNotificationDetails(
         'daily_reminder_channel',
-        isPolish? "Trening głosu" : 'Voice training',
-        channelDescription: isPolish? 'Powiadomienia o codziennym treningu głosu' : 'Daily voice practive reminder',
+        isPolish ? "Trening głosu" : 'Voice training',
+        channelDescription: isPolish
+            ? 'Powiadomienia o codziennym treningu głosu'
+            : 'Daily voice practive reminder',
       ),
       iOS: DarwinNotificationDetails(),
     );
@@ -80,14 +92,14 @@ class NotificationService {
       id: 0,
       title: title,
       body: body,
-      scheduledDate: _nextInstanceOfTime(hour, minute), 
-      notificationDetails: notificationDetails, 
+      scheduledDate: _nextInstanceOfTime(hour, minute),
+      notificationDetails: notificationDetails,
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      matchDateTimeComponents: DateTimeComponents.time
+      matchDateTimeComponents: DateTimeComponents.time,
     );
   }
 
-  Future<void> cancelNotification() async{
+  Future<void> cancelNotification() async {
     await flutterLocalNotificationsPlugin.cancel(id: 0);
   }
 

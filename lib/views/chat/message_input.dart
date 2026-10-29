@@ -6,7 +6,13 @@ class MessageInput extends StatefulWidget {
   final bool isPolish;
   final bool isActive;
 
-  const MessageInput({super.key, required this.controller, required this.onSendMessage, required this.isPolish, required this.isActive});
+  const MessageInput({
+    super.key,
+    required this.controller,
+    required this.onSendMessage,
+    required this.isPolish,
+    required this.isActive,
+  });
 
   @override
   State<MessageInput> createState() => _MessageInputState();
@@ -61,7 +67,9 @@ class _MessageInputState extends State<MessageInput> {
                 enabled: widget.isActive,
                 controller: widget.controller,
                 decoration: InputDecoration(
-                  hintText: widget.isPolish ? 'Napisz wiadomość' : 'Type a message',
+                  hintText: widget.isPolish
+                      ? 'Napisz wiadomość'
+                      : 'Type a message',
                   border: InputBorder.none,
                   contentPadding: EdgeInsets.symmetric(vertical: 8),
                 ),
@@ -77,20 +85,17 @@ class _MessageInputState extends State<MessageInput> {
               height: 48,
               child: Container(
                 decoration: BoxDecoration(
-                  color: _hasText ? Theme.of(context).primaryColor : Theme.of(context).primaryColor.withAlpha(100),
+                  color: _hasText
+                      ? Theme.of(context).primaryColor
+                      : Theme.of(context).primaryColor.withAlpha(100),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  Icons.send,
-                  color: Colors.white,
-                ),
+                child: Icon(Icons.send, color: Colors.white),
               ),
             ),
-          )
-        ]
-      )
+          ),
+        ],
+      ),
     );
   }
-
-
 }

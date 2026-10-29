@@ -29,9 +29,7 @@ class SettingsController extends ChangeNotifier {
   Color get mainColor {
     final blended = Color.lerp(color1.color, color2.color, 0.5)!;
     final hsv = HSVColor.fromColor(blended);
-    return hsv
-        .withSaturation(0.6)
-        .toColor();
+    return hsv.withSaturation(0.6).toColor();
   }
 
   Future<void> init() async {
@@ -50,6 +48,7 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
     await _settingService.updateLanguage(locale);
   }
+
   Future<void> setColors(ThemeColor color1, ThemeColor color2) async {
     if (_settings.color1 == color1 && _settings.color2 == color2) return;
 
@@ -57,13 +56,26 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
     await _settingService.updateColors(color1, color2);
   }
-  
-  Future<void> setNotifications(bool enabled, int hour, int minute, String title, String body) async {
-    if (_settings.notificationsEnabled == enabled && _settings.notificationsHour == hour && _settings.notificationsMinute == minute) return;
+
+  Future<void> setNotifications(
+    bool enabled,
+    int hour,
+    int minute,
+    String title,
+    String body,
+  ) async {
+    if (_settings.notificationsEnabled == enabled &&
+        _settings.notificationsHour == hour &&
+        _settings.notificationsMinute == minute)
+      return;
 
     if (!enabled) {
       await _notificationService.cancelNotification();
-      _settings = _settings.copyWith(notificationsEnabled: enabled, notificationsHour: hour, notificationsMinute: minute);
+      _settings = _settings.copyWith(
+        notificationsEnabled: enabled,
+        notificationsHour: hour,
+        notificationsMinute: minute,
+      );
       notifyListeners();
       await _settingService.updateNotificationsEnabled(enabled);
     } else {
@@ -83,7 +95,6 @@ class SettingsController extends ChangeNotifier {
       await _settingService.updateNotificationsEnabled(enabled);
       await _settingService.updateNotificationsTime(hour, minute);
     }
-
   }
 
   Future<void> setDisplayMode(DisplayMode displayMode) async {
@@ -93,5 +104,4 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
     await _settingService.updateDisplayMode(displayMode);
   }
-
 }

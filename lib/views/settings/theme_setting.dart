@@ -17,28 +17,28 @@ class ThemeSetting extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-        SettingTitle(
-          titlePL: 'Motyw',
-          titleENG: 'Theme',
-          subtitlePL: 'Wybierz motyw aplikacji',
-          subtitleENG: 'Select app theme',
-          icon: Icon(Icons.palette_outlined, size: 27, color: Theme.of(context).primaryColor),
-        ),
-
-        SizedBox(height: 16),
-
-        const SizedBox(height: 30),
-        Row(
-          children: [
-            Expanded(
-              child: ColorMenu(colorIdx: 1),
+          SettingTitle(
+            titlePL: 'Motyw',
+            titleENG: 'Theme',
+            subtitlePL: 'Wybierz motyw aplikacji',
+            subtitleENG: 'Select app theme',
+            icon: Icon(
+              Icons.palette_outlined,
+              size: 27,
+              color: Theme.of(context).primaryColor,
             ),
-          const SizedBox(width: 16),
-            Expanded(
-              child: ColorMenu(colorIdx: 2),
-            ),
-          ],
-        ),
+          ),
+
+          SizedBox(height: 16),
+
+          const SizedBox(height: 30),
+          Row(
+            children: [
+              Expanded(child: ColorMenu(colorIdx: 1)),
+              const SizedBox(width: 16),
+              Expanded(child: ColorMenu(colorIdx: 2)),
+            ],
+          ),
         ],
       ),
     );

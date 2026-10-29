@@ -57,14 +57,26 @@ class ExcercisesTile extends StatelessWidget {
                     AppText.heading1(textPL: titlePL, textENG: titleENG),
 
                     const SizedBox(height: 4),
-                    AppText.heading3(textPL: subtitlePL, textENG: subtitleENG, color: Colors.grey.shade600),
+                    AppText.heading3(
+                      textPL: subtitlePL,
+                      textENG: subtitleENG,
+                      color: Colors.grey.shade600,
+                    ),
                     const SizedBox(height: 16),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        AppText.heading3(textPL: progressTextPL, textENG: progressTextENG, color: Colors.grey.shade600),
-                        AppText.heading3(textPL: percentText, textENG: percentText, color: Colors.blue.shade700),
+                        AppText.heading3(
+                          textPL: progressTextPL,
+                          textENG: progressTextENG,
+                          color: Colors.grey.shade600,
+                        ),
+                        AppText.heading3(
+                          textPL: percentText,
+                          textENG: percentText,
+                          color: Colors.blue.shade700,
+                        ),
                       ],
                     ),
                     const SizedBox(height: 6),

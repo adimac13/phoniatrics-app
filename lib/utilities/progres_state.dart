@@ -8,7 +8,12 @@ class ProgresState extends ChangeNotifier {
   List<int> weekSummary;
   DateTime? lastResetDate_weekSummary, lastResetDate_completedExercises;
 
-  ProgresState({required this.completedExercises, required this.weekSummary, required this.lastResetDate_weekSummary, this.lastResetDate_completedExercises});
+  ProgresState({
+    required this.completedExercises,
+    required this.weekSummary,
+    required this.lastResetDate_weekSummary,
+    this.lastResetDate_completedExercises,
+  });
 
   bool isCompleted(int excerciseID) {
     return completedExercises.contains(excerciseID);
@@ -32,7 +37,7 @@ class ProgresState extends ChangeNotifier {
     return count;
   }
 
-  Set<int> getCompletedExcersises (){
+  Set<int> getCompletedExcersises() {
     return completedExercises;
   }
 
@@ -40,16 +45,16 @@ class ProgresState extends ChangeNotifier {
     return completedExercises.length;
   }
 
-  int getCurrentDay(){
+  int getCurrentDay() {
     // 0 - Monday, 1 - Tuesday ...
     return DateTime.now().weekday - 1;
   }
 
-  List<int> getWeekSummary(){
+  List<int> getWeekSummary() {
     return weekSummary;
   }
 
-  List<String> getStringWeekSummary(){
+  List<String> getStringWeekSummary() {
     // for proper data saving
     return weekSummary.map((e) => e.toString()).toList();
   }
@@ -63,28 +68,43 @@ class ProgresState extends ChangeNotifier {
 
     if (lastResetDate_weekSummary == null) {
       lastResetDate_weekSummary = now;
-      saveData('lastResetDate_weekSummary', getStringDate(lastResetDate_weekSummary!));
+      saveData(
+        'lastResetDate_weekSummary',
+        getStringDate(lastResetDate_weekSummary!),
+      );
     }
 
-    if(lastResetDate_completedExercises == null) {
+    if (lastResetDate_completedExercises == null) {
       lastResetDate_completedExercises = now;
-      saveData('lastResetDate_completedExercises', getStringDate(lastResetDate_completedExercises!));
+      saveData(
+        'lastResetDate_completedExercises',
+        getStringDate(lastResetDate_completedExercises!),
+      );
     }
-    
+
     int diff = daysBetween(lastResetDate_weekSummary!, now);
-    
-    if (diff >= 7 || (lastResetDate_weekSummary!.weekday > now.weekday && diff > 0)){
+
+    if (diff >= 7 ||
+        (lastResetDate_weekSummary!.weekday > now.weekday && diff > 0)) {
       lastResetDate_weekSummary = now;
       weekSummary = List.filled(7, 0);
-      saveData('lastResetDate_weekSummary', getStringDate(lastResetDate_weekSummary!));
+      saveData(
+        'lastResetDate_weekSummary',
+        getStringDate(lastResetDate_weekSummary!),
+      );
       saveData('weekSummary', getStringWeekSummary());
     }
 
-    if (!(now.day == lastResetDate_completedExercises!.day && now.month == lastResetDate_completedExercises!.month && now.year == lastResetDate_completedExercises!.year)) {
+    if (!(now.day == lastResetDate_completedExercises!.day &&
+        now.month == lastResetDate_completedExercises!.month &&
+        now.year == lastResetDate_completedExercises!.year)) {
       lastResetDate_completedExercises = now;
       completedExercises.clear();
       saveData('completedExcercises', getStringCompletedExcersises());
-      saveData('lastResetDate_completedExercises', getStringDate(lastResetDate_completedExercises!));
+      saveData(
+        'lastResetDate_completedExercises',
+        getStringDate(lastResetDate_completedExercises!),
+      );
     }
 
     notifyListeners();
@@ -101,6 +121,9 @@ class ProgresState extends ChangeNotifier {
   }
 
   int getNumberOfExcercises() {
-    return breathingExercises.length + vocalExercises.length + articulationExercises.length + relaxationExercises.length;
+    return breathingExercises.length +
+        vocalExercises.length +
+        articulationExercises.length +
+        relaxationExercises.length;
   }
 }

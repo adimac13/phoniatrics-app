@@ -18,13 +18,18 @@ import 'package:phoniatrics_app/views/voice_test/voice_recording_view.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:color_type_converter/color_type_converter.dart';
 
-void main() async{
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   final settingsController = SettingsController();
   await settingsController.init();
 
-  final (weekSummary, completedExercises, lastResetDate_weekSummary, lastResetDate_completedExercises) = await readData();
+  final (
+    weekSummary,
+    completedExercises,
+    lastResetDate_weekSummary,
+    lastResetDate_completedExercises,
+  ) = await readData();
   final progresState = ProgresState(
     completedExercises: completedExercises,
     weekSummary: weekSummary,
@@ -32,54 +37,55 @@ void main() async{
     lastResetDate_completedExercises: lastResetDate_completedExercises,
   );
 
-  initializeDateFormatting().then((_) => runApp(
-    SettingsScope(
-      settingsController: settingsController,
-      child: Builder(
-        builder: (context) {
-          final mainColor = SettingsScope.of(context).mainColor;
-          
-          return MaterialApp(
-          theme: ThemeData(useMaterial3: false, primarySwatch: ColorConverter<MaterialColor>().convert(mainColor),),
-          home: HomeMenuView(),
-          routes: {
-            '/exerciseRoute': (context) => ExcercisesView(
-              progresState: progresState,
-            ),
+  initializeDateFormatting().then(
+    (_) => runApp(
+      SettingsScope(
+        settingsController: settingsController,
+        child: Builder(
+          builder: (context) {
+            final mainColor = SettingsScope.of(context).mainColor;
 
-            '/preventionRoute': (context) => PreventionView(
-              progresState: progresState
-            ),
+            return MaterialApp(
+              theme: ThemeData(
+                useMaterial3: false,
+                primarySwatch: ColorConverter<MaterialColor>().convert(
+                  mainColor,
+                ),
+              ),
+              home: HomeMenuView(),
+              routes: {
+                '/exerciseRoute': (context) =>
+                    ExcercisesView(progresState: progresState),
 
-            '/recordingRoute': (context) => RecordingView(),
-                
-            '/checking': (context) => CheckingView(),
+                '/preventionRoute': (context) =>
+                    PreventionView(progresState: progresState),
 
-            '/breathingRoute': (context) => BreathingView(
-              progresState: progresState,
-            ),
+                '/recordingRoute': (context) => RecordingView(),
 
-            '/vocalRoute': (context) => VocalView(
-              progresState: progresState,
-            ),
+                '/checking': (context) => CheckingView(),
 
-            '/articulationRoute': (context) => ArticulationExcercisesView(
-              progresState: progresState,
-            ),
-            
-            '/relaxationRoute': (context) => RelaxationExcercisesView(
-              progresState: progresState,
-            ),
+                '/breathingRoute': (context) =>
+                    BreathingView(progresState: progresState),
 
-            '/chatRoute' : (context) => ChatView(),
+                '/vocalRoute': (context) =>
+                    VocalView(progresState: progresState),
 
-            '/settingsRoute': (context) => SettingsView(),
+                '/articulationRoute': (context) =>
+                    ArticulationExcercisesView(progresState: progresState),
 
-            '/informationRoute': (context) => InformationView(),
+                '/relaxationRoute': (context) =>
+                    RelaxationExcercisesView(progresState: progresState),
+
+                '/chatRoute': (context) => ChatView(),
+
+                '/settingsRoute': (context) => SettingsView(),
+
+                '/informationRoute': (context) => InformationView(),
+              },
+            );
           },
-        );
-        }
+        ),
       ),
     ),
-  ));
+  );
 }

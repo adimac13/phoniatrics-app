@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -17,7 +18,7 @@ class ChatView extends StatefulWidget {
   State<ChatView> createState() => _ChatViewState();
 }
 
-class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
+class _ChatViewState extends State<ChatView> with TickerProviderStateMixin {
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   final GlobalKey<AnimatedListState> _listKey = GlobalKey<AnimatedListState>();
@@ -34,12 +35,11 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
     super.initState();
 
     _typingController = AnimationController(
-      vsync: this, 
-      duration: const Duration(milliseconds: 500)
+      vsync: this,
+      duration: const Duration(milliseconds: 500),
     )..repeat();
-    
 
-    WidgetsBinding.instance.addPostFrameCallback((_){
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       _loadInitialMessages();
     });
   }
@@ -56,7 +56,13 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
 
     final initialMessages = [
-      Message(id: '1', text: isPolish ? 'Cześć! Jak mogę Ci pomóc?' : 'Hi! How can I help you?', isMe: false),
+      Message(
+        id: '1',
+        text: isPolish
+            ? 'Cześć! Jak mogę Ci pomóc?'
+            : 'Hi! How can I help you?',
+        isMe: false,
+      ),
     ];
     setState(() {
       _messages = initialMessages;
@@ -74,13 +80,14 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
     _baseURL = dotenv.env['ngrokURL'] ?? _baseURL;
   }
 
-  void _sendMessage(){
+  void _sendMessage() {
     if (_messageController.text.trim().isEmpty) return;
 
     final message = Message(
-      id: DateTime.now().millisecondsSinceEpoch.toString(), // for easier representation
+      id: DateTime.now().millisecondsSinceEpoch
+          .toString(), // for easier representation
       text: _messageController.text.trim(),
-      isMe: true
+      isMe: true,
     );
 
     setState(() {
@@ -106,14 +113,15 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
     final prompt = _messageController.text.trim();
     _messageController.clear();
 
-
-    try{
+    try {
       final url = Uri.parse("$_baseURL/chat");
-      final response = await http.post(
-        url,
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'prompt': prompt}),
-      ).timeout(const Duration(seconds: 30));
+      final response = await http
+          .post(
+            url,
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({'prompt': prompt}),
+          )
+          .timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
@@ -125,7 +133,6 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
           _response = "Server error: ${response.statusCode}";
         });
       }
-
     } catch (e) {
       setState(() {
         _response = "Error: $e";
@@ -149,7 +156,7 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
   }
 
   void _scrollToBottom() {
-    Future.delayed(Duration(milliseconds: 100), (){
+    Future.delayed(Duration(milliseconds: 100), () {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
@@ -174,62 +181,78 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin{
         height: double.infinity,
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [SettingsScope.of(context).color1.color, SettingsScope.of(context).color2.color],
+            colors: [
+              SettingsScope.of(context).color1.color,
+              SettingsScope.of(context).color2.color,
+            ],
           ),
         ),
         child: SafeArea(
           child: Column(
-          children: [
-            Expanded(child: AnimatedList(
-              key: _listKey,
-              controller: _scrollController,
-              initialItemCount: 0,
-              padding: EdgeInsets.all(16),
-              itemBuilder: (context, index, animation) {
-                if(index >= _messages.length) return SizedBox.shrink();
+            children: [
+              Expanded(
+                child: AnimatedList(
+                  key: _listKey,
+                  controller: _scrollController,
+                  initialItemCount: 0,
+                  padding: EdgeInsets.all(16),
+                  itemBuilder: (context, index, animation) {
+                    if (index >= _messages.length) return SizedBox.shrink();
 
-                return SlideTransition(
-                  position: animation.drive(
-                    Tween<Offset>(
-                      begin: Offset(0, 1),
-                      end: Offset.zero,
-                    ).chain(CurveTween(curve: Curves.easeOutCubic)),
-                  ),
-                  child: FadeTransition(
-                    opacity: animation,
-                    child: MessageBubble(message: _messages[index]),
-                  ),
-                );
-              },
-            )
-            ),
-            if(_isTyping) TypingIndicator(animation: _typingController),
-            
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: HintBubble(message: isPolish ? "Opowiedz mi co potrafisz." : "Tell me what you can do.", onSendMessage: _sendMessage, controller: _messageController,),
-                  ),
-                  SizedBox(width: 16),
-                  Expanded(
-                    child: HintBubble(message: isPolish ? "Jak mogę dbać o swój głos?" : "How can I take care of my voice?", onSendMessage: _sendMessage, controller: _messageController),
-                  ),
-                ],
+                    return SlideTransition(
+                      position: animation.drive(
+                        Tween<Offset>(
+                          begin: Offset(0, 1),
+                          end: Offset.zero,
+                        ).chain(CurveTween(curve: Curves.easeOutCubic)),
+                      ),
+                      child: FadeTransition(
+                        opacity: animation,
+                        child: MessageBubble(message: _messages[index]),
+                      ),
+                    );
+                  },
+                ),
               ),
-            ),
+              if (_isTyping) TypingIndicator(animation: _typingController),
 
-            MessageInput(
-              controller: _messageController,
-              onSendMessage: _sendMessage,
-              isPolish: isPolish,
-              isActive: !_isTyping,
-            ),
-          ]
-        )
-      )
-    )
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: HintBubble(
+                        message: isPolish
+                            ? "Opowiedz mi co potrafisz."
+                            : "Tell me what you can do.",
+                        onSendMessage: _sendMessage,
+                        controller: _messageController,
+                      ),
+                    ),
+                    SizedBox(width: 16),
+                    Expanded(
+                      child: HintBubble(
+                        message: isPolish
+                            ? "Jak mogę dbać o swój głos?"
+                            : "How can I take care of my voice?",
+                        onSendMessage: _sendMessage,
+                        controller: _messageController,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              MessageInput(
+                controller: _messageController,
+                onSendMessage: _sendMessage,
+                isPolish: isPolish,
+                isActive: !_isTyping,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -8,10 +8,7 @@ import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 
 class BreathingView extends StatelessWidget {
   final ProgresState? progresState;
-  const BreathingView({
-    super.key,
-    required this.progresState,
-  });
+  const BreathingView({super.key, required this.progresState});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +19,10 @@ class BreathingView extends StatelessWidget {
         height: double.infinity,
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [SettingsScope.of(context).color1.color , SettingsScope.of(context).color2.color],
+            colors: [
+              SettingsScope.of(context).color1.color,
+              SettingsScope.of(context).color2.color,
+            ],
           ),
         ),
         child: SafeArea(
@@ -39,16 +39,16 @@ class BreathingView extends StatelessWidget {
                   color: Theme.of(context).primaryColor,
                 ),
                 const SizedBox(height: 40, width: 80),
-                  Column(
-                    spacing: 20,
-                    children: [
-                      for (var exercise in breathingExercises)
-                        Excercisesv2Tile(
-                          exercise: exercise,
-                          progresState: progresState,
-                        ),
-                    ],
-                  ),
+                Column(
+                  spacing: 20,
+                  children: [
+                    for (var exercise in breathingExercises)
+                      Excercisesv2Tile(
+                        exercise: exercise,
+                        progresState: progresState,
+                      ),
+                  ],
+                ),
               ],
             ),
           ),

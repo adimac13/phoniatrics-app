@@ -16,12 +16,14 @@ class SettingsService {
   Future<AppSettings> loadSettings() async {
     final prefs = await SharedPreferences.getInstance();
     final language = prefs.getString(_languageKey) ?? 'pl';
-    final notificationsEnabled = prefs.getBool(_notificationsEnabledKey) ?? false;
+    final notificationsEnabled =
+        prefs.getBool(_notificationsEnabledKey) ?? false;
     final notificationsHour = prefs.getInt(_notificationsHourKey) ?? 18;
     final notificationsMinute = prefs.getInt(_notificationsMinuteKey) ?? 0;
     final color1Value = prefs.getInt(_color1Key) ?? ThemeColor.white.id;
     final color2Value = prefs.getInt(_color2Key) ?? ThemeColor.red.id;
-    final displayModeValue = prefs.getInt(_displayModeKey) ?? DisplayMode.standard.index;
+    final displayModeValue =
+        prefs.getInt(_displayModeKey) ?? DisplayMode.standard.index;
 
     return AppSettings(
       appLanguage: Locale(language),
@@ -30,7 +32,9 @@ class SettingsService {
       notificationsMinute: notificationsMinute,
       color1: ThemeColor.values.firstWhere((color) => color.id == color1Value),
       color2: ThemeColor.values.firstWhere((color) => color.id == color2Value),
-      displayMode: DisplayMode.values.firstWhere((mode) => mode.index == displayModeValue),
+      displayMode: DisplayMode.values.firstWhere(
+        (mode) => mode.index == displayModeValue,
+      ),
     );
   }
 
@@ -44,7 +48,10 @@ class SettingsService {
     await prefs.setBool(_notificationsEnabledKey, notificationsEnabled);
   }
 
-  Future<void> updateNotificationsTime(int notificationsHour, int notificationsMinute) async {
+  Future<void> updateNotificationsTime(
+    int notificationsHour,
+    int notificationsMinute,
+  ) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_notificationsHourKey, notificationsHour);
     await prefs.setInt(_notificationsMinuteKey, notificationsMinute);
@@ -60,5 +67,4 @@ class SettingsService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_displayModeKey, displayMode.index);
   }
-
 }
