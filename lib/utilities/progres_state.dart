@@ -126,4 +126,37 @@ class ProgresState extends ChangeNotifier {
         articulationExercises.length +
         relaxationExercises.length;
   }
+
+  Map get progressInformation {
+    return {
+      'completedExercises': getStringCompletedExcersises(),
+      'weekSummary': getStringWeekSummary(),
+      'lastResetDate_weekSummary': getStringDate(lastResetDate_weekSummary!),
+      'lastResetDate_completedExercises': getStringDate(
+        lastResetDate_completedExercises!,
+      ),
+    };
+  }
+
+  //TODO there must be better naming for this and resetStatistics
+  void forceResetStatistics() {
+    DateTime now = DateTime.now();
+    lastResetDate_weekSummary = now;
+    saveData(
+      'lastResetDate_weekSummary',
+      getStringDate(lastResetDate_weekSummary!),
+    );
+
+    lastResetDate_completedExercises = now;
+    saveData(
+      'lastResetDate_completedExercises',
+      getStringDate(lastResetDate_completedExercises!),
+    );
+
+    weekSummary = List.filled(7, 0);
+    saveData('weekSummary', getStringWeekSummary());
+    
+    completedExercises.clear();
+    saveData('completedExcercises', getStringCompletedExcersises());
+  }
 }

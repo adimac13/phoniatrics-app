@@ -78,7 +78,7 @@ void main() async {
 
                 '/chatRoute': (context) => ChatView(),
 
-                '/settingsRoute': (context) => SettingsView(),
+                '/settingsRoute': (context) => SettingsView(progresState: progresState),
 
                 '/informationRoute': (context) => InformationView(),
               },

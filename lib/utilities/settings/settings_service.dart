@@ -67,4 +67,12 @@ class SettingsService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_displayModeKey, displayMode.index);
   }
+
+  Future<void> updateAllSettings(AppSettings settings) async {
+    await updateLanguage(settings.appLanguage);
+    await updateNotificationsEnabled(settings.notificationsEnabled);
+    await updateNotificationsTime(settings.notificationsHour, settings.notificationsMinute);
+    await updateColors(settings.color1, settings.color2);
+    await updateDisplayMode(settings.displayMode);
+  }
 }

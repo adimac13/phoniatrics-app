@@ -39,4 +39,15 @@ class AppSettings {
       displayMode: displayMode ?? this.displayMode,
     );
   }
+  factory AppSettings.initial() {
+    return AppSettings(
+      appLanguage: Locale('pl'),
+      notificationsEnabled: false,
+      notificationsHour: 18,
+      notificationsMinute: 0,
+      color1: ThemeColor.white,
+      color2: ThemeColor.red,
+      displayMode: DisplayMode.standard,
+    );
+  }
 }

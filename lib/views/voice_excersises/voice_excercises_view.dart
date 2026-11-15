@@ -90,8 +90,8 @@ class ExcercisesView extends StatelessWidget {
                             routeName: '/breathingRoute',
                           ),
                           ExcercisesTile(
-                            titlePL: 'Rozgrzewka wokalna',
-                            titleENG: 'Vocal Warm-ups',
+                            titlePL: 'Ćwiczenia wokalne',
+                            titleENG: 'Vocal Exercises',
                             subtitlePL: 'Przygotuj swój głos do pracy',
                             subtitleENG: 'Prepare your voice for work',
                             progressTextPL:
@@ -104,8 +104,8 @@ class ExcercisesView extends StatelessWidget {
                             routeName: '/vocalRoute',
                           ),
                           ExcercisesTile(
-                            titlePL: 'Artykulacja',
-                            titleENG: 'Articulation',
+                            titlePL: 'Ćwiczenia artykulacyjne',
+                            titleENG: 'Articulation Exercises',
                             subtitlePL: 'Ćwicz wyraźną wymowę',
                             subtitleENG: 'Practice clear pronunciation',
                             progressTextPL:
@@ -118,8 +118,8 @@ class ExcercisesView extends StatelessWidget {
                             routeName: '/articulationRoute',
                           ),
                           ExcercisesTile(
-                            titlePL: 'Techniki relaksacyjne',
-                            titleENG: 'Relaxation Techniques',
+                            titlePL: 'Ćwiczenia relaksacyjne',
+                            titleENG: 'Relaxation Exercises',
                             subtitlePL: 'Zmniejsz napięcie mięśniowe',
                             subtitleENG: 'Reduce muscle tension',
                             progressTextPL:

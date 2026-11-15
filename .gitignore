@@ -52,3 +52,5 @@ app.*.map.json
 
 /assets/spectrograms_test
 .continue/
+# Widget Preview related
+.widget_preview/
