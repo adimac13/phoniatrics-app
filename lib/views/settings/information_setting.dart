@@ -99,6 +99,7 @@ class InformationSetting extends StatelessWidget {
     );
   }
 
+  //TODO Probably data deletion could be handled more ellegnat
   void _showDeleteDataDialog(BuildContext context) {
     showDialog(
       context: context,
