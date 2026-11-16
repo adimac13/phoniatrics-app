@@ -129,12 +129,10 @@ class _RecordingViewState extends State<RecordingView>
                     color: Theme.of(context).primaryColor,
                   ),
                   const SizedBox(height: 24),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: Padding(
-                      padding: const EdgeInsetsGeometry.symmetric(
-                        horizontal: 8.0,
-                      ),
+                  Padding(
+                    padding: const EdgeInsets.all(18.0),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(20),
                       child: LinearProgressIndicator(
                         value: progressController.value,
                         minHeight: 10,

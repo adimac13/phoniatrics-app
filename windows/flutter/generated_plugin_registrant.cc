@@ -6,10 +6,13 @@
 
 #include "generated_plugin_registrant.h"
 
+#include <flutter_onnxruntime/flutter_onnxruntime_plugin.h>
 #include <flutter_timezone/flutter_timezone_plugin_c_api.h>
 #include <record_windows/record_windows_plugin_c_api.h>
 
 void RegisterPlugins(flutter::PluginRegistry* registry) {
+  FlutterOnnxruntimePluginRegisterWithRegistrar(
+      registry->GetRegistrarForPlugin("FlutterOnnxruntimePlugin"));
   FlutterTimezonePluginCApiRegisterWithRegistrar(
       registry->GetRegistrarForPlugin("FlutterTimezonePluginCApi"));
   RecordWindowsPluginCApiRegisterWithRegistrar(

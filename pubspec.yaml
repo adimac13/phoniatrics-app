@@ -49,6 +49,7 @@ dependencies:
   image: ^4.10.1
   flutter_litert: ^3.9.3
   color_type_converter: ^1.0.5
+  flutter_onnxruntime: ^1.9.0
 
 
 
@@ -90,7 +91,7 @@ flutter:
     - assets/videos/
     - .env
     - assets/spectrograms_test/
-    - assets/ai_models/edge.tflite
+    - assets/ai_models/
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 

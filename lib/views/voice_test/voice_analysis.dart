@@ -1,12 +1,9 @@
 import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_litert/flutter_litert.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
 import 'package:phoniatrics_app/views/voice_test/ai_model.dart';
-import 'package:image/image.dart' as img;
 
 class AnalysisView extends StatefulWidget {
   final String? recordingPath;
@@ -22,6 +19,7 @@ class _AnalysisViewState extends State<AnalysisView> {
   bool isReady = false, isAnalyzing = false;
   final AIModel aiModel = AIModel();
   bool? isHealthy;
+  double _confidence = 0.0;
 
   Future<void> _initPlayer() async {
     await playerController.preparePlayer(
@@ -324,16 +322,30 @@ class _AnalysisViewState extends State<AnalysisView> {
                           ),
                           const SizedBox(width: 12),
                           Expanded(
-                            child: AppText.heading1(
-                              textPL: isHealthy!
-                                  ? "Twój głos jest zdrowy"
-                                  : "Twój głos jest chory",
-                              textENG: isHealthy!
-                                  ? "Your voice is healthy"
-                                  : "Your voice is pathological",
-                              color: isHealthy!
-                                  ? const Color.fromARGB(255, 27, 94, 32)
-                                  : const Color.fromARGB(255, 183, 28, 28),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                AppText.heading1(
+                                  textPL: isHealthy!
+                                      ? "Twój głos jest zdrowy"
+                                      : "Twój głos jest chory",
+                                  textENG: isHealthy!
+                                      ? "Your voice is healthy"
+                                      : "Your voice is pathological",
+                                  color: isHealthy!
+                                      ? const Color.fromARGB(255, 27, 94, 32)
+                                      : const Color.fromARGB(255, 183, 28, 28),
+                                ),
+                                const SizedBox(height: 8),
+                                AppText.heading2(
+                                  textPL: "Pewność: ${(_confidence * 100).toStringAsFixed(2)}%",
+                                  textENG: "Confidence: ${(_confidence * 100).toStringAsFixed(2)}%",
+                                  color: isHealthy!
+                                      ? const Color.fromARGB(255, 27, 94, 32)
+                                      : const Color.fromARGB(255, 183, 28, 28),
+                                ),
+                              ],
                             ),
                           ),
                         ],
@@ -349,28 +361,16 @@ class _AnalysisViewState extends State<AnalysisView> {
   }
 
   Future<void> performAdvancedAnalysis() async {
-    // primitive way, only for demo
-    final inputTensor = await loadSpectrogram(
-      "assets/spectrograms_test/pathological.png",
-    );
-    final outputTensor = List.filled(2, 0.0).reshape([1, 2]);
-    await aiModel.run(inputTensor, outputTensor);
-    print("Advanced analysis output: $outputTensor");
-    isHealthy = outputTensor[0][1] < 0.4;
-  }
+    if (widget.recordingPath == null || widget.recordingPath!.isEmpty) {
+      return;
+    }
+    final logits = await aiModel.run(widget.recordingPath!);
+    if (logits.isEmpty) {
+      return; 
+    }
+    isHealthy = logits[0] > logits[1];
+    _confidence = isHealthy! ? logits[0] : logits[1];
 
-  Future<List> loadSpectrogram(String filePath) async {
-    final bytes = await rootBundle.load(filePath);
-    final decoded = img.decodeImage(bytes.buffer.asUint8List());
 
-    final processed = img.grayscale(
-      img.copyResize(decoded!, width: 188, height: 188),
-    );
-
-    final pixels = [
-      for (int y = 0; y < 128; y++)
-        for (int x = 0; x < 188; x++) processed.getPixel(x, y).r / 255.0,
-    ];
-    return pixels.reshape([1, 1, 128, 188]);
   }
 }

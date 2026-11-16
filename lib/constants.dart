@@ -4,6 +4,9 @@ import 'package:phoniatrics_app/utilities/exercise.dart';
 const daysPL = ['Pn', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob', 'Nd'];
 const daysEN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
+// Constants for voice analysis view
+const maxSamples = 80000; // max 5 seconds at 16kHz
+
 // Constants for exercises view
 // The exercises' id is beginning with multiple of hundred for each category to
 // enable the scalability

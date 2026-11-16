@@ -1,53 +1,118 @@
+import 'dart:io';
+import 'dart:math' as math;
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_litert/flutter_litert.dart';
+import 'package:flutter_onnxruntime/flutter_onnxruntime.dart';
+import 'package:phoniatrics_app/constants.dart';
+
+// TODO create one TOP class AIModel, all the AI models should inherit from this class
 
 class AIModel {
-  String modelPath = 'assets/ai_models/edge.tflite';
-  Interpreter? _interpreter;
-  // bool _isBusy = false;
+  String modelPath = 'assets/ai_models/audio_cnn.onnx';
+  late final OnnxRuntime ort;
+  late final OrtSession session;
 
   Future<void> init() async {
     try {
-      _interpreter = await Interpreter.fromAsset(modelPath);
-      // print("AI model initialized successfully.");
-      // printModelTensorInfo();
+      ort = OnnxRuntime();
+      session = await ort.createSessionFromAsset(modelPath);
     } catch (e) {
       debugPrint('Error initializing AI model: $e');
     }
   }
 
-  Future<List> run(List inputTensor, List outputTensor) async {
-    _interpreter!.run(inputTensor, outputTensor);
-    return outputTensor;
-  }
+  Future<List> run(String recordingPath) async {
+    final Float32List floatList = await _wavFileToFloat32(recordingPath);
 
-  Future<void> _printModelTensorInfo() async {
-    //Only for debug
+    final inputTensor = await OrtValue.fromList(floatList, [
+      1,
+      floatList.length,
+    ]);
+
+    Map<String, OrtValue>? outputs;
+
     try {
-      _interpreter!.allocateTensors();
-      void printTensors(String label, List<Tensor> tensors) {
-        print('$label (${tensors.length}):');
+      outputs = await session.run({'waveform': inputTensor});
+      final outputTensor = outputs['logits'];
 
-        for (var i = 0; i < tensors.length; i++) {
-          final tensor = tensors[i];
-          final quant = tensor.params;
-
-          print(
-            '  [$i] name=${tensor.name}, '
-            'shape=${tensor.shape}, '
-            'type=${tensor.type}, '
-            'elements=${tensor.numElements()}, '
-            'bytes=${tensor.numBytes()}, '
-            'quantization=(scale=${quant.scale}, '
-            'zeroPoint=${quant.zeroPoint})',
-          );
-        }
+      if (outputTensor == null) {
+        throw const FormatException('Output tensor is null.');
       }
 
-      printTensors('Inputs', _interpreter!.getInputTensors());
-      printTensors('Outputs', _interpreter!.getOutputTensors());
-    } finally {
-      _interpreter!.close();
+      final logits = await outputTensor.asList();
+      return calculateSoftmax(logits);
+    } catch (e) {
+      debugPrint('Error running AI model: $e');
+      return [];
     }
+    finally{
+      await inputTensor.dispose();
+      if (outputs != null) {
+        for (final tensor in outputs.values) {
+          await tensor.dispose();
+        }
+      }
+    }
+  }
+
+  Future<Float32List> _wavFileToFloat32(String recordingPath) async {
+    Uint8List rawRecording = await File(recordingPath).readAsBytes();
+    int dataOffset = -1;
+    for (int i = 0; i < rawRecording.length - 8; i++) {
+      if (rawRecording[i] == 0x64 &&
+          rawRecording[i + 1] == 0x61 &&
+          rawRecording[i + 2] == 0x74 &&
+          rawRecording[i + 3] == 0x61) {
+        dataOffset = i + 8;
+        break;
+      }
+    }
+
+    if (dataOffset == -1 || dataOffset >= rawRecording.length) {
+      throw const FormatException('Missing "data" section.');
+    }
+
+    int byteLength = rawRecording.length - dataOffset;
+    byteLength ~/= 2;
+    if (byteLength <= 0) {
+      throw const FormatException('No PCM data found.');
+    }
+
+    if (byteLength > maxSamples) {
+      byteLength = maxSamples;
+    }
+
+    final byteData = ByteData.sublistView(rawRecording, dataOffset);
+    final floatList = Float32List(byteLength);
+
+    // double maxAmplitude = 0.0;
+
+    for (int i = 0; i < byteLength; i++) {
+      final int int16Sample = byteData.getInt16(i * 2, Endian.little);
+      final double normalized = int16Sample / 32768.0;
+      if (!normalized.isFinite) {
+        throw const FormatException('Invalid sample (NaN/Infinity).');
+      }
+      // final double absVal = normalized.abs();
+      // if (absVal > maxAmplitude) {
+      //   maxAmplitude = absVal;
+      // }
+      floatList[i] = normalized;
+    }
+    return floatList;
+  }
+
+  Float32List calculateSoftmax(List logits) {
+    final floatList = Float32List(logits[0].length);
+    double sumExp = 0.0;
+    for (int i = 0; i < logits[0].length; i++) {
+      floatList[i] = math.exp(logits[0][i]);
+      sumExp += floatList[i];
+    }
+    for (int i = 0; i < floatList.length; i++) {
+      floatList[i] /= sumExp;
+    }
+    return floatList;
   }
 }
