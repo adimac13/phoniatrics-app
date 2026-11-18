@@ -3,7 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/utilities/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
-import 'package:phoniatrics_app/views/voice_test/ai_model.dart';
+import 'package:phoniatrics_app/views/voice_test/voice_analysis/voice_assessment_chart.dart';
+import 'package:phoniatrics_app/views/voice_test/voice_analysis/voice_parameter_chart.dart';
+import 'package:phoniatrics_app/views/voice_test/voice_analysis/ai_model.dart';
+import 'package:fl_chart/fl_chart.dart';
+import 'package:phoniatrics_app/views/voice_test/voice_analysis/voice_result.dart';
 
 class AnalysisView extends StatefulWidget {
   final String? recordingPath;
@@ -19,7 +23,7 @@ class _AnalysisViewState extends State<AnalysisView> {
   bool isReady = false, isAnalyzing = false;
   final AIModel aiModel = AIModel();
   bool? isHealthy;
-  double _confidence = 0.0;
+  double _confidence = 0.0, subjectiveScore = 0.0;
 
   Future<void> _initPlayer() async {
     await playerController.preparePlayer(
@@ -48,8 +52,6 @@ class _AnalysisViewState extends State<AnalysisView> {
     playerController.dispose();
     super.dispose();
   }
-
-  // TODO Nice chart to show the quality of voice => https://app.flchart.dev/#/gauge
 
   @override
   Widget build(BuildContext context) {
@@ -279,78 +281,48 @@ class _AnalysisViewState extends State<AnalysisView> {
                       ],
                     ),
 
-                  SizedBox(height: 25),
-
                   if (isAnalyzing) CircularProgressIndicator(),
-
-                  if (!isAnalyzing && isHealthy != null)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 14,
-                      ),
-                      decoration: BoxDecoration(
-                        color: isHealthy!
-                            ? const Color.fromARGB(255, 209, 244, 212)
-                            : const Color.fromARGB(255, 248, 229, 232),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: isHealthy!
-                              ? const Color.fromARGB(255, 165, 214, 167)
-                              : const Color.fromARGB(255, 239, 154, 154),
-                          width: 1.5,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: (isHealthy! ? Colors.green : Colors.red)
-                                .withAlpha(100),
-                            blurRadius: 8,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            isHealthy!
-                                ? Icons.check_circle_rounded
-                                : Icons.error_outline_rounded,
-                            color: isHealthy!
-                                ? const Color.fromARGB(255, 46, 125, 50)
-                                : const Color.fromARGB(255, 198, 40, 40),
-                            size: 28,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                AppText.heading1(
-                                  textPL: isHealthy!
-                                      ? "Twój głos jest zdrowy"
-                                      : "Twój głos jest chory",
-                                  textENG: isHealthy!
-                                      ? "Your voice is healthy"
-                                      : "Your voice is pathological",
-                                  color: isHealthy!
-                                      ? const Color.fromARGB(255, 27, 94, 32)
-                                      : const Color.fromARGB(255, 183, 28, 28),
-                                ),
-                                const SizedBox(height: 8),
-                                AppText.heading2(
-                                  textPL: "Pewność: ${(_confidence * 100).toStringAsFixed(2)}%",
-                                  textENG: "Confidence: ${(_confidence * 100).toStringAsFixed(2)}%",
-                                  color: isHealthy!
-                                      ? const Color.fromARGB(255, 27, 94, 32)
-                                      : const Color.fromARGB(255, 183, 28, 28),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
+                                    
+                  if (!isAnalyzing && isHealthy != null) ...[
+                    const SizedBox(height: 30),
+                    VoiceResult(
+                      isHealthy: isHealthy!,
+                      confidence: _confidence,
                     ),
+                    SizedBox(height: 25),
+                    VoiceAssessmentChart(subjectiveScore: subjectiveScore),
+                    SizedBox(height: 20),
+                    VoiceParameterChart(
+                      namePL: "Jitter",
+                      nameENG: "Jitter",
+                      min: 0,
+                      max: 3,
+                      refMin: 0,
+                      refMax: 1.04,
+                      value: 1.0,
+                    ),
+                    SizedBox(height: 20),
+                    VoiceParameterChart(
+                      namePL: "Shimmer",
+                      nameENG: "Shimmer",
+                      min: 0,
+                      max: 4,
+                      refMin: 0,
+                      refMax: 3.81,
+                      value: 1.2,
+                    ),
+                    SizedBox(height: 20),
+                    VoiceParameterChart(
+                      namePL: "HNR",
+                      nameENG: "HNR",
+                      min: 0,
+                      max: 30,
+                      refMin: 15,
+                      refMax: 30,
+                      value: 21.2,
+                    ),
+                  ],
+
                 ],
               ),
             ),
@@ -364,13 +336,12 @@ class _AnalysisViewState extends State<AnalysisView> {
     if (widget.recordingPath == null || widget.recordingPath!.isEmpty) {
       return;
     }
-    final logits = await aiModel.run(widget.recordingPath!);
-    if (logits.isEmpty) {
-      return; 
+    final results = await aiModel.run(widget.recordingPath!);
+    if (results.isEmpty) {
+      return;
     }
-    isHealthy = logits[0] > logits[1];
-    _confidence = isHealthy! ? logits[0] : logits[1];
-
-
+    isHealthy = results[0];
+    _confidence = results[1];
+    subjectiveScore = results[2];
   }
 }

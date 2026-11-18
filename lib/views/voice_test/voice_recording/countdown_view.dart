@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
-import 'package:phoniatrics_app/views/voice_test/voice_recording_view.dart';
+import 'package:phoniatrics_app/views/voice_test/voice_recording/voice_recording_view.dart';
 
 class CountdownView extends StatefulWidget {
   const CountdownView({super.key});

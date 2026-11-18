@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:phoniatrics_app/utilities/settings/settings_scope.dart';
 import 'package:phoniatrics_app/utilities/text_style.dart';
-import 'package:phoniatrics_app/views/voice_test/voice_analysis.dart';
+import 'package:phoniatrics_app/views/voice_test/voice_analysis/voice_analysis_view.dart';
 
 class RecordingView extends StatefulWidget {
   const RecordingView({super.key});

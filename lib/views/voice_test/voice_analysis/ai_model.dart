@@ -12,6 +12,8 @@ class AIModel {
   String modelPath = 'assets/ai_models/audio_cnn.onnx';
   late final OnnxRuntime ort;
   late final OrtSession session;
+  static const double threshold = 0.5;
+
 
   Future<void> init() async {
     try {
@@ -41,7 +43,8 @@ class AIModel {
       }
 
       final logits = await outputTensor.asList();
-      return calculateSoftmax(logits);
+      final softmaxOutput = calculateSoftmax(logits);
+      return [isHealthy(softmaxOutput), isHealthy(softmaxOutput) ? softmaxOutput[0] : softmaxOutput[1], subjectiveScore(softmaxOutput)];
     } catch (e) {
       debugPrint('Error running AI model: $e');
       return [];
@@ -115,4 +118,19 @@ class AIModel {
     }
     return floatList;
   }
+
+  bool isHealthy(Float32List softmaxOutput) {
+    return softmaxOutput[1] < threshold;
+  }
+
+  double subjectiveScore(Float32List softmaxOutput) {
+    if (softmaxOutput[1] < threshold) {
+      return ((threshold - softmaxOutput[1]) / threshold * 100);
+    }
+    else{
+      return ((softmaxOutput[1] - threshold) / (1 - threshold) * 100);
+    }
+  }
+
+
 }
