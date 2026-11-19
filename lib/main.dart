@@ -8,6 +8,8 @@ import 'package:intl/date_symbol_data_local.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+
+  //TODo it should be done outside main
   final settingsController = SettingsController();
   await settingsController.init();
 

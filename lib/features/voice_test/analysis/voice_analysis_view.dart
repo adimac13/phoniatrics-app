@@ -1,4 +1,5 @@
 import 'package:audio_waveforms/audio_waveforms.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/cnn_model.dart';
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_result.dart';
 import 'package:phoniatrics_app/shared/widgets/app_background.dart';
@@ -19,9 +20,9 @@ class VoiceAnalysisView extends StatefulWidget {
 
 class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
   final PlayerController playerController = PlayerController();
-  String path = "None";
   bool isReady = false, isAnalyzing = false;
-  final VoiceClassifier aiModel = VoiceClassifier();
+  late final VoiceClassifier advancedClassifier;
+
   bool? isHealthy;
   double _confidence = 0.0, subjectiveScore = 0.0;
 
@@ -29,22 +30,24 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     await playerController.preparePlayer(
       path: widget.recordingPath!,
       shouldExtractWaveform: false,
-    ); //had to change to false so that it does not freeze, idk why
+    );
     await playerController.setFinishMode(finishMode: FinishMode.pause);
-    aiModelInit();
   }
 
-  Future<void> aiModelInit() async {
-    await aiModel.init();
-    setState(() {
-      isReady = true;
-    });
+  Future<void> _initClassifier() async {
+    await advancedClassifier.loadClassifier();
   }
 
   @override
   void initState() {
     super.initState();
     _initPlayer();
+    advancedClassifier = CNNModel();
+    _initClassifier().then((_) {
+      setState(() {
+        isReady = true;
+      });
+    });
   }
 
   @override
@@ -55,8 +58,6 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
 
   @override
   Widget build(BuildContext context) {
-    // final path = widget.recordingPath!; // Path to the recorded audio file
-
     return Scaffold(
       appBar: AppBarPhoniatrics(
         titlePL: "Badanie głosu",
@@ -271,7 +272,7 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
                     ),
 
                   if (isAnalyzing) CircularProgressIndicator(),
-                                    
+
                   if (!isAnalyzing && isHealthy != null) ...[
                     const SizedBox(height: 30),
                     VoiceResultCard(
@@ -311,7 +312,6 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
                       value: 21.2,
                     ),
                   ],
-
                 ],
               ),
             ),
@@ -325,11 +325,15 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     if (widget.recordingPath == null || widget.recordingPath!.isEmpty) {
       return;
     }
-    final VoiceAnalysisResult? voiceAnalysisResult = await aiModel.run(widget.recordingPath!);
+
+    final VoiceAnalysisResult? voiceAnalysisResult = await advancedClassifier
+        .run(widget.recordingPath!);
+
     if (voiceAnalysisResult == null) {
       return;
     }
 
+    //TODO there should be two global results: one for basic and one for advanced analysis
     setState(() {
       isHealthy = voiceAnalysisResult.isHealthy;
       _confidence = voiceAnalysisResult.confidence!;

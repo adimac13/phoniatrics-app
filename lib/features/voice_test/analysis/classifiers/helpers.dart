@@ -1,0 +1,60 @@
+import 'dart:io';
+import 'dart:typed_data';
+import 'dart:math' as math;
+
+import 'package:phoniatrics_app/features/voice_test/voice_capture_config.dart';
+
+Future<Float32List> wavFileToFloat32(String recordingPath) async {
+  Uint8List rawRecording = await File(recordingPath).readAsBytes();
+  int dataOffset = -1;
+  for (int i = 0; i < rawRecording.length - 8; i++) {
+    if (rawRecording[i] == 0x64 &&
+        rawRecording[i + 1] == 0x61 &&
+        rawRecording[i + 2] == 0x74 &&
+        rawRecording[i + 3] == 0x61) {
+      dataOffset = i + 8;
+      break;
+    }
+  }
+
+  if (dataOffset == -1 || dataOffset >= rawRecording.length) {
+    throw const FormatException('Missing "data" section.');
+  }
+
+  int byteLength = rawRecording.length - dataOffset;
+  byteLength ~/= 2;
+  if (byteLength <= 0) {
+    throw const FormatException('No data found.');
+  }
+
+  if (byteLength > maxSamples) {
+    byteLength = maxSamples;
+  }
+
+  final byteData = ByteData.sublistView(rawRecording, dataOffset);
+  final floatList = Float32List(byteLength);
+
+  for (int i = 0; i < byteLength; i++) {
+    final int int16Sample = byteData.getInt16(i * 2, Endian.little);
+    final double normalized = int16Sample / 32768.0;
+    if (!normalized.isFinite) {
+      throw const FormatException('Invalid sample (NaN/Infinity).');
+    }
+
+    floatList[i] = normalized;
+  }
+  return floatList;
+}
+
+Float32List calculateSoftmax(List logits) {
+  final floatList = Float32List(logits.length);
+  double sumExp = 0.0;
+  for (int i = 0; i < logits.length; i++) {
+    floatList[i] = math.exp(logits[i]);
+    sumExp += floatList[i];
+  }
+  for (int i = 0; i < floatList.length; i++) {
+    floatList[i] /= sumExp;
+  }
+  return floatList;
+}
