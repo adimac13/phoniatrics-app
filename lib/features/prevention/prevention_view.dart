@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:phoniatrics_app/features/prevention/voice_history_calendar.dart';
-import 'package:phoniatrics_app/features/prevention/weekly_exercise_chart.dart';
+import 'package:phoniatrics_app/features/prevention/widgets/voice_history_calendar.dart';
+import 'package:phoniatrics_app/features/prevention/widgets/weekly_exercise_chart.dart';
 import 'package:phoniatrics_app/shared/widgets/app_background.dart';
 import 'package:phoniatrics_app/shared/widgets/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/features/exercises/progress/exercise_progress.dart';
 import 'package:phoniatrics_app/app/settings/settings_scope.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
-import 'package:phoniatrics_app/features/prevention/notification_settings_tile.dart';
+import 'package:phoniatrics_app/features/prevention/widgets/notification_settings_tile.dart';
 
 class PreventionView extends StatefulWidget {
   final ExerciseProgress exerciseProgress;

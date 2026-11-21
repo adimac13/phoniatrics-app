@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/app/settings/settings_scope.dart';
+import 'package:phoniatrics_app/features/voice_test/history/voice_subjective_score_history.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 import 'package:phoniatrics_app/features/settings/widgets/setting_title.dart';
 import 'package:phoniatrics_app/features/exercises/progress/exercise_progress.dart';
@@ -81,10 +82,13 @@ class DataManagmentSetting extends StatelessWidget {
       ),
     );
   }
-  void _showInformationDialog(BuildContext context) {
+  void _showInformationDialog(BuildContext context) async {
     final information = SettingsScope.of(context).settingsMap;
     String informationText = information.entries.map((e) => '${e.key}: ${e.value}').join('\n');
     informationText += '\n${exerciseProgress!.progressInformation.entries.map((e) => '${e.key}: ${e.value}').join('\n')}';
+    final voiceSubjectiveScores = await loadVoiceSubjectiveScore();
+    informationText += '\nvoice_subjective_scores:';
+    informationText += '\n${voiceSubjectiveScores.entries.map((e) => '${e.key}: ${e.value}').join('\n')}';
 
     showDialog(
       context: context,
@@ -123,9 +127,10 @@ class DataManagmentSetting extends StatelessWidget {
               child: const Text('Cancel'),
             ),
             TextButton(
-              onPressed: () {
+              onPressed: () async {
                 exerciseProgress!.forceResetStatistics();
                 SettingsScope.of(context).resetSettings();
+                await clearVoiceSubjectiveScores();
                 Navigator.of(context).pop();
               },
               child: const Text('OK'),

@@ -71,12 +71,12 @@ class CNNModel extends VoiceClassifier {
     return isHealthy(args) ? softmaxOutput[0] : softmaxOutput[1];
   }
 
-  double subjectiveScore(List<Object?> args) {
+  int subjectiveScore(List<Object?> args) {
     final Float32List softmaxOutput = args[0] as Float32List;
     if (softmaxOutput[1] < threshold) {
-      return ((threshold - softmaxOutput[1]) / threshold * 100);
+      return ((threshold - softmaxOutput[1]) / threshold * 100).round();
     } else {
-      return ((softmaxOutput[1] - threshold) / (1 - threshold) * 100);
+      return ((softmaxOutput[1] - threshold) / (1 - threshold) * 100).round();
     }
   }
 }

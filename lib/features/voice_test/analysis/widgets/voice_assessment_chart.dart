@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
 class VoiceAssessmentChart extends StatelessWidget {
-  final double subjectiveScore;
+  final int subjectiveScore;
 
   const VoiceAssessmentChart({super.key, required this.subjectiveScore});
 
   @override
   Widget build(BuildContext context) {
-    final score = subjectiveScore.clamp(0, 100).toDouble();
+    final score = subjectiveScore.clamp(0, 100);
     final color = score < 40
         ? const Color.fromARGB(255, 254, 115, 105)
         : score < 70
@@ -56,13 +56,13 @@ class VoiceAssessmentChart extends StatelessWidget {
                           centerSpaceRadius: 70,
                           sections: [
                             PieChartSectionData(
-                              value: score,
+                              value: score.toDouble(),
                               color: color,
                               radius: 26,
                               showTitle: false,
                             ),
                             PieChartSectionData(
-                              value: 100 - score,
+                              value: 100 - score.toDouble(),
                               color: Colors.grey.shade300,
                               radius: 26,
                               showTitle: false,
@@ -79,8 +79,8 @@ class VoiceAssessmentChart extends StatelessWidget {
                     ),
                   ),
                   AppText.main(
-                    textPL: score.toStringAsFixed(0),
-                    textENG: score.toStringAsFixed(0),
+                    textPL: score.toString(),
+                    textENG: score.toString(),
                   ),
                 ],
               ),

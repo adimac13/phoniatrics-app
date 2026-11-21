@@ -4,6 +4,7 @@ import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/basic/d
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_result.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/widgets/spectrogram_image.dart';
+import 'package:phoniatrics_app/features/voice_test/history/voice_subjective_score_history.dart';
 import 'package:phoniatrics_app/shared/widgets/app_background.dart';
 import 'package:phoniatrics_app/shared/widgets/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
@@ -310,8 +311,10 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
       return;
     }
 
+    final VoiceAnalysisResult finalResult = concatenateResults(basicResult, advancedResult);
+    await storeVoiceSubjectiveScore(finalResult.subjectiveScore);
     setState(() {
-      voiceAnalysisResult = concatenateResults(basicResult, advancedResult);
+      voiceAnalysisResult = finalResult;
       isAnalyzing = false;
     });
   }
@@ -335,6 +338,7 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
       return;
     }
 
+    await storeVoiceSubjectiveScore(result.subjectiveScore);
     setState(() {
       voiceAnalysisResult = result;
       isAnalyzing = false;
