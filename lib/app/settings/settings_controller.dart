@@ -27,14 +27,14 @@ class SettingsController extends ChangeNotifier {
   ThemeColor get color2 => _settings.color2;
   DisplayMode get displayMode => _settings.displayMode;
   Map get settingsMap => {
-        'appLanguage': _settings.appLanguage.languageCode,
-        'notificationsEnabled': _settings.notificationsEnabled,
-        'notificationsHour': _settings.notificationsHour,
-        'notificationsMinute': _settings.notificationsMinute,
-        'color1': _settings.color1.name,
-        'color2': _settings.color2.name,
-        'displayMode': _settings.displayMode.name,
-      };
+    'appLanguage': _settings.appLanguage.languageCode,
+    'notificationsEnabled': _settings.notificationsEnabled,
+    'notificationsHour': _settings.notificationsHour,
+    'notificationsMinute': _settings.notificationsMinute,
+    'color1': _settings.color1.name,
+    'color2': _settings.color2.name,
+    'displayMode': _settings.displayMode.name,
+  };
 
   Color get mainColor {
     final blended = Color.lerp(color1.color, color2.color, 0.5)!;

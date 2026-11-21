@@ -12,6 +12,62 @@ class VoiceInstructionsView extends StatefulWidget {
 }
 
 class _VoiceInstructionsViewState extends State<VoiceInstructionsView> {
+  Future<bool?> _showConsentDialog(BuildContext context) {
+    return showDialog<bool>(
+      context: context,
+      builder: (BuildContext dialogContext) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          title: AppText.heading1(
+            textPL: 'Zgoda i oświadczenie',
+            textENG: 'Consent & Disclaimer',
+          ),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText.heading2(
+                  textPL:
+                      '1. Aplikacja nie stanowi wyrobu medycznego ani diagnozy lekarskiej. Wszelkie wątpliwości i wyniki należy skonsultować z lekarzem.',
+                  textENG:
+                      '1. This tool is not a medical device and does not provide medical diagnoses. Any concerns or results should be discussed with a doctor.',
+                ),
+                const SizedBox(height: 12),
+                AppText.heading2(
+                  textPL:
+                      '2. Kontynuując, wyrażasz również zgodę na przetwarzanie danych (w tym próbki głosu) lokalnie na tym urządzeniu.',
+                  textENG:
+                      '2. By proceeding, you also agree that your data (such as voice recordings) will be processed on this device.',
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: AppText.heading2(
+                textPL: 'Anuluj',
+                textENG: 'Cancel',
+                color: const Color.fromARGB(255, 168, 2, 2),
+              ),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: AppText.heading2(
+                textPL: 'Akceptuję',
+                textENG: 'Agree',
+                color: const Color.fromARGB(255, 2, 167, 16),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     String topTextPL =
@@ -119,10 +175,13 @@ class _VoiceInstructionsViewState extends State<VoiceInstructionsView> {
                       ),
                       child: ElevatedButton(
                         onPressed: () async {
-                          await Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (_) => CountdownView()),
-                          );
+                          final bool? consent = await _showConsentDialog(context);
+                          if (consent == true && context.mounted) {
+                            await Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => CountdownView()),
+                            );
+                          }
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.transparent,
