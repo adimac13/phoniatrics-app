@@ -46,6 +46,7 @@ class CNNModel extends VoiceClassifier {
         isHealthy: isHealthy([softmaxOutput]),
         confidence: confidence([softmaxOutput]),
         subjectiveScore: subjectiveScore([softmaxOutput]),
+        acousticParameters: null,
       );
     } catch (e) {
       debugPrint('Error running AI model: $e');
@@ -60,19 +61,16 @@ class CNNModel extends VoiceClassifier {
     }
   }
 
-  @override
   bool isHealthy(List<Object?> args) {
     final Float32List softmaxOutput = args[0] as Float32List;
     return softmaxOutput[1] < threshold;
   }
 
-  @override
   double confidence(List<Object?> args) {
     final Float32List softmaxOutput = args[0] as Float32List;
     return isHealthy(args) ? softmaxOutput[0] : softmaxOutput[1];
   }
 
-  @override
   double subjectiveScore(List<Object?> args) {
     final Float32List softmaxOutput = args[0] as Float32List;
     if (softmaxOutput[1] < threshold) {

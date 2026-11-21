@@ -35,7 +35,13 @@ class DataManagmentSetting extends StatelessWidget {
                     Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              AppText.heading2(textPL: "Sprawdź przechowywane informacje", textENG: "Check stored information"),
+              Expanded(
+                child: AppText.heading2(
+                  textPL: "Sprawdź przechowywane informacje",
+                  textENG: "Check stored information",
+                ),
+              ),
+              const SizedBox(width: 8),
               Material(
                 type: MaterialType.transparency,
                 child: IconButton(

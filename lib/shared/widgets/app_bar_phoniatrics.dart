@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:phoniatrics_app/app/settings/settings_scope.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
 import 'dart:async';

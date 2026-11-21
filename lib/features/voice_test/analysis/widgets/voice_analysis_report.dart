@@ -1,0 +1,42 @@
+import 'package:flutter/material.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameter.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameters.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_result.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/widgets/voice_assessment_chart.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/widgets/voice_parameter_chart.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/widgets/voice_result_card.dart';
+
+class VoiceAnalysisReport extends StatelessWidget {
+  final VoiceAnalysisResult voiceAnalysisResult;
+  const VoiceAnalysisReport({super.key, required this.voiceAnalysisResult});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        VoiceResultCard(
+          isHealthy: voiceAnalysisResult.isHealthy,
+          confidence: voiceAnalysisResult.confidence,
+        ),
+        SizedBox(height: 25),
+        VoiceAssessmentChart(
+          subjectiveScore: voiceAnalysisResult.subjectiveScore,
+        ),
+
+        for (VoiceAcousticParameter param in voiceAcousticParameters)
+          if (voiceAnalysisResult.acousticParameters?[param] != null) ...[
+            SizedBox(height: 20),
+            VoiceParameterChart(
+              namePL: param.namePL,
+              nameENG: param.nameENG,
+              min: param.min,
+              max: param.max,
+              refMin: param.refMin,
+              refMax: param.refMax,
+              value: voiceAnalysisResult.acousticParameters![param]!,
+            ),
+          ],
+      ],
+    );
+  }
+}

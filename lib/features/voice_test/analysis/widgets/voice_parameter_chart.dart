@@ -21,8 +21,8 @@ class VoiceParameterChart extends StatelessWidget {
     required this.value,
   });
 
-  static const _green = Color.fromARGB(255, 67, 160, 71);
-  static const _red = Color.fromARGB(255, 229, 57, 53);
+  static const _green = Color.fromARGB(255, 108, 157, 111);
+  static const _red = Color.fromARGB(255, 227, 127, 125);
 
   bool get _isGood => value >= refMin && value <= refMax;
 
@@ -76,7 +76,7 @@ class VoiceParameterChart extends StatelessWidget {
                 child: Stack(
                   clipBehavior: Clip.none,
                   children: [
-                    // ---------- Colored bar ----------
+                    // colored bar
                     Positioned(
                       top: barTop,
                       left: 0,
@@ -104,20 +104,17 @@ class VoiceParameterChart extends StatelessWidget {
                       ),
                     ),
 
-                    // ---------- Measured value (arrow above bar) ----------
+                    // measured value
                     Positioned(
                       top: 0,
                       left: labelLeft(valueX),
                       width: labelW,
                       child: Column(
                         children: [
-                          Text(
-                            _fmt(value),
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: valueColor,
-                            ),
+                          AppText.heading1(
+                            textPL: _fmt(value),
+                            textENG: _fmt(value),
+                            color: valueColor,
                           ),
                         ],
                       ),
@@ -132,7 +129,7 @@ class VoiceParameterChart extends StatelessWidget {
                       ),
                     ),
 
-                    // ---------- Good range (arrow below bar) ----------
+                    // good range
                     Positioned(
                       top: barTop + barH - 4,
                       left: goodCenter - arrowSize / 2,
@@ -153,13 +150,10 @@ class VoiceParameterChart extends StatelessWidget {
                             textENG: "Normal range",
                             color: _green,
                           ),
-                          Text(
-                            "${_fmt(refMin)} – ${_fmt(refMax)}",
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: _green,
-                              fontWeight: FontWeight.w600,
-                            ),
+                          AppText.heading3(
+                            textPL: "${_fmt(refMin)} – ${_fmt(refMax)}",
+                            textENG: "${_fmt(refMin)} – ${_fmt(refMax)}",
+                            color: _green,
                           ),
                         ],
                       ),
@@ -169,7 +163,7 @@ class VoiceParameterChart extends StatelessWidget {
               );
             },
           ),
-          // ---------- Min / Max labels ----------
+          // min - max labels
           SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

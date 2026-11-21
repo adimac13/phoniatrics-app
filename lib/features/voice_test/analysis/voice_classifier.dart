@@ -7,7 +7,4 @@ abstract class VoiceClassifier {
 
   Future<void> loadClassifier();
   Future<VoiceAnalysisResult?> run(String recordingPath);
-  bool isHealthy(List<Object?> args);
-  double confidence(List<Object?> args);
-  double subjectiveScore(List<Object?> args);
 }

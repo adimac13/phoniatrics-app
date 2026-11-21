@@ -11,10 +11,10 @@ class VoiceAssessmentChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final score = subjectiveScore.clamp(0, 100).toDouble();
     final color = score < 40
-        ? Colors.red
+        ? const Color.fromARGB(255, 254, 115, 105)
         : score < 70
-        ? Colors.orange
-        : Colors.green;
+        ? const Color.fromARGB(255, 248, 188, 98)
+        : const Color.fromARGB(255, 100, 187, 103);
 
     return Container(
       width: double.infinity,
