@@ -56,11 +56,7 @@ class _AppBarPhoniatricsState extends State<AppBarPhoniatrics> {
           color: Colors.white,
         ),
       ),
-      backgroundColor: Color.lerp(
-        SettingsScope.of(context).color1.color,
-        SettingsScope.of(context).color2.color,
-        0.5,
-      ),
+      backgroundColor: Theme.of(context).primaryColor.withAlpha(170),
     );
   }
 

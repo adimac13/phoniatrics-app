@@ -39,7 +39,12 @@ class SettingsController extends ChangeNotifier {
   Color get mainColor {
     final blended = Color.lerp(color1.color, color2.color, 0.5)!;
     final hsv = HSVColor.fromColor(blended);
-    return hsv.withSaturation(0.6).toColor();
+    if (_settings.displayMode == DisplayMode.standard){
+      return hsv.withSaturation(0.6).toColor();
+    } else{
+      return hsv.withSaturation(1.0).toColor();
+    }
+    
   }
 
   Future<void> init() async {
