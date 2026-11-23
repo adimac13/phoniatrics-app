@@ -20,7 +20,6 @@ class _PreventionViewState extends State<PreventionView> {
   @override
   Widget build(BuildContext context) {
     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
-    // TODO For now it is hardcoded here. Later it will be loaded from Voice Test module
 
     return Scaffold(
       appBar: AppBarPhoniatrics(

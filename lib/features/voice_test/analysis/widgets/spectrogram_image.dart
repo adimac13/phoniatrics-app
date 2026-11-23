@@ -5,6 +5,8 @@ class SpectrogramImage extends StatelessWidget {
   final bool isSpectrogramReady;
   const SpectrogramImage({super.key, required this.isSpectrogramReady});
 
+  static String? _currentSpectrogramPath;
+
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -24,7 +26,7 @@ class SpectrogramImage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(15),
                       child: InteractiveViewer(
                         child: Image.asset(
-                          'assets/spectrograms_test/pathological.png',
+                          _currentSpectrogramPath!,
                           fit: BoxFit.fill,
                         ),
                       ),
@@ -65,6 +67,11 @@ class SpectrogramImage extends StatelessWidget {
     // Return:
     // true if spectrogram generation was successful
     // false if spectrogram generation failed
+    // Set the currentSpectrogramPath to the generated spectrogram image
+    _currentSpectrogramPath = 'assets/spectrograms_test/pathological.png';
     return true;
   }
+
+  static String? get currentSpectrogramPath => _currentSpectrogramPath;
+
 }

@@ -83,8 +83,8 @@ class _VoiceInstructionsViewState extends State<VoiceInstructionsView> {
       ),
       Requirement(
         icon: Icons.speaker,
-        textPL: 'Znajdujesz się w odległości ok. 20 cm od głośnika.',
-        textENG: 'You are standing approximately 20 cm away from the speaker.',
+        textPL: 'Znajdujesz się w odległości ok. 10 cm od mikrofonu.',
+        textENG: 'You are standing approximately 10 cm away from the microphone.',
       ),
       Requirement(
         icon: Icons.bluetooth_disabled_rounded,

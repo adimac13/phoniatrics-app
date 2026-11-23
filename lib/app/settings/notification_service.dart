@@ -4,10 +4,6 @@ import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
 class NotificationService {
-  // static final NotificationService _instance = NotificationService._internal();
-  // factory NotificationService() => _instance;
-  // NotificationService._internal();
-
   final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
 
@@ -102,11 +98,4 @@ class NotificationService {
     await flutterLocalNotificationsPlugin.cancel(id: 0);
   }
 
-  // bool getNotificationState(){
-  //   return notificationsEnabled;
-  // }
-
-  // void setNotificationState(bool value){
-  //   notificationsEnabled = value;
-  // }
 }

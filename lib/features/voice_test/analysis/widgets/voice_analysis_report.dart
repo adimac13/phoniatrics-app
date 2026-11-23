@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/widgets/voice_pdf_report.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameter.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameters.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_result.dart';
@@ -36,6 +37,8 @@ class VoiceAnalysisReport extends StatelessWidget {
               value: voiceAnalysisResult.acousticParameters![param]!,
             ),
           ],
+
+          VoicePdfReport(voiceAnalysisResult: voiceAnalysisResult), 
       ],
     );
   }

@@ -39,7 +39,15 @@ class _VoiceRecordingViewState extends State<VoiceRecordingView>
 
   Future<void> _startRecording() async {
     final hasPermission = await recorderController.checkPermission();
-    if (!hasPermission) return;
+    if (!hasPermission) {
+      if (mounted) {
+        Navigator.pop(context);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: AppText.heading1(textPL: "Wymagany jest dostęp do mikrofonu", textENG: "Microphone access is required")),
+        );
+      }
+      return;
+    }
 
     final dir = await getApplicationDocumentsDirectory();
     final path = '${dir.path}/voice_recording.wav';

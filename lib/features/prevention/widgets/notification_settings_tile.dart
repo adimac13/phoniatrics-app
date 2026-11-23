@@ -30,10 +30,10 @@ class _NotificationSettingsTileState extends State<NotificationSettingsTile> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              widget.isPolish
-                  ? 'Powiadomienia włączone'
-                  : 'Notifications turned on',
+            content: AppText.heading1(
+              textPL: 'Powiadomienia włączone',
+              textENG: 'Notifications turned on',
+              color: Colors.white,
             ),
           ),
         );
@@ -42,10 +42,10 @@ class _NotificationSettingsTileState extends State<NotificationSettingsTile> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              widget.isPolish
-                  ? 'Powiadomienia wyłączone'
-                  : 'Notifications turned off',
+            content: AppText.heading1(
+              textPL: 'Powiadomienia wyłączone',
+              textENG: 'Notifications turned off',
+              color: Colors.white,
             ),
           ),
         );
