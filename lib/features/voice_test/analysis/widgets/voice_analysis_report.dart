@@ -6,6 +6,7 @@ import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_resu
 import 'package:phoniatrics_app/features/voice_test/analysis/widgets/voice_assessment_chart.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/widgets/voice_parameter_chart.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/widgets/voice_result_card.dart';
+import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
 class VoiceAnalysisReport extends StatelessWidget {
   final VoiceAnalysisResult voiceAnalysisResult;
@@ -39,6 +40,11 @@ class VoiceAnalysisReport extends StatelessWidget {
           ],
 
           VoicePdfReport(voiceAnalysisResult: voiceAnalysisResult), 
+          AppText.heading3(
+            textPL: 'Jeśli interesuje Cię sposób działania modelu klasyfikującego, zerknij do sekcji "Dowiedz się więcej".',
+            textENG: 'If you are interested in how the classification model works, check out the "Learn More" section.',
+            textAlign: TextAlign.center,
+          ),
       ],
     );
   }

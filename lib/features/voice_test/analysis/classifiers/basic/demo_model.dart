@@ -4,20 +4,20 @@ import 'package:phoniatrics_app/features/voice_test/analysis/voice_classifier.da
 
 class DemoModel extends VoiceClassifier {
   @override
-  Future<void> loadClassifier() async {
+  Future<void> onLoadClassifier() async {
     return;
   }
 
   @override
-  Future<VoiceAnalysisResult?> run(String recordingPath) async {
+  Future<VoiceAnalysisResult?> onRun(String recordingPath) async {
     return VoiceAnalysisResult(
       isHealthy: true,
       confidence: 1.0,
       subjectiveScore: 88,
       acousticParameters: {
-        voiceAcousticParametersMap["Jitter"]!:1.0,
-        voiceAcousticParametersMap["Shimmer"]!:2.0,
-        voiceAcousticParametersMap["HNR"]!:20.0,
+        voiceAcousticParametersMap["Jitter"]!: 1.0,
+        voiceAcousticParametersMap["Shimmer"]!: 2.0,
+        voiceAcousticParametersMap["HNR"]!: 20.0,
       },
     );
   }

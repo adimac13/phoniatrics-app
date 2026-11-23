@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_onnxruntime/flutter_onnxruntime.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/helpers.dart';
@@ -12,7 +13,7 @@ class CNNModel extends VoiceClassifier {
   static const double threshold = 0.5;
 
   @override
-  Future<void> loadClassifier() async {
+  Future<void> onLoadClassifier() async {
     try {
       ort = OnnxRuntime();
       session = await ort.createSessionFromAsset(modelPath);
@@ -22,7 +23,7 @@ class CNNModel extends VoiceClassifier {
   }
 
   @override
-  Future<VoiceAnalysisResult?> run(String recordingPath) async {
+  Future<VoiceAnalysisResult?> onRun(String recordingPath) async {
     final Float32List floatList = await wavFileToFloat32(recordingPath);
 
     final inputTensor = await OrtValue.fromList(floatList, [
