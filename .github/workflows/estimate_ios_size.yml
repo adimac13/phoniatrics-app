@@ -1,0 +1,41 @@
+name: Estimate iOS App Size
+
+on:
+  workflow_dispatch:
+
+jobs:
+  analyze-ios-size:
+    runs-on: macos-14
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Install CocoaPods
+        run: |
+          cd ios
+          pod install
+          cd ..
+
+      - name: Build iOS and Generate Size JSON
+        run: flutter build ios --release --no-codesign --analyze-size --analyze-size-json=ios_size_analysis.json
+
+      - name: Upload Size Analysis JSON
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-size-analysis
+          path: ios_size_analysis.json
