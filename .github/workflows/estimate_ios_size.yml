@@ -25,11 +25,15 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Build iOS and Analyze Size
-        run: flutter build ios --release --no-codesign --analyze-size
+      - name: Build iOS and analyze size
+        run: |
+          flutter build ios --release --no-codesign --analyze-size
+          mkdir -p build/size-report
+          cp "$HOME"/.flutter-devtools/ios-code-size-analysis*.json build/size-report/
 
-      - name: Upload Size Analysis JSON
+      - name: Upload size analysis JSON
         uses: actions/upload-artifact@v4
         with:
           name: ios-size-analysis
-          path: build/*code-size-analysis*.json
+          path: build/size-report/*.json
+          if-no-files-found: error
