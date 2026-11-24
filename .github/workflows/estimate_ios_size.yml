@@ -27,7 +27,8 @@ jobs:
 
       - name: Build iOS and analyze size
         run: |
-          flutter build ios --release --no-codesign --analyze-size
+          flutter build ios --config-only --release --no-codesign --verbose
+          flutter build ios --release --no-codesign --analyze-size --verbose
           mkdir -p build/size-report
           cp "$HOME"/.flutter-devtools/ios-code-size-analysis*.json build/size-report/
 
