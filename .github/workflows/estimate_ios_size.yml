@@ -25,12 +25,6 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Install CocoaPods
-        run: |
-          cd ios
-          pod install
-          cd ..
-
       - name: Build iOS and Generate Size JSON
         run: flutter build ios --release --no-codesign --analyze-size --analyze-size-json=ios_size_analysis.json
 
