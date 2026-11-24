@@ -21,6 +21,25 @@ jobs:
         with:
           channel: 'stable'
           cache: true
+      
+      - name: Prepare app configuration for size analysis
+        run: cp .env.example .env
+      
+      - name: Prepare placeholder images for size analysis
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets/spectrograms_test
+
+          for name in healthy pathological; do
+            dest="assets/spectrograms_test/$name.png"
+            if [[ -f "$dest" ]]; then continue; fi
+
+            curl --fail --location --retry 3 --silent --show-error \
+              "https://picsum.photos/seed/$name/512/512.jpg" \
+              --output "$RUNNER_TEMP/$name.jpg"
+            sips -s format png "$RUNNER_TEMP/$name.jpg" --out "$dest"
+          done
 
       - name: Install Dependencies
         run: flutter pub get
