@@ -25,11 +25,11 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Build iOS and Generate Size JSON
-        run: flutter build ios --release --no-codesign --analyze-size --analyze-size-json=ios_size_analysis.json
+      - name: Build iOS and Analyze Size
+        run: flutter build ios --release --no-codesign --analyze-size
 
       - name: Upload Size Analysis JSON
         uses: actions/upload-artifact@v4
         with:
           name: ios-size-analysis
-          path: ios_size_analysis.json
+          path: build/*code-size-analysis*.json
