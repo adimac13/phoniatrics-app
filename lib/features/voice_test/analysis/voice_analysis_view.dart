@@ -74,6 +74,8 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
   @override
   void dispose() {
     playerController.dispose();
+    advancedClassifier.dispose();
+    basicClassifier.dispose();
     super.dispose();
   }
 

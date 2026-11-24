@@ -9,7 +9,7 @@ import 'package:phoniatrics_app/features/voice_test/analysis/voice_classifier.da
 class CNNModel extends VoiceClassifier {
   String modelPath = 'assets/ai_models/audio_cnn.onnx';
   late final OnnxRuntime ort;
-  late final OrtSession session;
+  OrtSession? session;
   static const double threshold = 0.5;
 
   @override
@@ -24,6 +24,11 @@ class CNNModel extends VoiceClassifier {
 
   @override
   Future<VoiceAnalysisResult?> onRun(String recordingPath) async {
+    if (session == null) {
+      debugPrint('Error: ONNX session is not loaded.');
+      return null;
+    }
+
     final Float32List floatList = await wavFileToFloat32(recordingPath);
 
     final inputTensor = await OrtValue.fromList(floatList, [
@@ -34,7 +39,7 @@ class CNNModel extends VoiceClassifier {
     Map<String, OrtValue>? outputs;
 
     try {
-      outputs = await session.run({'waveform': inputTensor});
+      outputs = await session!.run({'waveform': inputTensor});
       final outputTensor = outputs['logits'];
 
       if (outputTensor == null) {
@@ -59,6 +64,15 @@ class CNNModel extends VoiceClassifier {
           await tensor.dispose();
         }
       }
+    }
+  }
+
+  @override
+  Future<void> onDispose() async {
+    try {
+      await session!.close();
+    } catch (e) {
+      debugPrint('Error disposing CNNModel: $e');
     }
   }
 

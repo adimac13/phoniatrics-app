@@ -15,6 +15,8 @@ abstract class VoiceClassifier {
       rethrow;
     }
   }
+
+
   Future<void> loadClassifier() async {
     await _measure('loadClassifier', () async {
       await onLoadClassifier();
@@ -27,6 +29,16 @@ abstract class VoiceClassifier {
     });
   }
 
+  Future<void> dispose() async {
+    await onDispose();
+  }  
+
+  @protected
   Future<void> onLoadClassifier();
+
+  @protected
   Future<VoiceAnalysisResult?> onRun(String recordingPath);
+
+  @protected
+  Future<void> onDispose() async {}
 }

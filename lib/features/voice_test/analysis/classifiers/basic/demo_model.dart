@@ -21,4 +21,9 @@ class DemoModel extends VoiceClassifier {
       },
     );
   }
+
+  @override
+  Future<void> onDispose() async {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+    return;
+  }
 }
