@@ -1,3 +1,5 @@
+// This file should not be deleted as it is used in tests.
+
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameters.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_result.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_classifier.dart';
