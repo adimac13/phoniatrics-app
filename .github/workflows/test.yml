@@ -12,6 +12,32 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
 
+      - name: Prepare app configuration for size analysis
+        run: Copy-Item .env.example .env
+
+      - name: Prepare placeholder images for size analysis
+        run: |
+          $ErrorActionPreference = "Stop"
+          Add-Type -AssemblyName System.Drawing
+
+          $dir = Join-Path $PWD "assets/spectrograms_test"
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+
+          foreach ($name in @("healthy", "pathological")) {
+            $dest = Join-Path $dir "$name.png"
+            if (Test-Path $dest) { continue }
+
+            $tempJpg = Join-Path $env:RUNNER_TEMP "$name.jpg"
+            curl.exe --fail --location --retry 3 --silent --show-error `
+              "https://picsum.photos/seed/$name/512/512.jpg" `
+              --output "$tempJpg"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+            $img = [System.Drawing.Image]::FromFile($tempJpg)
+            $img.Save($dest, [System.Drawing.Imaging.ImageFormat]::Png)
+            $img.Dispose()
+          }
+
       - name: Install dependencies
         run: flutter pub get
         
