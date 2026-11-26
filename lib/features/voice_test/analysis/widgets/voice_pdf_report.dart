@@ -87,7 +87,7 @@ class _VoicePdfReportState extends State<VoicePdfReport> {
               pw.Text(isPolish ? 'Pewność: $confidencePercent%' : 'Confidence: $confidencePercent%'),
               pw.SizedBox(height: 4),
               pw.Text(
-                isPolish ? 'Wynik subiektywnej oceny: ${result.subjectiveScore} / 10' : 'Subjective Assessment Score: ${result.subjectiveScore} / 10',
+                isPolish ? 'Wynik subiektywnej oceny: ${result.subjectiveScore} / 100' : 'Subjective Assessment Score: ${result.subjectiveScore} / 100',
               ),
               pw.SizedBox(height: 20),
               if (spectrogramImage != null) ...[
@@ -132,7 +132,7 @@ class _VoicePdfReportState extends State<VoicePdfReport> {
                       (param) => pw.Padding(
                         padding: const pw.EdgeInsets.symmetric(vertical: 2.5),
                         child: pw.Text(
-                          isPolish ? '${param.namePL}: ${result.acousticParameters![param]!.toStringAsFixed(3)} (Norma: ${param.refMin} - ${param.refMax})' : '${param.nameENG}: ${result.acousticParameters![param]!.toStringAsFixed(3)} (Norm: ${param.refMin} - ${param.refMax})',
+                          isPolish ? '${param.namePL}: ${result.acousticParameters![param]!.toStringAsFixed(2)} (Norma: ${param.refMin} - ${param.refMax})' : '${param.nameENG}: ${result.acousticParameters![param]!.toStringAsFixed(2)} (Norm: ${param.refMin} - ${param.refMax})',
                         ),
                       ),
                     ),

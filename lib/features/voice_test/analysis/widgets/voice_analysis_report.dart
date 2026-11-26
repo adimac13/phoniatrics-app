@@ -10,7 +10,10 @@ import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
 class VoiceAnalysisReport extends StatelessWidget {
   final VoiceAnalysisResult voiceAnalysisResult;
-  const VoiceAnalysisReport({super.key, required this.voiceAnalysisResult});
+  const VoiceAnalysisReport({
+    super.key,
+    required this.voiceAnalysisResult,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +25,7 @@ class VoiceAnalysisReport extends StatelessWidget {
         ),
         SizedBox(height: 25),
         VoiceAssessmentChart(
-          subjectiveScore: voiceAnalysisResult.subjectiveScore,
+          subjectiveScore: voiceAnalysisResult.subjectiveScore!,
         ),
 
         for (VoiceAcousticParameter param in voiceAcousticParameters)

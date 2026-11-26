@@ -56,7 +56,9 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
   Future<void> _initClassifier() async {
     advancedClassifier = CNNModel();
     await advancedClassifier.loadClassifier();
-    basicClassifier = DemoModel();
+    if (mounted) {
+      basicClassifier = DemoModel(context: context);
+    }
     await basicClassifier.loadClassifier();
     if (mounted) {
       setState(() {
@@ -82,8 +84,8 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     super.dispose();
   }
 
-  Future <int> deleteRecording() async {
-    try{
+  Future<int> deleteRecording() async {
+    try {
       final file = File(widget.recordingPath!);
       if (await file.exists()) {
         await file.delete();
@@ -97,7 +99,7 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
       return -1;
     }
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -301,11 +303,14 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
   }
 
   Future<void> performAdvancedAnalysis() async {
-    VoiceAnalysisResult concatenateResults(VoiceAnalysisResult basic, VoiceAnalysisResult advanced) {
+    VoiceAnalysisResult concatenateResults(
+      VoiceAnalysisResult basic,
+      VoiceAnalysisResult advanced,
+    ) {
       return VoiceAnalysisResult(
         isHealthy: advanced.isHealthy,
         confidence: advanced.confidence,
-        subjectiveScore: advanced.subjectiveScore,
+        subjectiveScore: basic.subjectiveScore,
         acousticParameters: basic.acousticParameters,
       );
     }
@@ -332,8 +337,11 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
       return;
     }
 
-    final VoiceAnalysisResult finalResult = concatenateResults(basicResult, advancedResult);
-    await storeVoiceSubjectiveScore(finalResult.subjectiveScore);
+    final VoiceAnalysisResult finalResult = concatenateResults(
+      basicResult,
+      advancedResult,
+    );
+    await storeVoiceSubjectiveScore(finalResult.subjectiveScore!);
     setState(() {
       voiceAnalysisResult = finalResult;
       isAnalyzing = false;
@@ -359,7 +367,7 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
       return;
     }
 
-    await storeVoiceSubjectiveScore(result.subjectiveScore);
+    await storeVoiceSubjectiveScore(result.subjectiveScore!);
     setState(() {
       voiceAnalysisResult = result;
       isAnalyzing = false;

@@ -9,6 +9,7 @@ class AppSettings {
   final int notificationsMinute;
   final ThemeColor color1, color2;
   final DisplayMode displayMode;
+  final List<int> subjectiveScoreWeights;
 
   const AppSettings({
     required this.appLanguage,
@@ -18,6 +19,7 @@ class AppSettings {
     required this.color1,
     required this.color2,
     required this.displayMode,
+    required this.subjectiveScoreWeights,
   });
 
   AppSettings copyWith({
@@ -28,6 +30,7 @@ class AppSettings {
     ThemeColor? color1,
     ThemeColor? color2,
     DisplayMode? displayMode,
+    List<int>? subjectiveScoreWeights,
   }) {
     return AppSettings(
       appLanguage: appLanguage ?? this.appLanguage,
@@ -37,6 +40,8 @@ class AppSettings {
       color1: color1 ?? this.color1,
       color2: color2 ?? this.color2,
       displayMode: displayMode ?? this.displayMode,
+      subjectiveScoreWeights:
+          subjectiveScoreWeights ?? this.subjectiveScoreWeights,
     );
   }
   factory AppSettings.initial() {
@@ -48,6 +53,7 @@ class AppSettings {
       color1: ThemeColor.white,
       color2: ThemeColor.red,
       displayMode: DisplayMode.standard,
+      subjectiveScoreWeights: const [1, 1, 1],
     );
   }
 }

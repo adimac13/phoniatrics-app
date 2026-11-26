@@ -12,6 +12,7 @@ class SettingsStore {
   static const _color1Key = 'color1';
   static const _color2Key = 'color2';
   static const _displayModeKey = 'displayMode';
+  static const _subjectiveScoreWeightsKey = 'subjectiveScoreWeights';
 
   Future<AppSettings> loadSettings() async {
     final prefs = await SharedPreferences.getInstance();
@@ -24,6 +25,11 @@ class SettingsStore {
     final color2Value = prefs.getInt(_color2Key) ?? ThemeColor.red.id;
     final displayModeValue =
         prefs.getInt(_displayModeKey) ?? DisplayMode.standard.index;
+    final rawWeights = prefs.getStringList(_subjectiveScoreWeightsKey);
+    final subjectiveScoreWeights =
+        rawWeights != null && rawWeights.length == 3
+            ? rawWeights.map((e) => int.tryParse(e) ?? 1).toList()
+            : [1, 1, 1];
 
     return AppSettings(
       appLanguage: Locale(language),
@@ -35,6 +41,7 @@ class SettingsStore {
       displayMode: DisplayMode.values.firstWhere(
         (mode) => mode.index == displayModeValue,
       ),
+      subjectiveScoreWeights: subjectiveScoreWeights,
     );
   }
 
@@ -68,11 +75,20 @@ class SettingsStore {
     await prefs.setInt(_displayModeKey, displayMode.index);
   }
 
+  Future<void> updateSubjectiveScoreWeights(List<int> weights) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(
+      _subjectiveScoreWeightsKey,
+      weights.map((w) => w.toString()).toList(),
+    );
+  }
+
   Future<void> updateAllSettings(AppSettings settings) async {
     await updateLanguage(settings.appLanguage);
     await updateNotificationsEnabled(settings.notificationsEnabled);
     await updateNotificationsTime(settings.notificationsHour, settings.notificationsMinute);
     await updateColors(settings.color1, settings.color2);
     await updateDisplayMode(settings.displayMode);
+    await updateSubjectiveScoreWeights(settings.subjectiveScoreWeights);
   }
 }

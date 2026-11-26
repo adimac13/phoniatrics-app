@@ -6,15 +6,7 @@ import 'package:phoniatrics_app/app/settings/theme_color.dart';
 import 'package:phoniatrics_app/app/settings/display_mode.dart';
 
 class SettingsController extends ChangeNotifier {
-  AppSettings _settings = AppSettings(
-    appLanguage: Locale('pl'),
-    notificationsEnabled: false,
-    notificationsHour: 18,
-    notificationsMinute: 0,
-    color1: ThemeColor.white,
-    color2: ThemeColor.red,
-    displayMode: DisplayMode.standard,
-  );
+  AppSettings _settings = AppSettings.initial();
 
   final NotificationService _notificationService = NotificationService();
   final SettingsStore _settingsStore = SettingsStore();
@@ -26,6 +18,7 @@ class SettingsController extends ChangeNotifier {
   ThemeColor get color1 => _settings.color1;
   ThemeColor get color2 => _settings.color2;
   DisplayMode get displayMode => _settings.displayMode;
+  List<int> get subjectiveScoreWeights => _settings.subjectiveScoreWeights;
   Map get settingsMap => {
     'appLanguage': _settings.appLanguage.languageCode,
     'notificationsEnabled': _settings.notificationsEnabled,
@@ -34,6 +27,7 @@ class SettingsController extends ChangeNotifier {
     'color1': _settings.color1.name,
     'color2': _settings.color2.name,
     'displayMode': _settings.displayMode.name,
+    'subjectiveScoreWeights': _settings.subjectiveScoreWeights,
   };
 
   Color get mainColor {
@@ -118,6 +112,16 @@ class SettingsController extends ChangeNotifier {
     _settings = _settings.copyWith(displayMode: displayMode);
     notifyListeners();
     await _settingsStore.updateDisplayMode(displayMode);
+  }
+
+  Future<void> setSubjectiveScoreWeights(List<int> weights) async {
+    _settings = _settings.copyWith(
+      subjectiveScoreWeights: List<int>.from(weights),
+    );
+    notifyListeners();
+    await _settingsStore.updateSubjectiveScoreWeights(
+      _settings.subjectiveScoreWeights,
+    );
   }
 
   Future<void> resetSettings() async {

@@ -3,7 +3,7 @@ import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_para
 class VoiceAnalysisResult{
   final bool isHealthy;
   final double confidence;
-  final int subjectiveScore;
+  final int? subjectiveScore;
   final Map<VoiceAcousticParameter, double>? acousticParameters;
 
   VoiceAnalysisResult({

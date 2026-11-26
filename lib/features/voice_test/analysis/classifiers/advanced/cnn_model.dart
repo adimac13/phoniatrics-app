@@ -10,7 +10,7 @@ class CNNModel extends VoiceClassifier {
   String modelPath = 'assets/ai_models/audio_cnn.onnx';
   late final OnnxRuntime ort;
   OrtSession? session;
-  static const double threshold = 0.5;
+  static const double threshold = 0.21;
 
   @override
   Future<void> onLoadClassifier() async {
@@ -51,7 +51,7 @@ class CNNModel extends VoiceClassifier {
       return VoiceAnalysisResult(
         isHealthy: isHealthy([softmaxOutput]),
         confidence: confidence([softmaxOutput]),
-        subjectiveScore: subjectiveScore([softmaxOutput]),
+        subjectiveScore: null,
         acousticParameters: null,
       );
     } catch (e) {
@@ -84,14 +84,5 @@ class CNNModel extends VoiceClassifier {
   double confidence(List<Object?> args) {
     final Float32List softmaxOutput = args[0] as Float32List;
     return isHealthy(args) ? softmaxOutput[0] : softmaxOutput[1];
-  }
-
-  int subjectiveScore(List<Object?> args) {
-    final Float32List softmaxOutput = args[0] as Float32List;
-    if (softmaxOutput[1] < threshold) {
-      return ((threshold - softmaxOutput[1]) / threshold * 100).round();
-    } else {
-      return ((softmaxOutput[1] - threshold) / (1 - threshold) * 100).round();
-    }
   }
 }
