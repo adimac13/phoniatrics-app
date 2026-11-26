@@ -88,7 +88,7 @@ class _VoiceInstructionsViewState extends State<VoiceInstructionsView> {
       ),
       Requirement(
         icon: Icons.bluetooth_disabled_rounded,
-        textPL: 'Nie masz połączonych słuchwek bluetooth z telefonem.',
+        textPL: 'Nie masz połączonych słuchawek bluetooth z telefonem.',
         textENG:
             'You do not have any Bluetooth headphones connected to your phone.',
       ),
@@ -147,6 +147,39 @@ class _VoiceInstructionsViewState extends State<VoiceInstructionsView> {
                               ],
                             );
                           }).toList(),
+                        ),
+                        const SizedBox(height: 24),
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: Theme.of(
+                              context,
+                            ).primaryColor.withValues(alpha: 0.08),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
+                              color: Theme.of(
+                                context,
+                              ).primaryColor.withValues(alpha: 0.7),
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.record_voice_over_rounded,
+                                color: Theme.of(context).primaryColor,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: AppText.heading1(
+                                  textPL:
+                                      'Badanie polega na ciągłym wymawianiu samogłoski /\u2060a\u2060/ przez 5 sekund.',
+                                  textENG:
+                                      'The test involves continuously pronouncing the vowel /\u2060a\u2060/ for 5 seconds.',
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
