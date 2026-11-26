@@ -14,9 +14,9 @@ void main() {
     );
 
     final question = find.text(
-      'Co jest brane pod uwagę podczas oceny zdrowia głosu?',
+      'Dlaczego temat chorób głosu jest tak ważny?',
     );
-    final answer = find.textContaining('MFCC');
+    final answer = find.textContaining('2711');
 
     expect(question, findsOneWidget);
     expect(answer, findsNothing);
