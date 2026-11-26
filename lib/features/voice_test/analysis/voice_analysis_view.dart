@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/advanced/cnn_model.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/basic/demo_model.dart';
@@ -76,9 +78,26 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     playerController.dispose();
     advancedClassifier.dispose();
     basicClassifier.dispose();
+    deleteRecording();
     super.dispose();
   }
 
+  Future <int> deleteRecording() async {
+    try{
+      final file = File(widget.recordingPath!);
+      if (await file.exists()) {
+        await file.delete();
+        debugPrint("Recording deleted successfully.");
+        return 1;
+      }
+      debugPrint("Recording not found.");
+      return 0;
+    } catch (e) {
+      debugPrint("Error deleting recording: $e");
+      return -1;
+    }
+  }
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
