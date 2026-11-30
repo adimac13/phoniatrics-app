@@ -64,10 +64,18 @@ class GlosFfi {
     );
   }
 
+  static Future<Map<String, dynamic>> Function(String path, String options)?
+      sprawdzNagranieTestOverride;
+  static Future<Map<String, dynamic>> Function(String path, String options)?
+      analizujPlikTestOverride;
+
   static Future<Map<String, dynamic>> sprawdzNagranie(
     String path, {
     String options = 'jedna_samogloska=true',
   }) async {
+    if (sprawdzNagranieTestOverride != null) {
+      return sprawdzNagranieTestOverride!(path, options);
+    }
     final json = await Isolate.run(
       () => sprawdzNagranieSync(path, options: options),
     );
@@ -89,6 +97,9 @@ class GlosFfi {
     String path, {
     String options = 'jedna_samogloska=true',
   }) async {
+    if (analizujPlikTestOverride != null) {
+      return analizujPlikTestOverride!(path, options);
+    }
     final json = await Isolate.run(
       () => analizujPlikSync(path, options: options),
     );
