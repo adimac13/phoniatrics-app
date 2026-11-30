@@ -8,39 +8,114 @@ import 'package:phoniatrics_app/glos_ffi.dart';
 
 class PraatModel extends VoiceClassifier {
   final BuildContext context;
+  final Map<String, dynamic>? Function()? getRecordingCheck;
 
-  PraatModel({required this.context});
+  PraatModel({required this.context, this.getRecordingCheck});
 
-  int calculateSubjectiveScore({
+  bool? _detectIsHealthy(Map<VoiceAcousticParameter, double> acousticParameters) {
+    int inNorm = 0;
+    int outOfNorm = 0;
+
+    for (final param in voiceAcousticParameters) {
+      final value = acousticParameters[param];
+      if (value == null || param.refMin == null || param.refMax == null) {
+        continue;
+      }
+      if (value >= param.refMin! && value <= param.refMax!) {
+        inNorm++;
+      } else {
+        outOfNorm++;
+      }
+    }
+
+    if (inNorm + outOfNorm == 0 || inNorm == outOfNorm) return null;
+    return inNorm > outOfNorm;
+  }
+
+  double? _calculateConfidence(
+    Map<VoiceAcousticParameter, double> acousticParameters,
+    bool? isHealthy,
+  ) {
+    if (isHealthy == null) return null;
+
+    double paramSum = 0;
+    int paramCount = 0;
+
+    for (final param in voiceAcousticParameters) {
+      final value = acousticParameters[param];
+      final min = param.min;
+      final max = param.max;
+      final refMin = param.refMin;
+      final refMax = param.refMax;
+      if (value == null || min == null || max == null || refMin == null || refMax == null) {
+        continue;
+      }
+
+      double dist = 0.0;
+      if (value > refMax && max > refMax) {
+        dist = ((value - refMax) / (max - refMax)).clamp(0.0, 1.0);
+      } else if (value < refMin && refMin > min) {
+        dist = ((refMin - value) / (refMin - min)).clamp(0.0, 1.0);
+      }
+
+      final score = isHealthy ? (1.0 - dist) : (dist == 0.0 ? 0.0 : 0.5 + 0.5 * dist);
+      paramSum += score;
+      paramCount++;
+    }
+
+    if (paramCount == 0) return null;
+    final paramConfidence = paramSum / paramCount;
+
+    final check = getRecordingCheck?.call();
+    double audioQuality = 0.5;
+    if (check != null) {
+      final snr = (check['snr_db'] as num?)?.toDouble() ?? 0.0;
+      final dur = (check['czas_samogloski_s'] as num?)?.toDouble() ?? 0.0;
+      final vowelConf = (check['pewnosc_przypisania'] as num?)?.toDouble() ?? 0.0;
+      final clip = (check['przesterowanie_frakcja'] as num?)?.toDouble() ?? 0.0;
+
+      final snrScore = ((snr - 10.0) / 15.0).clamp(0.0, 1.0);
+      final durScore = (dur / 3.0).clamp(0.0, 1.0);
+      final vowelScore = vowelConf.clamp(0.0, 1.0);
+      final clipScore = clip <= 0.001 ? 1.0 : 0.0;
+
+      audioQuality = (snrScore + durScore + vowelScore + clipScore) / 4.0;
+    }
+
+    return (0.75 * paramConfidence + 0.25 * audioQuality).clamp(0.0, 1.0);
+  }
+
+  int? calculateSubjectiveScore({
     required Map<VoiceAcousticParameter, double> acousticParameters,
   }) {
     final weights = SettingsScope.of(context).subjectiveScoreWeights;
-
-    if (acousticParameters.isEmpty) return 0;
+    if (acousticParameters.isEmpty) return null;
 
     double weightedSum = 0;
     int totalWeight = 0;
 
-    // for (int i = 0; i < voiceAcousticParameters.length; i++) {
-    //   final param = voiceAcousticParameters[i];
-    //   final value = acousticParameters[param];
-    //   if (value == null) continue;
+    for (int i = 0; i < voiceAcousticParameters.length; i++) {
+      final param = voiceAcousticParameters[i];
+      final value = acousticParameters[param];
+      final min = param.min;
+      final max = param.max;
+      final refMax = param.refMax;
+      if (value == null || min == null || max == null || refMax == null || max <= min) {
+        continue;
+      }
 
-    //   final weight = i < weights.length ? weights[i] : 1;
-    //   final range = param.max - param.min;
+      final weight = i < weights.length ? weights[i] : 1;
+      final range = max - min;
+      final higherIsBetter = refMax >= max;
+      final normalized = higherIsBetter
+          ? (value - min) / range
+          : (max - value) / range;
 
+      weightedSum += normalized.clamp(0.0, 1.0) * 100.0 * weight;
+      totalWeight += weight;
+    }
 
-    //   final bool higherIsBetter = param.refMax >= param.max;
-    //   final double normalized = higherIsBetter
-    //       ? (value - param.min) / range
-    //       : (param.max - value) / range;
-    //   final double paramScore = normalized.clamp(0.0, 1.0) * 100.0;
-
-    //   weightedSum += paramScore * weight;
-    //   totalWeight += weight;
-    // }
-
-    if (totalWeight <= 0) return 0;
+    if (totalWeight <= 0) return null;
     return (weightedSum / totalWeight).round().clamp(0, 100);
   }
 
@@ -51,11 +126,6 @@ class PraatModel extends VoiceClassifier {
 
   @override
   Future<VoiceAnalysisResult?> onRun(String recordingPath) async {
-    // final acousticParameters = {
-    //   voiceAcousticParametersMap["Jitter"]!: 1.0,
-    //   voiceAcousticParametersMap["Shimmer"]!: 2.0,
-    //   voiceAcousticParametersMap["HNR"]!: 20.0,
-    // };
     final Map<VoiceAcousticParameter, double> acousticParameters = {};
     try {
       final result = await GlosFfi.analizujPlik(recordingPath);
@@ -79,15 +149,17 @@ class PraatModel extends VoiceClassifier {
       debugPrint('[PraatModel] Native feature extraction unavailable: $e');
     }
 
+    final isHealthy = _detectIsHealthy(acousticParameters);
+    final confidence = _calculateConfidence(acousticParameters, isHealthy);
     final subjectiveScore = calculateSubjectiveScore(
       acousticParameters: acousticParameters,
     );
 
     return VoiceAnalysisResult(
-      isHealthy: true,
-      confidence: 0.98,
+      isHealthy: isHealthy,
+      confidence: confidence,
       subjectiveScore: subjectiveScore,
-      acousticParameters: acousticParameters,
+      acousticParameters: acousticParameters.isEmpty ? null : acousticParameters,
     );
   }
 

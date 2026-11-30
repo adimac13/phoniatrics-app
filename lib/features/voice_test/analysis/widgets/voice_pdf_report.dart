@@ -31,10 +31,14 @@ class _VoicePdfReportState extends State<VoicePdfReport> {
     try {
       final doc = pw.Document();
       final result = widget.voiceAnalysisResult;
-      final statusText = result.isHealthy
-          ? isPolish ? 'Zdrowy' : 'Healthy'
-          : isPolish ? 'Patologiczny' : 'Pathological';
-      final confidencePercent = (result.confidence * 100).toStringAsFixed(1);
+      final statusText = result.isHealthy == null
+          ? (isPolish ? 'Niejednoznaczny' : 'Inconclusive')
+          : result.isHealthy!
+              ? (isPolish ? 'Zdrowy' : 'Healthy')
+              : (isPolish ? 'Patologiczny' : 'Pathological');
+      final confidencePercent = result.confidence != null
+          ? (result.confidence! * 100).toStringAsFixed(1)
+          : null;
 
       final poppinsRegular = await PdfGoogleFonts.poppinsRegular();
       final poppinsBold = await PdfGoogleFonts.poppinsBold();
@@ -88,16 +92,20 @@ class _VoicePdfReportState extends State<VoicePdfReport> {
                 isPolish ? 'Status głosu: $statusText' : 'Voice Status: $statusText',
                 style: bodyStyle,
               ),
-              pw.SizedBox(height: 4),
-              pw.Text(
-                isPolish ? 'Pewność: $confidencePercent%' : 'Confidence: $confidencePercent%',
-                style: bodyStyle,
-              ),
-              pw.SizedBox(height: 4),
-              pw.Text(
-                isPolish ? 'Wynik subiektywnej oceny: ${result.subjectiveScore} / 100' : 'Subjective Assessment Score: ${result.subjectiveScore} / 100',
-                style: bodyStyle,
-              ),
+              if (confidencePercent != null) ...[
+                pw.SizedBox(height: 4),
+                pw.Text(
+                  isPolish ? 'Pewność: $confidencePercent%' : 'Confidence: $confidencePercent%',
+                  style: bodyStyle,
+                ),
+              ],
+              if (result.subjectiveScore != null) ...[
+                pw.SizedBox(height: 4),
+                pw.Text(
+                  isPolish ? 'Wynik subiektywnej oceny: ${result.subjectiveScore} / 100' : 'Subjective Assessment Score: ${result.subjectiveScore} / 100',
+                  style: bodyStyle,
+                ),
+              ],
               pw.SizedBox(height: 20),
               if (spectrogramImage != null) ...[
                 pw.Text(

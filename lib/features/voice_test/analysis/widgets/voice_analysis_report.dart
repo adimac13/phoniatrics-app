@@ -20,10 +20,12 @@ class VoiceAnalysisReport extends StatelessWidget {
           isHealthy: voiceAnalysisResult.isHealthy,
           confidence: voiceAnalysisResult.confidence,
         ),
-        SizedBox(height: 25),
-        VoiceAssessmentChart(
-          subjectiveScore: voiceAnalysisResult.subjectiveScore!,
-        ),
+        if (voiceAnalysisResult.subjectiveScore != null) ...[
+          SizedBox(height: 25),
+          VoiceAssessmentChart(
+            subjectiveScore: voiceAnalysisResult.subjectiveScore!,
+          ),
+        ],
 
         for (VoiceAcousticParameter param in voiceAcousticParameters)
           if (voiceAnalysisResult.acousticParameters?[param] != null) ...[

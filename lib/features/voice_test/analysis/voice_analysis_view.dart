@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/advanced/cnn_model.dart';
-import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/basic/demo_model.dart';
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/basic/praat_model.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_result.dart';
@@ -13,6 +12,7 @@ import 'package:phoniatrics_app/shared/widgets/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_classifier.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/widgets/voice_analysis_report.dart';
+import 'package:phoniatrics_app/features/voice_test/instructions/voice_instructions_view.dart';
 import 'package:phoniatrics_app/glos_ffi.dart';
 
 class VoiceAnalysisView extends StatefulWidget {
@@ -28,7 +28,8 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
   bool areClassifiersReady = false,
       isAnalyzing = false,
       isSpectrogramReady = false,
-      isPlayerReady = false;
+      isPlayerReady = false,
+      isRecordingValid = false;
   late final VoiceClassifier advancedClassifier;
   late final VoiceClassifier basicClassifier;
   VoiceAnalysisResult? voiceAnalysisResult;
@@ -68,12 +69,115 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
         setState(() {
           recordingCheckResult = check;
         });
+
+        final reasonsPL = <String>[];
+        final reasonsENG = <String>[];
+        if (check.containsKey('blad')) {
+          reasonsPL.add('Nie udało się odczytać nagrania.');
+          reasonsENG.add('Could not read the recording.');
+        } else if (vowelDurationS <= 0.0) {
+          reasonsPL.add('Nie wykryto podtrzymanej fonacji głosu.');
+          reasonsENG.add('No sustained voice phonation was detected.');
+        } else {
+          if (tooShort) {
+            reasonsPL.add(
+              'Samogłoska trwa zbyt krótko (${vowelDurationS.toStringAsFixed(1)} s — wymagane min. 3 s).',
+            );
+            reasonsENG.add(
+              'The vowel is too short (${vowelDurationS.toStringAsFixed(1)} s — at least 3 s required).',
+            );
+          }
+          if (!confidenceOk) {
+            reasonsPL.add('Nie udało się pewnie rozpoznać samogłoski.');
+            reasonsENG.add('Could not reliably recognize the vowel.');
+          }
+          if (clipped) {
+            reasonsPL.add('Nagranie jest przesterowane (zbyt głośne).');
+            reasonsENG.add('The recording is clipped (too loud).');
+          }
+        }
+
+        if (reasonsPL.isNotEmpty) {
+          _showInvalidRecordingDialog(reasonsPL, reasonsENG);
+        } else {
+          setState(() {
+            isRecordingValid = true;
+          });
+        }
       }
       return check;
     } catch (e) {
       debugPrint('[VoiceAnalysisView] sprawdzNagranie unavailable: $e');
       return null;
     }
+  }
+
+  Future<void> _showInvalidRecordingDialog(
+    List<String> reasonsPL,
+    List<String> reasonsENG,
+  ) async {
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return PopScope(
+          canPop: false,
+          child: AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+            title: AppText.heading1(
+              textPL: 'Nieprawidłowe nagranie',
+              textENG: 'Invalid recording',
+            ),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText.heading2(
+                  textPL:
+                      'Nagranie nie spełnia wymaganych kryteriów i powinno zostać powtórzone.',
+                  textENG:
+                      'The recording does not meet the required criteria and should be recorded again.',
+                ),
+                const SizedBox(height: 12),
+                for (int i = 0; i < reasonsPL.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: AppText.heading3(
+                      textPL: '• ${reasonsPL[i]}',
+                      textENG: '• ${reasonsENG[i]}',
+                    ),
+                  ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.of(dialogContext).pop();
+                  if (!mounted) return;
+                  if (Navigator.of(context).canPop()) {
+                    Navigator.of(context).pop();
+                  } else {
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(
+                        builder: (_) => const VoiceInstructionsView(),
+                      ),
+                    );
+                  }
+                },
+                child: AppText.heading2(
+                  textPL: 'Rozumiem',
+                  textENG: 'Understood',
+                  color: Theme.of(context).primaryColor,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   Future<void> _initPlayer() async {
@@ -102,7 +206,10 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     advancedClassifier = CNNModel();
     await advancedClassifier.loadClassifier();
     if (mounted) {
-      basicClassifier = PraatModel(context: context);
+      basicClassifier = PraatModel(
+        context: context,
+        getRecordingCheck: () => recordingCheckResult,
+      );
     }
     await basicClassifier.loadClassifier();
     if (mounted) {
@@ -257,13 +364,15 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                 ),
-                                onPressed: () async {
-                                  setState(() {
-                                    voiceAnalysisResult = null;
-                                    isAnalyzing = true;
-                                  });
-                                  await performBasicAnalysis();
-                                },
+                                onPressed: isRecordingValid && !isAnalyzing
+                                    ? () async {
+                                        setState(() {
+                                          voiceAnalysisResult = null;
+                                          isAnalyzing = true;
+                                        });
+                                        await performBasicAnalysis();
+                                      }
+                                    : null,
                                 icon: const Icon(
                                   Icons.speed_rounded,
                                   color: Colors.white,
@@ -293,13 +402,15 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                 ),
-                                onPressed: () async {
-                                  setState(() {
-                                    voiceAnalysisResult = null;
-                                    isAnalyzing = true;
-                                  });
-                                  await performAdvancedAnalysis();
-                                },
+                                onPressed: isRecordingValid && !isAnalyzing
+                                    ? () async {
+                                        setState(() {
+                                          voiceAnalysisResult = null;
+                                          isAnalyzing = true;
+                                        });
+                                        await performAdvancedAnalysis();
+                                      }
+                                    : null,
 
                                 icon: const Icon(
                                   Icons.auto_awesome_rounded,
@@ -389,7 +500,9 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
       basicResult,
       advancedResult,
     );
-    await storeVoiceSubjectiveScore(finalResult.subjectiveScore!);
+    if (finalResult.subjectiveScore != null) {
+      await storeVoiceSubjectiveScore(finalResult.subjectiveScore!);
+    }
     setState(() {
       voiceAnalysisResult = finalResult;
       isAnalyzing = false;
@@ -417,7 +530,9 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
       return;
     }
 
-    await storeVoiceSubjectiveScore(result.subjectiveScore!);
+    if (result.subjectiveScore != null) {
+      await storeVoiceSubjectiveScore(result.subjectiveScore!);
+    }
     setState(() {
       voiceAnalysisResult = result;
       isAnalyzing = false;
