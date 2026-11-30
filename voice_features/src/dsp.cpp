@@ -296,6 +296,86 @@ std::vector<Vec> mfcc(const Vec& x, double fs, int n_mfcc, int n_mels, double fm
     return out;
 }
 
+MelSpectrogram mel_spectrogram_rgba(const Vec& x, double fs, int n_mels, double fmax, double win_s, double hop_s,
+                                    double top_db) {
+    MelSpectrogram img;
+    if (x.empty() || fs <= 0 || n_mels <= 0) return img;
+    const int win = std::clamp(int(std::round(win_s * fs)), 64, int(x.size()));
+    const int hop = std::max(1, int(std::round(hop_s * fs)));
+    const int nfft = next_pow2(win);
+    const int n_bins = nfft / 2 + 1;
+    if (int(x.size()) < win) return img;
+    const int n_frames = int((x.size() - win) / hop + 1);
+    if (n_frames <= 0) return img;
+
+    fmax = std::min(fmax, fs / 2.0);
+    const double mlo = hz2mel(0.0), mhi = hz2mel(fmax);
+    Vec edges(n_mels + 2);
+    for (int i = 0; i < n_mels + 2; ++i) edges[i] = mel2hz(mlo + (mhi - mlo) * i / (n_mels + 1));
+
+    std::vector<Vec> fb(n_mels, Vec(n_bins, 0.0));
+    std::vector<int> b_start(n_mels, n_bins), b_end(n_mels, -1);
+    for (int m = 0; m < n_mels; ++m) {
+        for (int k = 0; k < n_bins; ++k) {
+            const double f = k * fs / nfft;
+            double v = 0.0;
+            if (f > edges[m] && f <= edges[m + 1]) v = (f - edges[m]) / (edges[m + 1] - edges[m]);
+            else if (f > edges[m + 1] && f < edges[m + 2]) v = (edges[m + 2] - f) / (edges[m + 2] - edges[m + 1]);
+            if (v > 0.0) {
+                fb[m][k] = v;
+                b_start[m] = std::min(b_start[m], k);
+                b_end[m] = std::max(b_end[m], k);
+            }
+        }
+    }
+
+    Vec w(win);
+    for (int i = 0; i < win; ++i) w[i] = 0.5 - 0.5 * std::cos(2.0 * PI * i / (win - 1));
+
+    std::vector<std::complex<double>> buf(nfft);
+    Vec power(n_bins), mel_db(size_t(n_frames) * n_mels);
+    double max_db = -1e9;
+
+    for (int t = 0; t < n_frames; ++t) {
+        const size_t s = size_t(t) * hop;
+        for (int i = 0; i < win; ++i) buf[i] = x[s + i] * w[i];
+        for (int i = win; i < nfft; ++i) buf[i] = 0.0;
+        fft(buf);
+        for (int k = 0; k < n_bins; ++k) power[k] = std::norm(buf[k]);
+        for (int m = 0; m < n_mels; ++m) {
+            double e = 0.0;
+            for (int k = b_start[m]; k <= b_end[m]; ++k) e += fb[m][k] * power[k];
+            const double db = 10.0 * std::log10(std::max(e, 1e-12));
+            mel_db[size_t(t) * n_mels + m] = db;
+            if (db > max_db) max_db = db;
+        }
+    }
+
+    static constexpr int PALETTE[6][3] = {
+        {0, 0, 4}, {59, 15, 112}, {140, 41, 129}, {222, 73, 104}, {254, 159, 109}, {252, 253, 191},
+    };
+    const double min_db = max_db - top_db;
+    img.width = n_frames;
+    img.height = n_mels;
+    img.rgba.resize(size_t(n_frames) * n_mels * 4);
+
+    for (int m = 0; m < n_mels; ++m) {
+        const int y = n_mels - 1 - m;
+        for (int t = 0; t < n_frames; ++t) {
+            const double norm = std::clamp((mel_db[size_t(t) * n_mels + m] - min_db) / top_db, 0.0, 1.0);
+            const double scaled = norm * 5.0;
+            const int i = std::clamp(int(scaled), 0, 4);
+            const double fr = scaled - i;
+            const size_t off = (size_t(y) * n_frames + t) * 4;
+            img.rgba[off + 0] = uint8_t(std::round(PALETTE[i][0] + (PALETTE[i + 1][0] - PALETTE[i][0]) * fr));
+            img.rgba[off + 1] = uint8_t(std::round(PALETTE[i][1] + (PALETTE[i + 1][1] - PALETTE[i][1]) * fr));
+            img.rgba[off + 2] = uint8_t(std::round(PALETTE[i][2] + (PALETTE[i + 1][2] - PALETTE[i][2]) * fr));
+            img.rgba[off + 3] = 255;
+        }
+    }
+    return img;
+}
+
 double median(Vec v) { return percentile(std::move(v), 50.0); }
 
 double percentile(Vec v, double p) {

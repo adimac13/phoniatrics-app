@@ -1,4 +1,10 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:phoniatrics_app/glos_ffi.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
 class SpectrogramImage extends StatelessWidget {
@@ -9,6 +15,9 @@ class SpectrogramImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final path = _currentSpectrogramPath;
+    final hasFile = path != null && File(path).existsSync();
+
     return Center(
       child: FractionallySizedBox(
         widthFactor: 1.0,
@@ -21,12 +30,13 @@ class SpectrogramImage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(15),
                 border: Border.all(color: Colors.grey.shade300, width: 1.5),
               ),
-              child: isSpectrogramReady
+              child: isSpectrogramReady && hasFile
                   ? ClipRRect(
                       borderRadius: BorderRadius.circular(15),
                       child: InteractiveViewer(
-                        child: Image.asset(
-                          _currentSpectrogramPath!,
+                        child: Image.file(
+                          File(path),
+                          key: ValueKey(path),
                           fit: BoxFit.fill,
                         ),
                       ),
@@ -36,7 +46,7 @@ class SpectrogramImage extends StatelessWidget {
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(
-                          color: Colors.white,
+                          color: Theme.of(context).primaryColor,
                           strokeWidth: 2,
                         ),
                       ),
@@ -44,7 +54,7 @@ class SpectrogramImage extends StatelessWidget {
             ),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              margin: EdgeInsets.only(top: 8),
+              margin: const EdgeInsets.only(top: 8),
               decoration: BoxDecoration(
                 color: Colors.grey.shade100,
                 borderRadius: BorderRadius.circular(20),
@@ -63,15 +73,70 @@ class SpectrogramImage extends StatelessWidget {
   }
 
   static Future<bool?> generate(String recordingPath) async {
-    // TODO Implement spectrogram generation logic
-    // Return:
-    // true if spectrogram generation was successful
-    // false if spectrogram generation failed
-    // Set the currentSpectrogramPath to the generated spectrogram image
-    _currentSpectrogramPath = 'assets/spectrograms_test/pathological.png';
-    return true;
+    try {
+      final file = File(recordingPath);
+      for (int i = 0; i < 6; i++) {
+        if (await file.exists() && await file.length() > 44) break;
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      }
+      if (!await file.exists()) {
+        _currentSpectrogramPath = null;
+        return false;
+      }
+
+      final pixels = await GlosFfi.spektrogram(recordingPath);
+      if (pixels == null) {
+        _currentSpectrogramPath = null;
+        return false;
+      }
+
+      final pngBytes = await _encodeRgbaToPng(
+        pixels.rgba,
+        pixels.width,
+        pixels.height,
+      );
+      if (pngBytes == null) {
+        _currentSpectrogramPath = null;
+        return false;
+      }
+
+      final previousPath = _currentSpectrogramPath;
+      final outPath =
+          '${Directory.systemTemp.path}${Platform.pathSeparator}mel_spectrogram_${DateTime.now().millisecondsSinceEpoch}.png';
+      await File(outPath).writeAsBytes(pngBytes, flush: true);
+      _currentSpectrogramPath = outPath;
+
+      if (previousPath != null && previousPath != outPath) {
+        final prevFile = File(previousPath);
+        if (await prevFile.exists()) {
+          await prevFile.delete().catchError((_) => prevFile);
+        }
+      }
+      return true;
+    } catch (e) {
+      debugPrint('[SpectrogramImage] Failed to generate spectrogram: $e');
+      _currentSpectrogramPath = null;
+      return false;
+    }
   }
 
   static String? get currentSpectrogramPath => _currentSpectrogramPath;
+}
 
+Future<Uint8List?> _encodeRgbaToPng(Uint8List rgba, int width, int height) async {
+  final completer = Completer<ui.Image>();
+  ui.decodeImageFromPixels(
+    rgba,
+    width,
+    height,
+    ui.PixelFormat.rgba8888,
+    completer.complete,
+  );
+  final image = await completer.future;
+  try {
+    final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+    return byteData?.buffer.asUint8List();
+  } finally {
+    image.dispose();
+  }
 }

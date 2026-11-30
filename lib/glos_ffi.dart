@@ -2,11 +2,26 @@ import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:typed_data';
 import 'package:ffi/ffi.dart';
 
 typedef _AnalyzeNative = Pointer<Utf8> Function(Pointer<Utf8> path, Pointer<Utf8> options);
 typedef _FreeNative = Void Function(Pointer<Utf8> json);
 typedef _Free = void Function(Pointer<Utf8> json);
+typedef _SpectrogramNative = Pointer<Uint8> Function(
+  Pointer<Utf8> path,
+  Pointer<Int32> outW,
+  Pointer<Int32> outH,
+);
+typedef _FreeBufNative = Void Function(Pointer<Uint8> buf);
+typedef _FreeBuf = void Function(Pointer<Uint8> buf);
+
+class SpectrogramRgba {
+  final Uint8List rgba;
+  final int width;
+  final int height;
+  const SpectrogramRgba(this.rgba, this.width, this.height);
+}
 
 
 class GlosFfi {
@@ -78,6 +93,36 @@ class GlosFfi {
       () => analizujPlikSync(path, options: options),
     );
     return jsonDecode(json) as Map<String, dynamic>;
+  }
+
+  static SpectrogramRgba? spektrogramSync(String path) {
+    final lib = _open();
+    final fn = lib.lookupFunction<_SpectrogramNative, _SpectrogramNative>('glos_spektrogram');
+    final freeBuf = lib.lookupFunction<_FreeBufNative, _FreeBuf>('glos_zwolnij_bufor');
+    final p = path.toNativeUtf8();
+    final wPtr = calloc<Int32>();
+    final hPtr = calloc<Int32>();
+    try {
+      final ptr = fn(p, wPtr, hPtr);
+      if (ptr == nullptr) return null;
+      final w = wPtr.value;
+      final h = hPtr.value;
+      try {
+        if (w <= 0 || h <= 0) return null;
+        final rgba = Uint8List.fromList(ptr.asTypedList(w * h * 4));
+        return SpectrogramRgba(rgba, w, h);
+      } finally {
+        freeBuf(ptr);
+      }
+    } finally {
+      malloc.free(p);
+      calloc.free(wPtr);
+      calloc.free(hPtr);
+    }
+  }
+
+  static Future<SpectrogramRgba?> spektrogram(String path) {
+    return Isolate.run(() => spektrogramSync(path));
   }
 
   static Map<String, double?>? extractFeatures(Map<String, dynamic> analysisResult) {

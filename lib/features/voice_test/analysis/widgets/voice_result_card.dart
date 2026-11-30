@@ -70,15 +70,15 @@ class VoiceResultCard extends StatelessWidget {
               children: [
                 AppText.heading1(
                   textPL: isHealthy == null
-                      ? "Wynik niejednoznaczny"
+                      ? "Wynik niejednoznaczny."
                       : isHealthy!
-                          ? "Twój głos jest zdrowy"
-                          : "Twój głos jest chory",
+                          ? "Brak wykrytych odchyleń."
+                          : "Wykryto możliwe nieprawidłowości.",
                   textENG: isHealthy == null
-                      ? "Inconclusive result"
+                      ? "Inconclusive result."
                       : isHealthy!
-                          ? "Your voice is healthy"
-                          : "Your voice is pathological",
+                          ? "No deviations detected."
+                          : "Possible irregularities detected.",
                   color: textColor,
                 ),
                 if (confidence != null) ...[

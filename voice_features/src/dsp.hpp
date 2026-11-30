@@ -1,5 +1,6 @@
 #pragma once
 #include <complex>
+#include <cstdint>
 #include <vector>
 
 namespace dsp {
@@ -42,6 +43,16 @@ FrameTrack frame_track(const Vec& x, double fs, double hop_s = 0.01, double fmin
 /// Rows are frames, columns c0..c<n_mfcc> (HTK mel bank, 10*log10, orthonormal DCT-II).
 std::vector<Vec> mfcc(const Vec& x, double fs, int n_mfcc = 13, int n_mels = 40, double fmax = 8000.0,
                       double win_s = 0.025, double hop_s = 0.01);
+
+struct MelSpectrogram {
+    std::vector<uint8_t> rgba;
+    int width = 0;
+    int height = 0;
+};
+
+/// Computes an RGBA Mel spectrogram image (width = frames, height = n_mels, low frequencies at bottom).
+MelSpectrogram mel_spectrogram_rgba(const Vec& x, double fs, int n_mels = 80, double fmax = 8000.0,
+                                    double win_s = 0.025, double hop_s = 0.01, double top_db = 80.0);
 
 double median(Vec v);
 double percentile(Vec v, double p);

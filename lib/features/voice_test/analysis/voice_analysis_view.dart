@@ -194,6 +194,8 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
   }
 
   Future<void> _initSpectrogram() async {
+    await _recordingCheckFuture;
+    if (!mounted) return;
     await SpectrogramImage.generate(widget.recordingPath!);
     if (mounted) {
       setState(() {

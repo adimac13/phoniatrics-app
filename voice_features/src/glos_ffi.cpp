@@ -1,6 +1,7 @@
 // C API for dart:ffi and other FFI consumers. Returned strings are JSON and must be released
 // with glos_zwolnij(). Options: "key=value;..." (odszumianie, hp, snr_odszumiania,
 // tylko_segmentacja, jedna_samogloska). Calls are serialised because Praat is not thread-safe.
+#include <cstdint>
 #include <cstdlib>
 #include <cstring>
 #include <memory>
@@ -8,6 +9,8 @@
 #include <string>
 #include <vector>
 
+#include "audio_io.hpp"
+#include "dsp.hpp"
 #include "ekstraktor.hpp"
 
 #if defined(_WIN32)
@@ -85,4 +88,37 @@ GLOS_API char* glos_analizuj_plik(const char* sciezka, const char* opcje) {
     });
 }
 
+GLOS_API uint8_t* glos_spektrogram(const char* sciezka, int* out_w, int* out_h) {
+    if (out_w) *out_w = 0;
+    if (out_h) *out_h = 0;
+    const std::string path = sciezka ? sciezka : "";
+    std::lock_guard<std::mutex> lock(g_mutex);
+    try {
+        dsp::MelSpectrogram img;
+        if (g_cache.valid && !path.empty() && g_cache.wav_path == path && !g_cache.x.empty()) {
+            if (g_cache.ma_segment && g_cache.start < g_cache.end && g_cache.end <= g_cache.x.size()) {
+                dsp::Vec y(g_cache.x.begin() + g_cache.start, g_cache.x.begin() + g_cache.end);
+                img = dsp::mel_spectrogram_rgba(y, g_cache.fs);
+            } else {
+                img = dsp::mel_spectrogram_rgba(g_cache.x, g_cache.fs);
+            }
+        } else {
+            Audio au = load_audio(path);
+            dsp::remove_dc(au.x);
+            img = dsp::mel_spectrogram_rgba(au.x, au.fs);
+        }
+        if (img.rgba.empty() || img.width <= 0 || img.height <= 0) return nullptr;
+        uint8_t* buf = static_cast<uint8_t*>(std::malloc(img.rgba.size()));
+        if (!buf) return nullptr;
+        std::memcpy(buf, img.rgba.data(), img.rgba.size());
+        if (out_w) *out_w = img.width;
+        if (out_h) *out_h = img.height;
+        return buf;
+    } catch (...) {
+        return nullptr;
+    }
+}
+
 GLOS_API void glos_zwolnij(char* json) { std::free(json); }
+
+GLOS_API void glos_zwolnij_bufor(uint8_t* buf) { std::free(buf); }

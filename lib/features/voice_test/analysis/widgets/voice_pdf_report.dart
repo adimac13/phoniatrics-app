@@ -1,5 +1,6 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:phoniatrics_app/app/settings/settings_scope.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/widgets/spectrogram_image.dart';
 import 'package:pdf/pdf.dart';
@@ -48,8 +49,11 @@ class _VoicePdfReportState extends State<VoicePdfReport> {
       pw.MemoryImage? spectrogramImage;
       if (spectrogramPath != null) {
         try {
-          final imageBytes = await rootBundle.load(spectrogramPath);
-          spectrogramImage = pw.MemoryImage(imageBytes.buffer.asUint8List());
+          final file = File(spectrogramPath);
+          final imageBytes = await file.exists()
+              ? await file.readAsBytes()
+              : null;
+          spectrogramImage = pw.MemoryImage(imageBytes!);
         } catch (e) {
           debugPrint('Could not load spectrogram image: $e');
         }
