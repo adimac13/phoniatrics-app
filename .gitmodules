@@ -1,0 +1,3 @@
+[submodule "vocie_features/third_party/parselmouth"]
+	path = vocie_features/third_party/parselmouth
+	url = https://github.com/YannickJadoul/Parselmouth.git

@@ -1,0 +1,82 @@
+// C API for dart:ffi and other FFI consumers. Returned strings are JSON and must be released
+// with glos_zwolnij(). Options: "key=value;..." (wszystkie_warianty, odszumianie, hp, snr_odszumiania,
+// tylko_segmentacja). Calls are serialised because Praat is not thread-safe.
+#include <cstdlib>
+#include <cstring>
+#include <memory>
+#include <mutex>
+#include <string>
+#include <vector>
+
+#include "ekstraktor.hpp"
+
+#if defined(_WIN32)
+#define GLOS_API extern "C" __declspec(dllexport)
+#else
+#define GLOS_API extern "C" __attribute__((visibility("default"))) __attribute__((used))
+#endif
+
+namespace {
+std::mutex g_mutex;
+std::unique_ptr<PraatBridge> g_praat;
+
+Opcje parse_options(const char* c) {
+    Opcje op;
+    const std::string s = c ? c : "";
+    size_t p = 0;
+    while (p < s.size()) {
+        size_t e = s.find(';', p);
+        if (e == std::string::npos) e = s.size();
+        const std::string kv = s.substr(p, e - p);
+        const size_t eq = kv.find('=');
+        if (eq != std::string::npos) {
+            const std::string k = kv.substr(0, eq), v = kv.substr(eq + 1);
+            if (k == "wszystkie_warianty") op.wszystkie_warianty = v == "1";
+            else if (k == "odszumianie") op.odszumianie = v != "0";
+            else if (k == "hp") op.hp_fc = std::atof(v.c_str());
+            else if (k == "snr_odszumiania") op.snr_odszumiania = std::atof(v.c_str());
+            else if (k == "tylko_segmentacja") op.tylko_segmentacja = v == "1";
+        }
+        p = e + 1;
+    }
+    return op;
+}
+
+char* dup(const std::string& s) {
+    char* r = static_cast<char*>(std::malloc(s.size() + 1));
+    if (r) std::memcpy(r, s.c_str(), s.size() + 1);
+    return r;
+}
+
+std::string error_json(const std::string& msg) {
+    std::string e;
+    for (char c : msg) e += (c == '"' || c == '\\') ? ' ' : c;
+    return "{\"blad\": \"" + e + "\"}";
+}
+
+template <class F>
+char* run(F&& f) {
+    std::lock_guard<std::mutex> lock(g_mutex);
+    try {
+        if (!g_praat) g_praat = std::make_unique<PraatBridge>();
+        return dup(do_json(f(*g_praat)));
+    } catch (const std::exception& e) {
+        return dup(error_json(e.what()));
+    } catch (...) {
+        return dup(error_json("nieznany blad analizy"));
+    }
+}
+}  // namespace
+
+GLOS_API char* glos_analizuj_plik(const char* sciezka, const char* opcje) {
+    const std::string path = sciezka ? sciezka : "";
+    return run([&](PraatBridge& p) { return analizuj(path, p, parse_options(opcje)); });
+}
+
+// Mono samples in [-1, 1].
+GLOS_API char* glos_analizuj_probki(const float* probki, int n, int fs, const char* opcje) {
+    std::vector<double> x(probki, probki + (n > 0 ? n : 0));
+    return run([&](PraatBridge& p) { return analizuj_sygnal(x, double(fs), p, parse_options(opcje)); });
+}
+
+GLOS_API void glos_zwolnij(char* json) { std::free(json); }
