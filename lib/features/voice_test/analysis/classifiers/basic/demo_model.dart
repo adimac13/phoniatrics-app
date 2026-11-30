@@ -25,16 +25,20 @@ class DemoModel extends VoiceClassifier {
     for (int i = 0; i < voiceAcousticParameters.length; i++) {
       final param = voiceAcousticParameters[i];
       final value = acousticParameters[param];
-      if (value == null) continue;
+      final min = param.min;
+      final max = param.max;
+      final refMax = param.refMax;
+      if (value == null || min == null || max == null || refMax == null || max <= min) {
+        continue;
+      }
 
       final weight = i < weights.length ? weights[i] : 1;
-      final range = param.max - param.min;
+      final range = max - min;
 
-
-      final bool higherIsBetter = param.refMax >= param.max;
+      final bool higherIsBetter = refMax >= max;
       final double normalized = higherIsBetter
-          ? (value - param.min) / range
-          : (param.max - value) / range;
+          ? (value - min) / range
+          : (max - value) / range;
       final double paramScore = normalized.clamp(0.0, 1.0) * 100.0;
 
       weightedSum += paramScore * weight;
@@ -53,9 +57,9 @@ class DemoModel extends VoiceClassifier {
   @override
   Future<VoiceAnalysisResult?> onRun(String recordingPath) async {
     final acousticParameters = {
-      voiceAcousticParametersMap["Jitter"]!: 1.0,
-      voiceAcousticParametersMap["Shimmer"]!: 2.0,
-      voiceAcousticParametersMap["HNR"]!: 20.0,
+      voiceAcousticParametersMap["Jitter [%]"]!: 1.0,
+      voiceAcousticParametersMap["Shimmer [%]"]!: 2.0,
+      voiceAcousticParametersMap["HNR [dB]"]!: 20.0,
     };
     final subjectiveScore = calculateSubjectiveScore(
       acousticParameters: acousticParameters,

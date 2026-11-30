@@ -47,6 +47,7 @@ dependencies:
   flutter_onnxruntime: ^1.9.1
   pdf: ^3.13.1
   printing: ^5.15.1
+  ffi: ^2.2.0
 
 
 

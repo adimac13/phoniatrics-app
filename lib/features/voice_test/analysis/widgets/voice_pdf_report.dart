@@ -51,6 +51,8 @@ class _VoicePdfReportState extends State<VoicePdfReport> {
         }
       }
 
+      const bodyStyle = pw.TextStyle(fontSize: 9);
+
       doc.addPage(
         pw.MultiPage(
           pageFormat: PdfPageFormat.a4,
@@ -69,7 +71,7 @@ class _VoicePdfReportState extends State<VoicePdfReport> {
               pw.Text(
                 'Date: ${DateTime.now().toString().split('.').first}',
                 style: const pw.TextStyle(
-                  fontSize: 11,
+                  fontSize: 9.5,
                   color: PdfColors.grey700,
                 ),
               ),
@@ -82,12 +84,19 @@ class _VoicePdfReportState extends State<VoicePdfReport> {
                 ),
               ),
               pw.SizedBox(height: 10),
-              pw.Text(isPolish ? 'Status głosu: $statusText' : 'Voice Status: $statusText'),
+              pw.Text(
+                isPolish ? 'Status głosu: $statusText' : 'Voice Status: $statusText',
+                style: bodyStyle,
+              ),
               pw.SizedBox(height: 4),
-              pw.Text(isPolish ? 'Pewność: $confidencePercent%' : 'Confidence: $confidencePercent%'),
+              pw.Text(
+                isPolish ? 'Pewność: $confidencePercent%' : 'Confidence: $confidencePercent%',
+                style: bodyStyle,
+              ),
               pw.SizedBox(height: 4),
               pw.Text(
                 isPolish ? 'Wynik subiektywnej oceny: ${result.subjectiveScore} / 100' : 'Subjective Assessment Score: ${result.subjectiveScore} / 100',
+                style: bodyStyle,
               ),
               pw.SizedBox(height: 20),
               if (spectrogramImage != null) ...[
@@ -128,14 +137,22 @@ class _VoicePdfReportState extends State<VoicePdfReport> {
               if (result.acousticParameters != null)
                 ...voiceAcousticParameters
                     .where((p) => result.acousticParameters![p] != null)
-                    .map(
-                      (param) => pw.Padding(
-                        padding: const pw.EdgeInsets.symmetric(vertical: 2.5),
-                        child: pw.Text(
-                          isPolish ? '${param.namePL}: ${result.acousticParameters![param]!.toStringAsFixed(2)} (Norma: ${param.refMin} - ${param.refMax})' : '${param.nameENG}: ${result.acousticParameters![param]!.toStringAsFixed(2)} (Norm: ${param.refMin} - ${param.refMax})',
-                        ),
-                      ),
-                    ),
+                    .map((param) {
+                      final name = isPolish ? param.namePL : param.nameENG;
+                      final valueStr = result.acousticParameters![param]!
+                          .toStringAsFixed(2);
+                      final hasRef =
+                          param.refMin != null && param.refMax != null;
+                      final normSuffix = hasRef
+                          ? (isPolish
+                                ? ' (Norma: ${param.refMin} - ${param.refMax})'
+                                : ' (Norm: ${param.refMin} - ${param.refMax})')
+                          : '';
+                      return pw.Padding(
+                        padding: const pw.EdgeInsets.symmetric(vertical: 2.0),
+                        child: pw.Text('$name: $valueStr$normSuffix', style: bodyStyle),
+                      );
+                    }),
             ];
           },
         ),

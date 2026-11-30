@@ -1,6 +1,6 @@
 // C API for dart:ffi and other FFI consumers. Returned strings are JSON and must be released
-// with glos_zwolnij(). Options: "key=value;..." (wszystkie_warianty, odszumianie, hp, snr_odszumiania,
-// tylko_segmentacja). Calls are serialised because Praat is not thread-safe.
+// with glos_zwolnij(). Options: "key=value;..." (odszumianie, hp, snr_odszumiania,
+// tylko_segmentacja, jedna_samogloska). Calls are serialised because Praat is not thread-safe.
 #include <cstdlib>
 #include <cstring>
 #include <memory>
@@ -19,6 +19,7 @@
 namespace {
 std::mutex g_mutex;
 std::unique_ptr<PraatBridge> g_praat;
+GlosCache g_cache;
 
 Opcje parse_options(const char* c) {
     Opcje op;
@@ -31,11 +32,11 @@ Opcje parse_options(const char* c) {
         const size_t eq = kv.find('=');
         if (eq != std::string::npos) {
             const std::string k = kv.substr(0, eq), v = kv.substr(eq + 1);
-            if (k == "wszystkie_warianty") op.wszystkie_warianty = v == "1";
-            else if (k == "odszumianie") op.odszumianie = v != "0";
+            if (k == "odszumianie") op.odszumianie = v != "0";
             else if (k == "hp") op.hp_fc = std::atof(v.c_str());
             else if (k == "snr_odszumiania") op.snr_odszumiania = std::atof(v.c_str());
-            else if (k == "tylko_segmentacja") op.tylko_segmentacja = v == "1";
+            else if (k == "tylko_segmentacja") op.tylko_segmentacja = (v == "1" || v == "true");
+            else if (k == "jedna_samogloska") op.jedna_samogloska = (v == "1" || v == "true");
         }
         p = e + 1;
     }
@@ -55,11 +56,11 @@ std::string error_json(const std::string& msg) {
 }
 
 template <class F>
-char* run(F&& f) {
+char* run_str(F&& f) {
     std::lock_guard<std::mutex> lock(g_mutex);
     try {
         if (!g_praat) g_praat = std::make_unique<PraatBridge>();
-        return dup(do_json(f(*g_praat)));
+        return dup(f(*g_praat));
     } catch (const std::exception& e) {
         return dup(error_json(e.what()));
     } catch (...) {
@@ -68,15 +69,20 @@ char* run(F&& f) {
 }
 }  // namespace
 
-GLOS_API char* glos_analizuj_plik(const char* sciezka, const char* opcje) {
+GLOS_API char* glos_sprawdz_nagranie(const char* sciezka, const char* opcje) {
     const std::string path = sciezka ? sciezka : "";
-    return run([&](PraatBridge& p) { return analizuj(path, p, parse_options(opcje)); });
+    return run_str([&](PraatBridge& p) {
+        g_cache = GlosCache{};
+        sprawdz_nagranie(path, p, parse_options(opcje), g_cache);
+        return do_json_sprawdz(g_cache);
+    });
 }
 
-// Mono samples in [-1, 1].
-GLOS_API char* glos_analizuj_probki(const float* probki, int n, int fs, const char* opcje) {
-    std::vector<double> x(probki, probki + (n > 0 ? n : 0));
-    return run([&](PraatBridge& p) { return analizuj_sygnal(x, double(fs), p, parse_options(opcje)); });
+GLOS_API char* glos_analizuj_plik(const char* sciezka, const char* opcje) {
+    const std::string path = sciezka ? sciezka : "";
+    return run_str([&](PraatBridge& p) {
+        return do_json(analizuj(path, p, parse_options(opcje), &g_cache));
+    });
 }
 
 GLOS_API void glos_zwolnij(char* json) { std::free(json); }

@@ -43,27 +43,27 @@ const vocalExercises = [
     time: '1 min',
     video: 'assets/videos/mowa_2.mp4',
   ),
-  Exercise(
-    id: 102,
-    titlePL: 'Żucie dźwięku',
-    titleENG: 'Sound Chewing',
-    subtitlePL: 'Metoda żuciowa Fröschelsa',
-    subtitleENG: 'Fröschels\' chewing method',
-    instructionPL:
-        '1. Wyobraź sobie, że żujesz ogromny kawałek twardej gumy.\n\n'
-        '2. Wykonuj przesadne, powolne ruchy żucia całą szczęką.\n\n'
-        '3. Dodaj swobodne, mruczące dźwięki (np. "mniam, mniaaam").\n\n'
-        '4. Eksperymentuj z wysokością i głośnością, utrzymując żucie.\n\n'
-        '5. Zwróć uwagę, jak swobodnie i naturalnie wydobywa się Twój głos.',
-    instructionENG:
-        '1. Imagine you are chewing a huge piece of hard gum.\n\n'
-        '2. Make exaggerated, slow chewing movements with your entire jaw.\n\n'
-        '3. Add relaxed, humming sounds (e.g., "yum, yuuuum").\n\n'
-        '4. Experiment with pitch and volume while maintaining the chewing motion.\n\n'
-        '5. Notice how freely and naturally your voice emerges.',
-    time: '45 sec',
-    video: 'assets/videos/mowa_3.mp4',
-  ),
+  // Exercise(
+  //   id: 102,
+  //   titlePL: 'Żucie dźwięku',
+  //   titleENG: 'Sound Chewing',
+  //   subtitlePL: 'Metoda żuciowa Fröschelsa',
+  //   subtitleENG: 'Fröschels\' chewing method',
+  //   instructionPL:
+  //       '1. Wyobraź sobie, że żujesz ogromny kawałek twardej gumy.\n\n'
+  //       '2. Wykonuj przesadne, powolne ruchy żucia całą szczęką.\n\n'
+  //       '3. Dodaj swobodne, mruczące dźwięki (np. "mniam, mniaaam").\n\n'
+  //       '4. Eksperymentuj z wysokością i głośnością, utrzymując żucie.\n\n'
+  //       '5. Zwróć uwagę, jak swobodnie i naturalnie wydobywa się Twój głos.',
+  //   instructionENG:
+  //       '1. Imagine you are chewing a huge piece of hard gum.\n\n'
+  //       '2. Make exaggerated, slow chewing movements with your entire jaw.\n\n'
+  //       '3. Add relaxed, humming sounds (e.g., "yum, yuuuum").\n\n'
+  //       '4. Experiment with pitch and volume while maintaining the chewing motion.\n\n'
+  //       '5. Notice how freely and naturally your voice emerges.',
+  //   time: '45 sec',
+  //   video: 'assets/videos/mowa_3.mp4',
+  // ), Commented out as it was doubled in relaxation exercises
   Exercise(
     id: 103,
     titlePL: 'Opadające westchnienia',

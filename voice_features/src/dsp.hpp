@@ -43,11 +43,6 @@ FrameTrack frame_track(const Vec& x, double fs, double hop_s = 0.01, double fmin
 std::vector<Vec> mfcc(const Vec& x, double fs, int n_mfcc = 13, int n_mels = 40, double fmax = 8000.0,
                       double win_s = 0.025, double hop_s = 0.01);
 
-struct SpectralStats {
-    double centroid_hz, flatness_db, rolloff85_hz;
-};
-SpectralStats spectral_stats(const Vec& x, double fs);
-
 double median(Vec v);
 double percentile(Vec v, double p);
 double mean(const Vec& v);

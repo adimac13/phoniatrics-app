@@ -296,35 +296,6 @@ std::vector<Vec> mfcc(const Vec& x, double fs, int n_mfcc, int n_mels, double fm
     return out;
 }
 
-SpectralStats spectral_stats(const Vec& x, double fs) {
-    const int win = int(0.025 * fs), hop = int(0.01 * fs), nfft = next_pow2(win);
-    Vec w(win);
-    for (int i = 0; i < win; ++i) w[i] = 0.5 - 0.5 * std::cos(2 * PI * i / (win - 1));
-    Vec cen, flat, roll;
-    std::vector<std::complex<double>> buf(nfft);
-    for (size_t s = 0; s + win <= x.size(); s += hop) {
-        for (int i = 0; i < nfft; ++i) buf[i] = i < win ? x[s + i] * w[i] : 0.0;
-        fft(buf);
-        double sum = 0, wsum = 0, lsum = 0;
-        const int K = nfft / 2 + 1;
-        Vec p(K);
-        for (int k = 0; k < K; ++k) {
-            p[k] = std::norm(buf[k]) + 1e-20;
-            sum += p[k];
-            wsum += p[k] * k * fs / nfft;
-            lsum += std::log(p[k]);
-        }
-        if (sum < 1e-15) continue;
-        cen.push_back(wsum / sum);
-        flat.push_back(10 * std::log10(std::exp(lsum / K) / (sum / K)));
-        double acc = 0;
-        int k = 0;
-        for (; k < K && acc < 0.85 * sum; ++k) acc += p[k];
-        roll.push_back(k * fs / nfft);
-    }
-    return {mean(cen), mean(flat), mean(roll)};
-}
-
 double median(Vec v) { return percentile(std::move(v), 50.0); }
 
 double percentile(Vec v, double p) {

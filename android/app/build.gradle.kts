@@ -7,7 +7,7 @@ plugins {
 android {
     namespace = "com.example.phoniatrics_app"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    ndkVersion = "28.2.13676358"
 
     compileOptions {
         isCoreLibraryDesugaringEnabled = true //so the flutter_local_notifications works
@@ -24,6 +24,20 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        externalNativeBuild {
+            cmake {
+                arguments += listOf("-DANDROID_STL=c++_shared")
+                cFlags += listOf("-O2")
+                cppFlags += listOf("-O2")
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file("../../voice_features/CMakeLists.txt")
+            version = "3.22.1"
+        }
     }
 
     buildTypes {

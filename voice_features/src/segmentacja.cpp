@@ -51,9 +51,8 @@ std::pair<int, double> best_split(const std::vector<Vec>& M, int a, int b, int w
 
 // Trims onset/offset (> 12 dB below peak) and edge_trim, then keeps the longest run with F0 within 2 st.
 Segment make_segment(const dsp::FrameTrack& tr, int a, int b, size_t n_samples, double fs,
-                     const SegmentationOptions& opt, bool split) {
+                     const SegmentationOptions& opt) {
     Segment g;
-    g.split_from_longer = split;
     g.full_start = size_t(a * tr.hop_s * fs);
     g.full_end = std::min(n_samples, size_t(b * tr.hop_s * fs));
     double mx = -1e9;
@@ -91,23 +90,6 @@ Segment make_segment(const dsp::FrameTrack& tr, int a, int b, size_t n_samples, 
 
 }  // namespace
 
-bool split_segment(SegmentationResult& res, size_t idx, double fs, size_t n_samples, double min_dist_db,
-                   const SegmentationOptions& opt) {
-    if (idx >= res.segments.size() || res.mfcc.empty()) return false;
-    const auto& s = res.segments[idx];
-    const double hop = res.track.hop_s;
-    const int a = int(s.full_start / fs / hop), b = std::min(int(s.full_end / fs / hop), int(res.mfcc.size()));
-    const int w = 20, t = 5, min_len = int(opt.min_dur_s / hop);
-    if (b - a < 2 * w + 10) return false;
-    auto [k, dist] = best_split(res.mfcc, a, b, w);
-    if (k <= 0 || dist <= min_dist_db || k - t - a < min_len || b - (k + t) < min_len) return false;
-    Segment l = make_segment(res.track, a, k - t, n_samples, fs, opt, true);
-    Segment r = make_segment(res.track, k + t, b, n_samples, fs, opt, true);
-    res.segments[idx] = l;
-    res.segments.insert(res.segments.begin() + idx + 1, r);
-    return true;
-}
-
 SegmentationResult segment_vowels(const Vec& x, double fs, const SegmentationOptions& opt) {
     SegmentationResult res;
     const auto tr = dsp::frame_track(x, fs, 0.01, 60.0, 700.0, opt.voicing_thr);
@@ -119,7 +101,12 @@ SegmentationResult segment_vowels(const Vec& x, double fs, const SegmentationOpt
     if (lv.empty()) return res;
     res.noise_floor_db = dsp::percentile(lv, 10);
     res.peak_db = dsp::percentile(lv, 99);
-    const double thr = std::max(res.noise_floor_db + 8.0, res.peak_db - 30.0);
+    // If phonation fills >90% of the clip (e.g. continuous 5s /a/), the 10th percentile sits
+    // inside the vowel so noise_floor_db + 8 dB exceeds peak_db and drops every frame.
+    const bool no_silence_gap = (res.peak_db - res.noise_floor_db < 10.0) && (res.peak_db > -55.0);
+    const double thr = no_silence_gap
+                           ? (res.peak_db - 20.0)
+                           : std::max(res.noise_floor_db + 8.0, res.peak_db - 30.0);
 
     // Loud aperiodic frames count as phonation too, otherwise rough/breathy voices get dropped.
     std::vector<bool> act(N), noise(N);
@@ -142,33 +129,29 @@ SegmentationResult segment_vowels(const Vec& x, double fs, const SegmentationOpt
     const auto M = dsp::mfcc(x, fs, 12, 40, 8000.0, 0.025, 0.01);
     const int min_len = int(opt.min_dur_s / tr.hop_s);
     std::vector<std::pair<int, int>> segs;
-    std::vector<bool> was_split;
-    std::function<void(int, int, bool)> add = [&](int a, int b, bool sp) {
+    std::function<void(int, int)> add = [&](int a, int b) {
         const int w = 30;
         const int bb = std::min(b, int(M.size()));
         if ((b - a) * tr.hop_s >= opt.split_min_s && bb - a >= 2 * w + 10) {
             auto [k, dist] = best_split(M, a, bb, w);
             if (k > 0 && dist > opt.split_thr) {
                 const int t = 5;  // skip the transition
-                if (k - t - a >= min_len) add(a, k - t, true);
-                if (b - (k + t) >= min_len) add(k + t, b, true);
+                if (k - t - a >= min_len) add(a, k - t);
+                if (b - (k + t) >= min_len) add(k + t, b);
                 return;
             }
         }
         segs.push_back({a, b});
-        was_split.push_back(sp);
     };
     for (auto [a, b] : runs(act))
-        if (b - a >= min_len) add(a, b, false);
+        if (b - a >= min_len) add(a, b);
 
     Vec seg_levels;
-    for (size_t s = 0; s < segs.size(); ++s) {
-        Segment g = make_segment(tr, segs[s].first, segs[s].second, x.size(), fs, opt, was_split[s]);
+    for (const auto& [a, b] : segs) {
+        Segment g = make_segment(tr, a, b, x.size(), fs, opt);
         seg_levels.push_back(g.level_db);
         res.segments.push_back(g);
     }
     if (!seg_levels.empty()) res.snr_db = dsp::median(seg_levels) - res.noise_floor_db;
-    res.track = tr;
-    res.mfcc = M;
     return res;
 }

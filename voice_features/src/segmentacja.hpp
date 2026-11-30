@@ -9,7 +9,6 @@ struct Segment {
     double f0_median = 0;
     double nacf_mean = 0;
     double level_db = 0;
-    bool split_from_longer = false;
 };
 
 struct SegmentationResult {
@@ -18,8 +17,6 @@ struct SegmentationResult {
     double hop_s = 0.01;
     double noise_floor_db = 0, peak_db = 0;
     double snr_db = 0;
-    dsp::FrameTrack track;
-    std::vector<dsp::Vec> mfcc;
 };
 
 struct SegmentationOptions {
@@ -34,7 +31,3 @@ struct SegmentationOptions {
 
 /// Finds sustained phonation segments (vowel candidates).
 SegmentationResult segment_vowels(const dsp::Vec& x, double fs, const SegmentationOptions& opt = {});
-
-/// Splits segment `idx` at the largest spectral change if it exceeds `min_dist_db`.
-bool split_segment(SegmentationResult& res, size_t idx, double fs, size_t n_samples, double min_dist_db,
-                   const SegmentationOptions& opt = {});

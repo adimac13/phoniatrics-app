@@ -10,10 +10,7 @@ import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
 class VoiceAnalysisReport extends StatelessWidget {
   final VoiceAnalysisResult voiceAnalysisResult;
-  const VoiceAnalysisReport({
-    super.key,
-    required this.voiceAnalysisResult,
-  });
+  const VoiceAnalysisReport({super.key, required this.voiceAnalysisResult});
 
   @override
   Widget build(BuildContext context) {
@@ -32,22 +29,17 @@ class VoiceAnalysisReport extends StatelessWidget {
           if (voiceAnalysisResult.acousticParameters?[param] != null) ...[
             SizedBox(height: 20),
             VoiceParameterChart(
-              namePL: param.namePL,
-              nameENG: param.nameENG,
-              min: param.min,
-              max: param.max,
-              refMin: param.refMin,
-              refMax: param.refMax,
+              param: param,
               value: voiceAnalysisResult.acousticParameters![param]!,
             ),
           ],
 
-          VoicePdfReport(voiceAnalysisResult: voiceAnalysisResult), 
-          AppText.heading3(
-            textPL: 'Jeśli interesuje Cię sposób działania modelu klasyfikującego, zerknij do sekcji "Dowiedz się więcej".',
-            textENG: 'If you are interested in how the classification model works, check out the "Learn More" section.',
-            textAlign: TextAlign.center,
-          ),
+        VoicePdfReport(voiceAnalysisResult: voiceAnalysisResult),
+        AppText.heading3(
+          textPL: 'Jeśli interesuje Cię sposób działania modelu klasyfikującego, zerknij do sekcji "Dowiedz się więcej".',
+          textENG: 'If you are interested in how the classification model works, check out the "Learn More" section.',
+          textAlign: TextAlign.center,
+        ),
       ],
     );
   }

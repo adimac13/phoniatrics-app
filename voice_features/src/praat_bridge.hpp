@@ -5,8 +5,7 @@
 
 using Cechy = std::map<std::string, double>;
 
-/// Praat measurements. Implemented natively in praat_native.cpp; praat_bridge_python.cpp is an
-/// optional parselmouth backend used for validation on desktop.
+/// Praat measurements implemented natively in praat_native.cpp.
 class PraatBridge {
 public:
     PraatBridge();
@@ -16,10 +15,6 @@ public:
 
     /// Median F1-F3 and F0, for vowel identification.
     Cechy formants(const std::vector<double>& x, double fs);
-    /// Full feature set plus measurement quality (q_*).
+    /// Trimmed feature set (F0, jitter/shimmer, CPPS, F1-F4, B1-B4).
     Cechy features(const std::vector<double>& x, double fs);
-
-private:
-    Cechy call(const char* fn, const std::vector<double>& x, double fs);
-    void* module_ = nullptr;
 };

@@ -7,7 +7,7 @@ import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_resu
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_classifier.dart';
 
 class CNNModel extends VoiceClassifier {
-  String modelPath = 'assets/ai_models/audio_cnn.onnx';
+  String modelPath = 'assets/ai_models/cnn_fold0.onnx';
   late final OnnxRuntime ort;
   OrtSession? session;
   static const double threshold = 0.21;

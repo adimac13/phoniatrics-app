@@ -4,6 +4,7 @@ import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/advanced/cnn_model.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/basic/demo_model.dart';
 import 'package:flutter/material.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/basic/praat_model.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_result.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/widgets/spectrogram_image.dart';
 import 'package:phoniatrics_app/features/voice_test/history/voice_subjective_score_history.dart';
@@ -12,6 +13,7 @@ import 'package:phoniatrics_app/shared/widgets/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_classifier.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/widgets/voice_analysis_report.dart';
+import 'package:phoniatrics_app/glos_ffi.dart';
 
 class VoiceAnalysisView extends StatefulWidget {
   final String? recordingPath;
@@ -30,6 +32,49 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
   late final VoiceClassifier advancedClassifier;
   late final VoiceClassifier basicClassifier;
   VoiceAnalysisResult? voiceAnalysisResult;
+  Map<String, dynamic>? recordingCheckResult;
+  Future<Map<String, dynamic>?>? _recordingCheckFuture;
+
+  Future<Map<String, dynamic>?> _checkRecording() async {
+    final path = widget.recordingPath;
+    if (path == null || path.isEmpty) return null;
+    try {
+      // Wait briefly if the WAV file is still being finalized right after stop().
+      final file = File(path);
+      for (int i = 0; i < 6; i++) {
+        if (await file.exists() && await file.length() > 44) break;
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      }
+
+      final check = await GlosFfi.sprawdzNagranie(path);
+      final totalDurationS = (check['czas_s'] as num?)?.toDouble() ?? 0.0;
+      final fsHz = (check['fs_hz'] as num?)?.toDouble() ?? 0.0;
+      final vowelDurationS = (check['czas_samogloski_s'] as num?)?.toDouble() ?? 0.0;
+      final tooShort = check['za_krotkie'] == true || vowelDurationS < 3.0;
+      final confidenceOk = check['pewnosc_ok'] == true;
+      final snrDb = (check['snr_db'] as num?)?.toDouble();
+      final clipFraction = (check['przesterowanie_frakcja'] as num?)?.toDouble() ?? 0.0;
+      final clipped = clipFraction > 0.001;
+
+      debugPrint(
+        '[VoiceAnalysisView] sprawdzNagranie: '
+        'fs_hz=$fsHz, czas_s=$totalDurationS, '
+        'czas_samogloski_s=$vowelDurationS (za_krotkie=$tooShort), '
+        'pewnosc_ok=$confidenceOk, snr_db=$snrDb, clipped=$clipped ($clipFraction), '
+        'wariant=${check['wariant']}, ostrzezenia=${check['ostrzezenia']}',
+      );
+
+      if (mounted) {
+        setState(() {
+          recordingCheckResult = check;
+        });
+      }
+      return check;
+    } catch (e) {
+      debugPrint('[VoiceAnalysisView] sprawdzNagranie unavailable: $e');
+      return null;
+    }
+  }
 
   Future<void> _initPlayer() async {
     await playerController.preparePlayer(
@@ -57,7 +102,7 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     advancedClassifier = CNNModel();
     await advancedClassifier.loadClassifier();
     if (mounted) {
-      basicClassifier = DemoModel(context: context);
+      basicClassifier = PraatModel(context: context);
     }
     await basicClassifier.loadClassifier();
     if (mounted) {
@@ -70,6 +115,7 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
   @override
   void initState() {
     super.initState();
+    _recordingCheckFuture = _checkRecording();
     _initPlayer();
     _initClassifier();
     _initSpectrogram();
@@ -322,6 +368,8 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
       return;
     }
 
+    await _recordingCheckFuture;
+
     final VoiceAnalysisResult? basicResult = await basicClassifier.run(
       widget.recordingPath!,
     );
@@ -355,6 +403,8 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
       });
       return;
     }
+
+    await _recordingCheckFuture;
 
     final VoiceAnalysisResult? result = await basicClassifier.run(
       widget.recordingPath!,
