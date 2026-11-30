@@ -47,7 +47,7 @@ void main() {
       'wariant': 'gornoprzepustowy',
       'ostrzezenia': <String>[],
     };
-    GlosFfi.analizujPlikTestOverride = (_, __) async => {
+    GlosFfi.analizujPlikTestOverride = (_, _) async => {
       'samogloski': {
         'a': {
           'cechy': {
