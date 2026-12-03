@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/shared/widgets/app_background.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 import 'package:phoniatrics_app/features/voice_test/recording/voice_recording_view.dart';
@@ -53,7 +52,8 @@ class _CountdownViewState extends State<CountdownView> {
 
               Text(
                 seconds.toString(),
-                style: GoogleFonts.poppins(
+                style: TextStyle(
+                  fontFamily: 'Poppins',
                   color: Theme.of(context).primaryColor,
                   fontSize: 80.0,
                   fontWeight: FontWeight.w600,

@@ -7,7 +7,7 @@ import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_resu
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_classifier.dart';
 
 class CNNModel extends VoiceClassifier {
-  String modelPath = 'assets/ai_models/cnn_fold0.onnx';
+  String modelPath = 'assets/ai_models/audio_cnn.onnx';
   late final OnnxRuntime ort;
   OrtSession? session;
   static const double threshold = 0.21;
@@ -46,6 +46,7 @@ class CNNModel extends VoiceClassifier {
         throw const FormatException('Output tensor is null.');
       }
       final logits = await outputTensor.asList();
+      debugPrint("RAW LOGITS: $logits");
       final Float32List softmaxOutput = calculateSoftmax([logits][0][0]);
 
       return VoiceAnalysisResult(
@@ -83,6 +84,6 @@ class CNNModel extends VoiceClassifier {
 
   double confidence(List<Object?> args) {
     final Float32List softmaxOutput = args[0] as Float32List;
-    return isHealthy(args) ? softmaxOutput[0] : softmaxOutput[1];
+    return isHealthy(args) ? softmaxOutput[0] : (softmaxOutput[1] - threshold) / (1 - threshold);
   }
 }

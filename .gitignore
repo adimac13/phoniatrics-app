@@ -50,7 +50,6 @@ app.*.map.json
 /llm_server/resources/
 .env
 
-/assets/spectrograms_test
 .continue/
 # Widget Preview related
 .widget_preview/

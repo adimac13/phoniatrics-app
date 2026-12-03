@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/app/settings/settings_scope.dart';
 import 'package:phoniatrics_app/app/settings/display_mode.dart';
 
@@ -27,7 +26,8 @@ class AppText extends StatelessWidget {
     this.textAlign = TextAlign.start,
   });
 
-  TextStyle textStyle(BuildContext context) => GoogleFonts.poppins(
+  TextStyle textStyle(BuildContext context) => TextStyle(
+    fontFamily: 'Poppins',
     fontSize: SettingsScope.of(context).displayMode == DisplayMode.standard
         ? fontSizeNormal
         : fontSizeSimplified,
@@ -199,7 +199,8 @@ class AppText extends StatelessWidget {
     final displayMode = SettingsScope.of(context).displayMode;
     return Text(
       isPolish ? textPL : textENG,
-      style: GoogleFonts.poppins(
+      style: TextStyle(
+        fontFamily: 'Poppins',
         fontSize: displayMode == DisplayMode.standard
             ? fontSizeNormal
             : fontSizeSimplified,

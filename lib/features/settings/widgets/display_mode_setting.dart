@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:phoniatrics_app/app/settings/settings_scope.dart';
 import 'package:phoniatrics_app/app/settings/display_mode.dart';
 import 'package:phoniatrics_app/features/settings/widgets/setting_title.dart';
@@ -72,7 +71,8 @@ class _DisplayModeSettingState extends State<DisplayModeSetting> {
                         Text(
                           isPolish ? 'Standardowy' : 'Standard',
                           textAlign: TextAlign.center,
-                          style: GoogleFonts.poppins(
+                          style: const TextStyle(
+                            fontFamily: 'Poppins',
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
                             color: Colors.white,
@@ -84,7 +84,8 @@ class _DisplayModeSettingState extends State<DisplayModeSetting> {
                               ? 'Pełna funkcjonalność\ni klasyczny wygląd'
                               : 'Full features and\nclassic layout',
                           textAlign: TextAlign.center,
-                          style: GoogleFonts.poppins(
+                          style: const TextStyle(
+                            fontFamily: 'Poppins',
                             fontSize: 12,
                             fontWeight: FontWeight.normal,
                             color: Colors.white70,
@@ -122,7 +123,8 @@ class _DisplayModeSettingState extends State<DisplayModeSetting> {
                         Text(
                           isPolish ? 'Uproszczony' : 'Simplified',
                           textAlign: TextAlign.center,
-                          style: GoogleFonts.poppins(
+                          style: const TextStyle(
+                            fontFamily: 'Poppins',
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
                             color: Colors.white,
@@ -134,7 +136,8 @@ class _DisplayModeSettingState extends State<DisplayModeSetting> {
                               ? 'Tryb uproszczony przeznaczony\ndla osób starszych'
                               : 'Simplified mode designed\nfor elderly users',
                           textAlign: TextAlign.center,
-                          style: GoogleFonts.poppins(
+                          style: const TextStyle(
+                            fontFamily: 'Poppins',
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,

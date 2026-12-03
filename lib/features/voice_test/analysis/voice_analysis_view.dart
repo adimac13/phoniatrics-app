@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:audio_waveforms/audio_waveforms.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/advanced/cnn_model.dart';
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/basic/praat_model.dart';
@@ -37,6 +38,7 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
   Future<Map<String, dynamic>?>? _recordingCheckFuture;
 
   Future<Map<String, dynamic>?> _checkRecording() async {
+    final stopwatch = Stopwatch()..start();
     final path = widget.recordingPath;
     if (path == null || path.isEmpty) return null;
     try {
@@ -109,6 +111,11 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     } catch (e) {
       debugPrint('[VoiceAnalysisView] sprawdzNagranie unavailable: $e');
       return null;
+    } finally {
+      stopwatch.stop();
+      debugPrint(
+        '[VoiceAnalysisView] _checkRecording took ${stopwatch.elapsedMilliseconds} ms',
+      );
     }
   }
 
@@ -482,6 +489,12 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     }
 
     await _recordingCheckFuture;
+
+    // TODO: remove temporary test asset
+    // final testAssetData = await rootBundle.load('assets/wav_files_test/2281-a_n_16k.wav');
+    // final testWavFile = File('${Directory.systemTemp.path}/1234-a_n_16k.wav');
+    // await testWavFile.writeAsBytes(testAssetData.buffer.asUint8List(), flush: true);
+    // final testPath = testWavFile.path;
 
     final VoiceAnalysisResult? basicResult = await basicClassifier.run(
       widget.recordingPath!,
