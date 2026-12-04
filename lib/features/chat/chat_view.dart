@@ -27,8 +27,10 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin {
   bool _isTyping = false;
   String _response = "";
 
-  late final ChatClient chatClient;
-  late final String _baseURL;
+  static const String _cloudflareURL =
+      'https://phoniatrics-chat.s197932.workers.dev';
+
+  ChatClient chatClient = ChatClient(baseURL: _cloudflareURL);
 
   @override
   void initState() {
@@ -76,9 +78,17 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin {
       });
     }
 
-    await dotenv.load();
-    _baseURL = dotenv.env['ngrokURL'] ?? _baseURL;
-    chatClient = ChatClient(baseURL: _baseURL);
+    String? fallbackURL;
+    try {
+      await dotenv.load();
+      fallbackURL = dotenv.env['ngrokURL'];
+    } catch (_) {
+      fallbackURL = null;
+    }
+    chatClient = ChatClient(
+      baseURL: _cloudflareURL,
+      fallbackURL: fallbackURL,
+    );
   }
 
   void _sendMessage() {

@@ -28,7 +28,14 @@ class GlosFfi {
   static DynamicLibrary _open() {
     if (Platform.isAndroid || Platform.isLinux) return DynamicLibrary.open('libglos.so');
     if (Platform.isWindows) return DynamicLibrary.open('glos.dll');
-    if (Platform.isIOS || Platform.isMacOS) return DynamicLibrary.process();
+    if (Platform.isIOS) {
+      try {
+        return DynamicLibrary.open('glos.framework/glos');
+      } on ArgumentError {
+        return DynamicLibrary.process();
+      }
+    }
+    if (Platform.isMacOS) return DynamicLibrary.process();
     throw UnsupportedError('Unsupported platform');
   }
 

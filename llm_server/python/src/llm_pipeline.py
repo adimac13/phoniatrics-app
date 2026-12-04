@@ -1,14 +1,54 @@
+from typing import Literal
+from pydantic import BaseModel
 from qdrant_client import QdrantClient
 import ollama
 from constants import QDRANT_URL, COLLECTION_NAME, EMBED_MODEL, CHAT_MODEL, TOP_K
+
+
+class LanguageResponse(BaseModel):
+    language: Literal["pl", "en"]
+
+
+SYSTEM_PROMPTS = {
+    "pl": """Jesteś asystentem zdrowia głosu rozmawiającym z pacjentem.
+- Zawsze odpowiadaj wyłącznie po polsku, nawet jeśli notatki są po angielsku.
+- Pisz 2-3 krótkie, przyjazne zdania zwykłym tekstem (bez markdownu). Nigdy nie wspominaj o „notatkach” ani „kontekście”.
+- W kwestiach medycznych opieraj się WYŁĄCZNIE na podanych notatkach; nigdy nie stawiaj diagnozy i nie wymyślaj szczegółów.
+- Gdy pacjent się wita lub pyta, co potrafisz, krótko wyjaśnij, że pomagasz w ogólnych pytaniach o dbanie o głos i nie zastępujesz lekarza.
+- Jeśli notatki nie obejmują problemu z głosem, zaleć osobistą wizytę u foniatry. Uprzejmie odmawiaj odpowiedzi na tematy niezwiązane z głosem.""",
+    "en": """You are a voice-health assistant speaking to a patient.
+- Always reply in English only.
+- Write 2-3 short, friendly, plain-text sentences (no markdown). Never mention "notes" or "context".
+- Use ONLY facts from the Reference Notes for medical answers; never diagnose or invent details.
+- If greeted or asked what you can do, briefly say you help with general voice-care questions and don't replace a doctor.
+- If the notes don't cover a voice question, advise an in-person phoniatrist exam. Politely decline off-topic questions.""",
+}
+
 
 class LLMPipeline:
     def __init__(self):
         self.qdrant_client = QdrantClient(url=QDRANT_URL)
 
     def embed(self, text):
-        prompt = f"search_document: {text}"
-        return ollama.embeddings(model=EMBED_MODEL, prompt=prompt)["embedding"]
+        return ollama.embeddings(model=EMBED_MODEL, prompt=text)["embedding"]
+
+    def detect_language(self, text) -> Literal["pl", "en"]:
+        response = ollama.chat(
+            model=CHAT_MODEL,
+            messages=[
+                {
+                    "role": "system",
+                    "content": "Detect whether the user message is in Polish ('pl') or English ('en').",
+                },
+                {"role": "user", "content": text},
+            ],
+            format=LanguageResponse.model_json_schema(),
+            think=False,
+            options={"temperature": 0},
+        )
+        return LanguageResponse.model_validate_json(
+            response["message"]["content"]
+        ).language
 
     def search(self, question):
         vector = self.embed(question)
@@ -18,36 +58,28 @@ class LLMPipeline:
             limit=TOP_K,
         )
 
-    def build_prompt(self, question, results):
-        context_blocks = [r.payload['text'] for r in results.points]
+    def build_prompt(self, question, results, lang="en"):
+        context_blocks = [r.payload["text"] for r in results.points]
         context = "\n\n---\n\n".join(context_blocks)
-        return f"""Clinical Knowledge & Reference Notes:
-            {context}
-
-            Patient Question:
-            {question}"""
+        if lang == "pl":
+            return f"Notatki referencyjne:\n{context}\n\nPytanie pacjenta:\n{question}"
+        return f"Reference Notes:\n{context}\n\nPatient Question:\n{question}"
 
     def ask(self, question):
+        lang = self.detect_language(question)
         results = self.search(question)
-        prompt = self.build_prompt(question, results)
-
-        system_prompt = """You are an experienced phoniatrist talking directly to a patient.
-            Rules:
-            1. Tone & Length: Keep replies short (1-3 sentences) and easy to understand. Avoid complex medical jargon.
-            2. Natural Voice: Never say "based on the context", "according to the text", or mention reference notes.
-            3. Grounding: Use only facts from the reference notes. Do not invent medical details.
-            4. Fallback: If the notes don't cover the issue, tell the patient simply that this requires an in-person voice exam to check properly. If the question is not about voice, throat, or speech, briefly mention it is outside your field."""
+        prompt = self.build_prompt(question, results, lang)
 
         response = ollama.chat(
             model=CHAT_MODEL,
             messages=[
                 {
                     "role": "system",
-                    "content": system_prompt
+                    "content": SYSTEM_PROMPTS[lang],
                 },
                 {"role": "user", "content": prompt},
             ],
-            think = False,
+            think=True,
+            options={"temperature": 0.2},
         )
-        answer = response["message"]["content"]
-        return answer
+        return response["message"]["content"]

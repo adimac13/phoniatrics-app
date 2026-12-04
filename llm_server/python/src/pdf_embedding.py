@@ -30,7 +30,7 @@ def divide_to_chunks(text):
         start = end - CHUNK_OVERLAP
 
 def get_embedding(text):
-    prompt = f"search_document: {text}"
+    prompt = f"{text}"
     response = ollama.embeddings(model = EMBED_MODEL, prompt = prompt)
     return response["embedding"]
 

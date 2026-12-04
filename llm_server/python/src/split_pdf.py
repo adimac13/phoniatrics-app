@@ -13,8 +13,8 @@ def crop_pdf(input_path, output_path, start_page, end_page):
         writer.write(f)
 
 if __name__ == "__main__":
-    input_path = "Voice_Pathology_Detection_Using_Deep_Learning_on_Mobile_Healthcare_Framework.pdf"
+    input_path = "Ocena-wynikow-programu-pr.pdf"
     start_page = 1
-    end_page = 7
+    end_page = 9
 
     crop_pdf(main_dir / "raw" / input_path, main_dir / "processed" / input_path, start_page, end_page)

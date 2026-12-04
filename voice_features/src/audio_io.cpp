@@ -10,6 +10,9 @@
 #include <fstream>
 #include <random>
 #include <stdexcept>
+#if defined(__APPLE__)
+#include <TargetConditionals.h>
+#endif
 
 namespace fs = std::filesystem;
 
@@ -79,8 +82,8 @@ Audio load_audio(const std::string& path) {
     std::string ext = fs::path(path).extension().string();
     std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);
     if (ext == ".wav" || ext == ".wave") return read_wav(path);
-#if defined(__ANDROID__)
-    throw std::runtime_error("na Androidzie obslugiwany jest tylko WAV (albo analizuj_sygnal z AudioRecord)");
+#if defined(__ANDROID__) || (defined(__APPLE__) && TARGET_OS_IPHONE)
+    throw std::runtime_error("na urzadzeniach mobilnych obslugiwany jest tylko WAV");
 #else
     std::mt19937 rng(std::random_device{}());
     const fs::path tmp = fs::temp_directory_path() / ("ekstraktor_" + std::to_string(rng()) + ".wav");
