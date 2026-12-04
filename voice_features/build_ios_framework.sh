@@ -20,7 +20,8 @@ cmake -S "$SCRIPT_DIR" -B "$BUILD_DIR" \
   -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
   -DEKSTRAKTOR_FFI=ON
 
-cmake --build "$BUILD_DIR" --target glos --parallel
+JOBS="$(sysctl -n hw.ncpu 2>/dev/null || echo 4)"
+cmake --build "$BUILD_DIR" --target glos --parallel "$JOBS"
 
 FRAMEWORK="$BUILD_DIR/glos.framework"
 BINARY="$FRAMEWORK/glos"

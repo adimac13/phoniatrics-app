@@ -16,6 +16,17 @@ jobs:
     name: Build Android APK
     runs-on: ubuntu-latest
     steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /opt/ghc \
+            /usr/local/share/boost \
+            /usr/local/.ghcup \
+            /opt/hostedtoolcache/CodeQL
+          find /usr/local/lib/android/sdk/ndk -mindepth 1 -maxdepth 1 ! -name '28.2.13676358' -exec sudo rm -rf {} + 2>/dev/null || true
+          df -h
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -48,7 +59,7 @@ jobs:
 
       - name: Build release APK
         run: |
-          flutter build apk --release
+          flutter build apk --release --target-platform android-arm,android-arm64
           mkdir -p dist
           cp build/app/outputs/flutter-apk/app-release.apk dist/phoniatrics-app-android.apk
 
