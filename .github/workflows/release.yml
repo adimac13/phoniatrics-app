@@ -18,8 +18,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
+
+      - name: Fetch Parselmouth (Praat) sources
+        run: |
+          if [[ ! -f voice_features/third_party/parselmouth/praat/CMakeLists.txt ]]; then
+            rm -rf voice_features/third_party/parselmouth
+            git clone --depth 1 --branch v0.4.7 --recurse-submodules --shallow-submodules \
+              https://github.com/YannickJadoul/Parselmouth.git \
+              voice_features/third_party/parselmouth
+          fi
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -58,8 +65,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
+
+      - name: Fetch Parselmouth (Praat) sources
+        run: |
+          if [[ ! -f voice_features/third_party/parselmouth/praat/CMakeLists.txt ]]; then
+            rm -rf voice_features/third_party/parselmouth
+            git clone --depth 1 --branch v0.4.7 --recurse-submodules --shallow-submodules \
+              https://github.com/YannickJadoul/Parselmouth.git \
+              voice_features/third_party/parselmouth
+          fi
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
