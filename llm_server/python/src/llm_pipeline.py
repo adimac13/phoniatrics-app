@@ -68,6 +68,11 @@ class LLMPipeline:
     def ask(self, question):
         lang = self.detect_language(question)
         results = self.search(question)
+        print("\nReference sources:")
+        for i, r in enumerate(results.points, start=1):
+            source = r.payload.get("source", "unknown")
+            page = r.payload.get("page", "?")
+            print(f"  {i}. {source} (p. {page}, score: {r.score:.3f})")
         prompt = self.build_prompt(question, results, lang)
 
         response = ollama.chat(
