@@ -58,3 +58,18 @@ Float32List calculateSoftmax(List logits) {
   }
   return floatList;
 }
+
+double calculateAudioQuality(Map<String, dynamic>? check) {
+  if (check == null) return 0.5;
+  final snr = (check['snr_db'] as num?)?.toDouble() ?? 0.0;
+  final dur = (check['czas_samogloski_s'] as num?)?.toDouble() ?? 0.0;
+  final vowelConf = (check['pewnosc_przypisania'] as num?)?.toDouble() ?? 0.0;
+  final clip = (check['przesterowanie_frakcja'] as num?)?.toDouble() ?? 0.0;
+
+  final snrScore = ((snr - 10.0) / 15.0).clamp(0.0, 1.0);
+  final durScore = (dur / 3.0).clamp(0.0, 1.0);
+  final vowelScore = vowelConf.clamp(0.0, 1.0);
+  final clipScore = clip <= 0.001 ? 1.0 : 0.0;
+
+  return (snrScore + durScore + vowelScore + clipScore) / 4.0;
+}

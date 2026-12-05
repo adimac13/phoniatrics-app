@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:phoniatrics_app/app/settings/settings_scope.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/helpers.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameter.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameters.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_result.dart';
@@ -11,6 +14,80 @@ class PraatModel extends VoiceClassifier {
   final Map<String, dynamic>? Function()? getRecordingCheck;
 
   PraatModel({required this.context, this.getRecordingCheck});
+
+  static Future<({
+    Map<String, dynamic> check,
+    List<String> reasonsPL,
+    List<String> reasonsENG,
+  })?> checkRecording(String? path) async {
+    final stopwatch = Stopwatch()..start();
+    if (path == null || path.isEmpty) return null;
+    try {
+      // Wait briefly if the WAV file is still being finalized right after stop().
+      final file = File(path);
+      for (int i = 0; i < 6; i++) {
+        if (await file.exists() && await file.length() > 44) break;
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      }
+
+      final check = await GlosFfi.sprawdzNagranie(path);
+      final totalDurationS = (check['czas_s'] as num?)?.toDouble() ?? 0.0;
+      final fsHz = (check['fs_hz'] as num?)?.toDouble() ?? 0.0;
+      final vowelDurationS =
+          (check['czas_samogloski_s'] as num?)?.toDouble() ?? 0.0;
+      final tooShort = check['za_krotkie'] == true || vowelDurationS < 3.0;
+      final confidenceOk = check['pewnosc_ok'] == true;
+      final snrDb = (check['snr_db'] as num?)?.toDouble();
+      final clipFraction =
+          (check['przesterowanie_frakcja'] as num?)?.toDouble() ?? 0.0;
+      final clipped = clipFraction > 0.001;
+
+      debugPrint(
+        '[PraatModel] sprawdzNagranie: '
+        'fs_hz=$fsHz, czas_s=$totalDurationS, '
+        'czas_samogloski_s=$vowelDurationS (za_krotkie=$tooShort), '
+        'pewnosc_ok=$confidenceOk, snr_db=$snrDb, clipped=$clipped ($clipFraction), '
+        'wariant=${check['wariant']}, ostrzezenia=${check['ostrzezenia']}',
+      );
+
+      final reasonsPL = <String>[];
+      final reasonsENG = <String>[];
+      if (check.containsKey('blad')) {
+        reasonsPL.add('Nie udało się odczytać nagrania.');
+        reasonsENG.add('Could not read the recording.');
+      } else if (vowelDurationS <= 0.0) {
+        reasonsPL.add('Nie wykryto podtrzymanej fonacji głosu.');
+        reasonsENG.add('No sustained voice phonation was detected.');
+      } else {
+        if (tooShort) {
+          reasonsPL.add(
+            'Samogłoska trwa zbyt krótko (${vowelDurationS.toStringAsFixed(1)} s — wymagane min. 3 s).',
+          );
+          reasonsENG.add(
+            'The vowel is too short (${vowelDurationS.toStringAsFixed(1)} s — at least 3 s required).',
+          );
+        }
+        if (!confidenceOk) {
+          reasonsPL.add('Nie udało się pewnie rozpoznać samogłoski.');
+          reasonsENG.add('Could not reliably recognize the vowel.');
+        }
+        if (clipped) {
+          reasonsPL.add('Nagranie jest przesterowane (zbyt głośne).');
+          reasonsENG.add('The recording is clipped (too loud).');
+        }
+      }
+
+      return (check: check, reasonsPL: reasonsPL, reasonsENG: reasonsENG);
+    } catch (e) {
+      debugPrint('[PraatModel] sprawdzNagranie unavailable: $e');
+      return null;
+    } finally {
+      stopwatch.stop();
+      debugPrint(
+        '[PraatModel] checkRecording took ${stopwatch.elapsedMilliseconds} ms',
+      );
+    }
+  }
 
   bool? _detectIsHealthy(Map<VoiceAcousticParameter, double> acousticParameters) {
     int inNorm = 0;
@@ -66,21 +143,7 @@ class PraatModel extends VoiceClassifier {
     if (paramCount == 0) return null;
     final paramConfidence = paramSum / paramCount;
 
-    final check = getRecordingCheck?.call();
-    double audioQuality = 0.5;
-    if (check != null) {
-      final snr = (check['snr_db'] as num?)?.toDouble() ?? 0.0;
-      final dur = (check['czas_samogloski_s'] as num?)?.toDouble() ?? 0.0;
-      final vowelConf = (check['pewnosc_przypisania'] as num?)?.toDouble() ?? 0.0;
-      final clip = (check['przesterowanie_frakcja'] as num?)?.toDouble() ?? 0.0;
-
-      final snrScore = ((snr - 10.0) / 15.0).clamp(0.0, 1.0);
-      final durScore = (dur / 3.0).clamp(0.0, 1.0);
-      final vowelScore = vowelConf.clamp(0.0, 1.0);
-      final clipScore = clip <= 0.001 ? 1.0 : 0.0;
-
-      audioQuality = (snrScore + durScore + vowelScore + clipScore) / 4.0;
-    }
+    final audioQuality = calculateAudioQuality(getRecordingCheck?.call());
 
     return (0.75 * paramConfidence + 0.25 * audioQuality).clamp(0.0, 1.0);
   }

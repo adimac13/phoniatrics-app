@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:audio_waveforms/audio_waveforms.dart';
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/advanced/cnn_model.dart';
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/basic/praat_model.dart';
@@ -14,7 +13,6 @@ import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_classifier.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/widgets/voice_analysis_report.dart';
 import 'package:phoniatrics_app/features/voice_test/instructions/voice_instructions_view.dart';
-import 'package:phoniatrics_app/glos_ffi.dart';
 
 class VoiceAnalysisView extends StatefulWidget {
   final String? recordingPath;
@@ -38,85 +36,23 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
   Future<Map<String, dynamic>?>? _recordingCheckFuture;
 
   Future<Map<String, dynamic>?> _checkRecording() async {
-    final stopwatch = Stopwatch()..start();
-    final path = widget.recordingPath;
-    if (path == null || path.isEmpty) return null;
-    try {
-      // Wait briefly if the WAV file is still being finalized right after stop().
-      final file = File(path);
-      for (int i = 0; i < 6; i++) {
-        if (await file.exists() && await file.length() > 44) break;
-        await Future<void>.delayed(const Duration(milliseconds: 50));
-      }
+    final result = await PraatModel.checkRecording(widget.recordingPath);
+    if (result == null) return null;
 
-      final check = await GlosFfi.sprawdzNagranie(path);
-      final totalDurationS = (check['czas_s'] as num?)?.toDouble() ?? 0.0;
-      final fsHz = (check['fs_hz'] as num?)?.toDouble() ?? 0.0;
-      final vowelDurationS = (check['czas_samogloski_s'] as num?)?.toDouble() ?? 0.0;
-      final tooShort = check['za_krotkie'] == true || vowelDurationS < 3.0;
-      final confidenceOk = check['pewnosc_ok'] == true;
-      final snrDb = (check['snr_db'] as num?)?.toDouble();
-      final clipFraction = (check['przesterowanie_frakcja'] as num?)?.toDouble() ?? 0.0;
-      final clipped = clipFraction > 0.001;
+    if (mounted) {
+      setState(() {
+        recordingCheckResult = result.check;
+      });
 
-      debugPrint(
-        '[VoiceAnalysisView] sprawdzNagranie: '
-        'fs_hz=$fsHz, czas_s=$totalDurationS, '
-        'czas_samogloski_s=$vowelDurationS (za_krotkie=$tooShort), '
-        'pewnosc_ok=$confidenceOk, snr_db=$snrDb, clipped=$clipped ($clipFraction), '
-        'wariant=${check['wariant']}, ostrzezenia=${check['ostrzezenia']}',
-      );
-
-      if (mounted) {
+      if (result.reasonsPL.isNotEmpty) {
+        _showInvalidRecordingDialog(result.reasonsPL, result.reasonsENG);
+      } else {
         setState(() {
-          recordingCheckResult = check;
+          isRecordingValid = true;
         });
-
-        final reasonsPL = <String>[];
-        final reasonsENG = <String>[];
-        if (check.containsKey('blad')) {
-          reasonsPL.add('Nie udało się odczytać nagrania.');
-          reasonsENG.add('Could not read the recording.');
-        } else if (vowelDurationS <= 0.0) {
-          reasonsPL.add('Nie wykryto podtrzymanej fonacji głosu.');
-          reasonsENG.add('No sustained voice phonation was detected.');
-        } else {
-          if (tooShort) {
-            reasonsPL.add(
-              'Samogłoska trwa zbyt krótko (${vowelDurationS.toStringAsFixed(1)} s — wymagane min. 3 s).',
-            );
-            reasonsENG.add(
-              'The vowel is too short (${vowelDurationS.toStringAsFixed(1)} s — at least 3 s required).',
-            );
-          }
-          if (!confidenceOk) {
-            reasonsPL.add('Nie udało się pewnie rozpoznać samogłoski.');
-            reasonsENG.add('Could not reliably recognize the vowel.');
-          }
-          if (clipped) {
-            reasonsPL.add('Nagranie jest przesterowane (zbyt głośne).');
-            reasonsENG.add('The recording is clipped (too loud).');
-          }
-        }
-
-        if (reasonsPL.isNotEmpty) {
-          _showInvalidRecordingDialog(reasonsPL, reasonsENG);
-        } else {
-          setState(() {
-            isRecordingValid = true;
-          });
-        }
       }
-      return check;
-    } catch (e) {
-      debugPrint('[VoiceAnalysisView] sprawdzNagranie unavailable: $e');
-      return null;
-    } finally {
-      stopwatch.stop();
-      debugPrint(
-        '[VoiceAnalysisView] _checkRecording took ${stopwatch.elapsedMilliseconds} ms',
-      );
     }
+    return result.check;
   }
 
   Future<void> _showInvalidRecordingDialog(
@@ -212,7 +148,9 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
   }
 
   Future<void> _initClassifier() async {
-    advancedClassifier = CNNModel();
+    advancedClassifier = CNNModel(
+      getRecordingCheck: () => recordingCheckResult,
+    );
     await advancedClassifier.loadClassifier();
     if (mounted) {
       basicClassifier = PraatModel(
@@ -473,9 +411,25 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
       VoiceAnalysisResult basic,
       VoiceAnalysisResult advanced,
     ) {
+      final bool? combinedIsHealthy =
+          (basic.isHealthy != null && basic.isHealthy == advanced.isHealthy)
+              ? basic.isHealthy
+              : null;
+
+      double? combinedConfidence;
+      if (combinedIsHealthy != null) {
+        if (basic.confidence != null && advanced.confidence != null) {
+          combinedConfidence =
+              (0.7 * basic.confidence! + 0.3 * advanced.confidence!)
+                  .clamp(0.0, 1.0);
+        } else {
+          combinedConfidence = basic.confidence ?? advanced.confidence;
+        }
+      }
+
       return VoiceAnalysisResult(
-        isHealthy: advanced.isHealthy,
-        confidence: advanced.confidence,
+        isHealthy: combinedIsHealthy,
+        confidence: combinedConfidence,
         subjectiveScore: basic.subjectiveScore,
         acousticParameters: basic.acousticParameters,
       );
@@ -489,12 +443,6 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     }
 
     await _recordingCheckFuture;
-
-    // TODO: remove temporary test asset
-    // final testAssetData = await rootBundle.load('assets/wav_files_test/2281-a_n_16k.wav');
-    // final testWavFile = File('${Directory.systemTemp.path}/1234-a_n_16k.wav');
-    // await testWavFile.writeAsBytes(testAssetData.buffer.asUint8List(), flush: true);
-    // final testPath = testWavFile.path;
 
     final VoiceAnalysisResult? basicResult = await basicClassifier.run(
       widget.recordingPath!,
