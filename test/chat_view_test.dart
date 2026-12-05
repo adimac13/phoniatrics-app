@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:phoniatrics_app/app/settings/settings_controller.dart';
 import 'package:phoniatrics_app/app/settings/settings_scope.dart';
@@ -9,15 +8,6 @@ void main() {
   testWidgets('tapping a chat hint sends it and shows the HTTP error', (
     tester,
   ) async {
-    final messenger = tester.binding.defaultBinaryMessenger;
-    messenger.setMockMessageHandler('flutter/assets', (message) async {
-      if (const StringCodec().decodeMessage(message) == '.env') {
-        return const StringCodec().encodeMessage(
-          'ngrokURL=https://chat.invalid',
-        );
-      }
-      return messenger.delegate.send('flutter/assets', message);
-    });
     await tester.pumpWidget(
       SettingsScope(
         settingsController: SettingsController(),

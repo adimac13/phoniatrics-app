@@ -27,8 +27,9 @@ android {
         externalNativeBuild {
             cmake {
                 arguments += listOf("-DANDROID_STL=c++_shared")
-                cFlags += listOf("-O2")
-                cppFlags += listOf("-O2")
+                cFlags += listOf("-O2", "-g0")
+                cppFlags += listOf("-O2", "-g0")
+                targets += listOf("glos")
             }
         }
     }
@@ -45,6 +46,9 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            ndk {
+                abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+            }
         }
     }
 }

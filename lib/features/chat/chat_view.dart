@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:phoniatrics_app/features/chat/chat_client.dart';
 import 'package:phoniatrics_app/shared/widgets/app_background.dart';
 import 'package:phoniatrics_app/shared/widgets/app_bar_phoniatrics.dart';
@@ -30,7 +29,7 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin {
   static const String _cloudflareURL =
       'https://phoniatrics-chat.s197932.workers.dev';
 
-  ChatClient chatClient = ChatClient(baseURL: _cloudflareURL);
+  final ChatClient chatClient = ChatClient(baseURL: _cloudflareURL);
 
   @override
   void initState() {
@@ -77,18 +76,6 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin {
         }
       });
     }
-
-    String? fallbackURL;
-    try {
-      await dotenv.load();
-      fallbackURL = dotenv.env['ngrokURL'];
-    } catch (_) {
-      fallbackURL = null;
-    }
-    chatClient = ChatClient(
-      baseURL: _cloudflareURL,
-      fallbackURL: fallbackURL,
-    );
   }
 
   void _sendMessage() {

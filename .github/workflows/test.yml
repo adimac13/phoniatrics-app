@@ -12,9 +12,6 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
 
-      - name: Prepare app configuration for size analysis
-        run: Copy-Item .env.example .env
-
       - name: Prepare placeholder images for size analysis
         run: |
           $ErrorActionPreference = "Stop"

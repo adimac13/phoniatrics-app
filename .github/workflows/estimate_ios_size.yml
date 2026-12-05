@@ -21,10 +21,7 @@ jobs:
         with:
           channel: 'stable'
           cache: true
-      
-      - name: Prepare app configuration for size analysis
-        run: cp .env.example .env
-      
+
       - name: Prepare placeholder images for size analysis
         shell: bash
         run: |

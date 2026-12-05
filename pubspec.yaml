@@ -41,7 +41,6 @@ dependencies:
   timezone: ^0.11.1
   flutter_timezone: ^5.1.0
   http: ^1.6.0
-  flutter_dotenv: ^6.0.1
   color_type_converter: ^1.0.5
   flutter_onnxruntime: ^1.9.1
   pdf: ^3.13.1
@@ -85,7 +84,6 @@ flutter:
   #   - images/a_dot_ham.jpeg
   assets:
     - assets/videos/
-    - .env
     - assets/ai_models/
 
   fonts:
