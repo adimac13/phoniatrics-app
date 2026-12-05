@@ -141,7 +141,6 @@ class ExerciseProgress extends ChangeNotifier {
     };
   }
 
-  //TODO there must be better naming for this and resetStatistics
   void forceResetStatistics() {
     DateTime now = DateTime.now();
     lastResetDate_weekSummary = now;

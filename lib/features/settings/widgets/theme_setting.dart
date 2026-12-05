@@ -4,7 +4,6 @@ import 'package:phoniatrics_app/features/settings/widgets/color_menu.dart';
 
 class ThemeSetting extends StatelessWidget {
   const ThemeSetting({super.key});
-  //TODO more toned colors (beige, pastel)
   @override
   Widget build(BuildContext context) {
     return Container(
