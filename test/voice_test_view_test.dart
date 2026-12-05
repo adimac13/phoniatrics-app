@@ -30,10 +30,6 @@ void main() {
       const MethodChannel('plugins.flutter.io/path_provider'),
       (_) async => null,
     );
-    messenger.setMockMethodCallHandler(
-      const MethodChannel('simform_audio_waveforms_plugin/methods'),
-      (call) async => call.method == 'getDuration' ? 1000 : true,
-    );
 
     GlosFfi.sprawdzNagranieTestOverride = (_, _) async => {
       'fs_hz': 16000.0,

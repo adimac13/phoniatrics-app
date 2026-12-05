@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:audio_waveforms/audio_waveforms.dart';
+import 'package:video_player/video_player.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/advanced/cnn_model.dart';
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/basic/praat_model.dart';
@@ -23,7 +23,7 @@ class VoiceAnalysisView extends StatefulWidget {
 }
 
 class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
-  final PlayerController playerController = PlayerController();
+  VideoPlayerController? playerController;
   bool areClassifiersReady = false,
       isAnalyzing = false,
       isSpectrogramReady = false,
@@ -124,15 +124,21 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
   }
 
   Future<void> _initPlayer() async {
-    await playerController.preparePlayer(
-      path: widget.recordingPath!,
-      shouldExtractWaveform: false,
-    );
-    await playerController.setFinishMode(finishMode: FinishMode.pause);
-    if (mounted) {
+    final path = widget.recordingPath;
+    if (path == null || path.isEmpty) return;
+    try {
+      final controller = VideoPlayerController.file(File(path));
+      await controller.initialize();
+      if (!mounted) {
+        await controller.dispose();
+        return;
+      }
+      playerController = controller;
       setState(() {
         isPlayerReady = true;
       });
+    } catch (e) {
+      debugPrint('[VoiceAnalysisView] Player unavailable: $e');
     }
   }
 
@@ -177,7 +183,7 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
 
   @override
   void dispose() {
-    playerController.dispose();
+    playerController?.dispose();
     advancedClassifier.dispose();
     basicClassifier.dispose();
     deleteRecording();
@@ -252,8 +258,11 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
                           ),
                         ),
                         onPressed: () async {
-                          if (mounted && isPlayerReady) {
-                            await playerController.startPlayer();
+                          if (mounted &&
+                              isPlayerReady &&
+                              playerController != null) {
+                            await playerController!.seekTo(Duration.zero);
+                            await playerController!.play();
                           }
                         },
                         child: Row(

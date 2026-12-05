@@ -1,11 +1,12 @@
 import 'dart:async';
-import 'package:phoniatrics_app/features/voice_test/voice_capture_config.dart';
-import 'package:audio_waveforms/audio_waveforms.dart';
+
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_view.dart';
+import 'package:phoniatrics_app/features/voice_test/voice_capture_config.dart';
 import 'package:phoniatrics_app/shared/widgets/app_background.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
-import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_view.dart';
 
 class VoiceRecordingView extends StatefulWidget {
   const VoiceRecordingView({super.key});
@@ -16,14 +17,16 @@ class VoiceRecordingView extends StatefulWidget {
 
 class _VoiceRecordingViewState extends State<VoiceRecordingView>
     with SingleTickerProviderStateMixin {
-  late final RecorderController recorderController;
+  late final AudioRecorder audioRecorder;
   late final AnimationController progressController;
+  final List<double> _amplitudes = [];
+  StreamSubscription<Amplitude>? _amplitudeSub;
   bool isRecording = false;
 
   @override
   void initState() {
     super.initState();
-    recorderController = RecorderController();
+    audioRecorder = AudioRecorder();
     progressController =
         AnimationController(
           vsync: this,
@@ -38,12 +41,17 @@ class _VoiceRecordingViewState extends State<VoiceRecordingView>
   }
 
   Future<void> _startRecording() async {
-    final hasPermission = await recorderController.checkPermission();
+    final hasPermission = await audioRecorder.hasPermission();
     if (!hasPermission) {
       if (mounted) {
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: AppText.heading1(textPL: "Wymagany jest dostęp do mikrofonu", textENG: "Microphone access is required")),
+          SnackBar(
+            content: AppText.heading1(
+              textPL: "Wymagany jest dostęp do mikrofonu",
+              textENG: "Microphone access is required",
+            ),
+          ),
         );
       }
       return;
@@ -52,19 +60,35 @@ class _VoiceRecordingViewState extends State<VoiceRecordingView>
     final dir = await getApplicationDocumentsDirectory();
     final path = '${dir.path}/voice_recording.wav';
 
+    _amplitudeSub = audioRecorder
+        .onAmplitudeChanged(const Duration(milliseconds: 50))
+        .listen((amp) {
+          if (!mounted) return;
+          final normalized = ((amp.current + 60.0) / 60.0).clamp(0.05, 1.0);
+          setState(() {
+            _amplitudes.add(normalized);
+            if (_amplitudes.length > 60) {
+              _amplitudes.removeAt(0);
+            }
+          });
+        });
+
     progressController.forward();
 
-    await recorderController.record(
-      path: path,
-      recorderSettings: const RecorderSettings(
+    await audioRecorder.start(
+      const RecordConfig(
+        encoder: AudioEncoder.wav,
         sampleRate: 16000,
-        androidEncoderSettings: AndroidEncoderSettings(
-          androidEncoder: AndroidEncoder.wav,
+        numChannels: 1,
+        autoGain: false,
+        echoCancel: false,
+        noiseSuppress: false,
+        androidConfig: AndroidRecordConfig(
+          audioSource: AndroidAudioSource.unprocessed,
         ),
-        iosEncoderSettings: IosEncoderSetting(
-          iosEncoder: IosEncoder.kAudioFormatLinearPCM,
-        ),
+        iosConfig: IosRecordConfig()
       ),
+      path: path,
     );
 
     if (mounted) {
@@ -77,7 +101,10 @@ class _VoiceRecordingViewState extends State<VoiceRecordingView>
   Future<void> _stopRecording() async {
     if (!isRecording) return;
 
-    final path = await recorderController.stop(false);
+    await _amplitudeSub?.cancel();
+    _amplitudeSub = null;
+
+    final path = await audioRecorder.stop();
     progressController.stop();
     if (!mounted) return;
 
@@ -97,7 +124,8 @@ class _VoiceRecordingViewState extends State<VoiceRecordingView>
 
   @override
   void dispose() {
-    recorderController.dispose();
+    _amplitudeSub?.cancel();
+    audioRecorder.dispose();
     progressController.dispose();
     super.dispose();
   }
@@ -141,26 +169,25 @@ class _VoiceRecordingViewState extends State<VoiceRecordingView>
                     ),
                   ),
                   const SizedBox(height: 24),
-                  AudioWaveforms(
-                    enableGesture: true,
-                    size: Size(MediaQuery.of(context).size.width * 0.8, 120),
-                    recorderController: recorderController,
-                    waveStyle: WaveStyle(
-                      waveColor: Theme.of(context).primaryColor,
-                      extendWaveform: true,
-                      showMiddleLine: false,
-                    ),
+                  Container(
+                    width: MediaQuery.of(context).size.width * 0.8,
+                    height: 120,
+                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                    margin: const EdgeInsets.symmetric(horizontal: 15),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(12),
                       color: Colors.white.withAlpha(50),
                     ),
-                    padding: const EdgeInsets.only(left: 18),
-                    margin: const EdgeInsets.symmetric(horizontal: 15),
+                    child: CustomPaint(
+                      painter: _LiveWaveformPainter(
+                        amplitudes: _amplitudes,
+                        color: Theme.of(context).primaryColor,
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 30),
                   ElevatedButton(
                     onPressed: _stopRecording,
-
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Theme.of(context).primaryColor
                           .withAlpha(130),
@@ -169,7 +196,6 @@ class _VoiceRecordingViewState extends State<VoiceRecordingView>
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       child: AppText.title(
@@ -187,4 +213,38 @@ class _VoiceRecordingViewState extends State<VoiceRecordingView>
       },
     );
   }
+}
+
+class _LiveWaveformPainter extends CustomPainter {
+  final List<double> amplitudes;
+  final Color color;
+
+  _LiveWaveformPainter({required this.amplitudes, required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (amplitudes.isEmpty) return;
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 3.0
+      ..strokeCap = StrokeCap.round;
+
+    const int maxBars = 60;
+    final step = size.width / maxBars;
+    final centerY = size.height / 2;
+    final startX = size.width - amplitudes.length * step;
+
+    for (int i = 0; i < amplitudes.length; i++) {
+      final halfHeight = (size.height * 0.45) * amplitudes[i];
+      final x = startX + i * step;
+      canvas.drawLine(
+        Offset(x, centerY - halfHeight),
+        Offset(x, centerY + halfHeight),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _LiveWaveformPainter oldDelegate) => true;
 }
