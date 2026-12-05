@@ -20,7 +20,6 @@ const articulationExercises = [
         '4. Remove the cork after several dozen seconds of work.\n\n'
         '5. Read the text again — feel the incredible lightness of your pronunciation.',
     time: '1 min',
-    video: 'assets/videos/artykulacja_1.mp4',
   ),
   Exercise(
     id: 201,
@@ -41,7 +40,6 @@ const articulationExercises = [
         '4. Lick your lips around in a circular motion, slowly and thoroughly.\n\n'
         '5. Push against your left and right cheek alternately from the inside with your tongue.',
     time: '45 sec',
-    video: 'assets/videos/artykulacja_2.mp4',
   ),
   Exercise(
     id: 202,
@@ -62,7 +60,6 @@ const articulationExercises = [
         '4. On "U", purse your lips into a tight, forward-pointing pout.\n\n'
         '5. Add sound and repeat, ensuring clear changes in your mouth shape.',
     time: '1 min',
-    video: 'assets/videos/artykulacja_3.mp4',
   ),
   Exercise(
     id: 203,
@@ -83,7 +80,6 @@ const articulationExercises = [
         '4. Change the tempo from slow to very fast.\n\n'
         '5. Finish by pronouncing difficult clusters, e.g.: ptka, bdga, czta.',
     time: '45 sec',
-    video: 'assets/videos/artykulacja_4.mp4',
   ),
   Exercise(
     id: 204,
@@ -104,6 +100,5 @@ const articulationExercises = [
         '4. Read sentences directing your voice into the mask of the face.\n\n'
         '5. Goal: effortless audibility up to 10 meters.',
     time: '1,5 min',
-    video: '',
   ),
 ];

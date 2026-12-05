@@ -20,7 +20,6 @@ const vocalExercises = [
         '4. Slowly modulate the pitch up and down.\n\n'
         '5. If you feel tension in your throat, lower the volume and relax your jaw.',
     time: '1 min',
-    video: 'assets/videos/mowa_1.mp4',
   ),
   Exercise(
     id: 101,
@@ -41,7 +40,6 @@ const vocalExercises = [
         '4. Slide smoothly through different pitches.\n\n'
         '5. If your lips stop vibrating, gently rest your fingers on your cheeks.',
     time: '1 min',
-    video: 'assets/videos/mowa_2.mp4',
   ),
   // Exercise(
   //   id: 102,
@@ -62,7 +60,6 @@ const vocalExercises = [
   //       '4. Experiment with pitch and volume while maintaining the chewing motion.\n\n'
   //       '5. Notice how freely and naturally your voice emerges.',
   //   time: '45 sec',
-  //   video: 'assets/videos/mowa_3.mp4',
   // ), Commented out as it was doubled in relaxation exercises
   Exercise(
     id: 103,
@@ -83,7 +80,6 @@ const vocalExercises = [
         '4. Allow the sound to naturally fade out at the very bottom.\n\n'
         '5. Do not control the timbre or volume — maximum relaxation is what counts.',
     time: '1 min',
-    video: 'assets/videos/mowa_4.mp4',
   ),
   Exercise(
     id: 104,
@@ -104,7 +100,6 @@ const vocalExercises = [
         '4. Glide back down just as smoothly.\n\n'
         '5. Do not strain — stop before feeling any pain or discomfort.',
     time: '1 min',
-    video: '',
   ),
   Exercise(
     id: 105,
@@ -125,6 +120,5 @@ const vocalExercises = [
         '4. Gradually widen the pitch range.\n\n'
         '5. 10 repetitions — an ideal warm-up.',
     time: '1 min',
-    video: '',
   ),
 ];

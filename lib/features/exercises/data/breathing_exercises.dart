@@ -20,7 +20,6 @@ const breathingExercises = [
         '4. Exhale slowly through your mouth; your stomach should fall naturally.\n\n'
         '5. Your chest should remain completely still the entire time.',
     time: '1 min',
-    video: 'assets/videos/breath_1.mp4',
   ),
   Exercise(
     id: 2,
@@ -41,7 +40,6 @@ const breathingExercises = [
         '4. Make sure the sound doesn\'t weaken or tremble at the end of the exhale.\n\n'
         '5. Repeat, trying to extend the hissing time with each attempt.',
     time: '1,5 min',
-    video: 'assets/videos/breath_2.mp4',
   ),
   Exercise(
     id: 3,
@@ -62,7 +60,6 @@ const breathingExercises = [
         '4. Gradually increase the tempo: fff — fff — fff — fff.\n\n'
         '5. Remember to keep your neck loose — only the abdominal press should be working.',
     time: '45 sec',
-    video: 'assets/videos/breath_3.mp4',
   ),
   Exercise(
     id: 4,
@@ -83,7 +80,6 @@ const breathingExercises = [
         '4. Do not take in extra air or tighten your throat at the end.\n\n'
         '5. Rest and try to improve your score on the next attempt.',
     time: '1 min',
-    video: 'assets/videos/breath_4.mp4',
   ),
   Exercise(
     id: 5,
@@ -104,6 +100,5 @@ const breathingExercises = [
         '4. Continue with i-o-u.\n\n'
         '5. Maintain a constant volume throughout.',
     time: '1 min',
-    video: '',
   ),
 ];

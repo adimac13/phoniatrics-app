@@ -27,11 +27,11 @@ class _ExerciseDetailViewState extends State<ExerciseDetailView> {
   @override
   void initState() {
     super.initState();
-    if (widget.exercise.video.isNotEmpty) initController();
+    if ("assets/videos/${widget.exercise.id}.mp4".isNotEmpty) initController();
   }
 
   void initController() {
-    _controller = VideoPlayerController.asset(widget.exercise.video)
+    _controller = VideoPlayerController.asset("assets/videos/${widget.exercise.id}.mp4")
       ..initialize().then((_) {
         setState(() {});
       });

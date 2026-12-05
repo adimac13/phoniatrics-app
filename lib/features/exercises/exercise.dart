@@ -7,7 +7,6 @@ class Exercise {
   final String instructionPL;
   final String instructionENG;
   final String time;
-  final String video;
 
   const Exercise({
     required this.id,
@@ -18,7 +17,6 @@ class Exercise {
     required this.instructionPL,
     required this.instructionENG,
     required this.time,
-    required this.video,
   });
 
   String instruction(bool isPolish) =>

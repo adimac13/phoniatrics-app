@@ -20,7 +20,6 @@ const relaxationExercises = [
         '4. Feel how the space at the back of your throat widens.\n\n'
         '5. Repeat several times until the yawn becomes completely genuine.',
     time: '1 min',
-    video: 'assets/videos/relaks_1.mp4',
   ),
   Exercise(
     id: 301,
@@ -41,7 +40,6 @@ const relaxationExercises = [
         '4. Perform slow head half-rolls from the left to the right shoulder.\n\n'
         '5. Take a breath in, and on the exhale, drop your head loosely onto your chest.',
     time: '1,5 min',
-    video: 'assets/videos/relaks_2.mp4',
   ),
   Exercise(
     id: 302,
@@ -62,7 +60,6 @@ const relaxationExercises = [
         '4. Move your jaw very gently from side to side, looking for looseness.\n\n'
         '5. Maintain this position and let out a quiet, soothing "aaaa".',
     time: '45 sec',
-    video: 'assets/videos/relaks_3.mp4',
   ),
   Exercise(
     id: 303,
@@ -83,7 +80,6 @@ const relaxationExercises = [
         '4. Breathe deeply into your back, feeling your ribs expand.\n\n'
         '5. Very slowly roll back up to a standing position, vertebra by vertebra (head comes up last).',
     time: '1,5 min',
-    video: 'assets/videos/relaks_4.mp4',
   ),
   Exercise(
     id: 304,
@@ -104,6 +100,5 @@ const relaxationExercises = [
         '4. Say "yum-yum-yum" with exaggerated movements.\n\n'
         '5. Repeat in sentences to reinforce ease and freedom.',
     time: '1 min',
-    video: '',
   ),
 ];
