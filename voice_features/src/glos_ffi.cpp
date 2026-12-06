@@ -1,6 +1,6 @@
 // C API for dart:ffi and other FFI consumers. Returned strings are JSON and must be released
-// with glos_zwolnij(). Options: "key=value;..." (odszumianie, hp, snr_odszumiania,
-// tylko_segmentacja, jedna_samogloska). Calls are serialised because Praat is not thread-safe.
+// with glos_zwolnij(). Options: "key=value;..." (tylko_segmentacja).
+// Calls are serialised because Praat is not thread-safe.
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
@@ -35,11 +35,7 @@ Opcje parse_options(const char* c) {
         const size_t eq = kv.find('=');
         if (eq != std::string::npos) {
             const std::string k = kv.substr(0, eq), v = kv.substr(eq + 1);
-            if (k == "odszumianie") op.odszumianie = v != "0";
-            else if (k == "hp") op.hp_fc = std::atof(v.c_str());
-            else if (k == "snr_odszumiania") op.snr_odszumiania = std::atof(v.c_str());
-            else if (k == "tylko_segmentacja") op.tylko_segmentacja = (v == "1" || v == "true");
-            else if (k == "jedna_samogloska") op.jedna_samogloska = (v == "1" || v == "true");
+            if (k == "tylko_segmentacja") op.tylko_segmentacja = (v == "1" || v == "true");
         }
         p = e + 1;
     }

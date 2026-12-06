@@ -62,7 +62,6 @@ static std::vector<Biquad> butter(int order, double fc, double fs, int type) {
 }
 
 std::vector<Biquad> butter_highpass(int order, double fc, double fs) { return butter(order, fc, fs, 1); }
-Biquad notch(double f0, double q, double fs) { return rbj(f0, q, fs, 2); }
 
 static void run_sos(const std::vector<Biquad>& sos, Vec& x) {
     for (const auto& b : sos) {
@@ -95,97 +94,6 @@ void remove_dc(Vec& x) {
     if (x.empty()) return;
     const double m = mean(x);
     for (auto& v : x) v -= m;
-}
-
-static Vec noise_psd(const Vec& x, double fs, const std::vector<bool>& noise, double hop_s, int nfft,
-                     int& n_frames) {
-    const int hop = nfft / 4;
-    Vec w(nfft), psd(nfft / 2 + 1, 0.0);
-    for (int i = 0; i < nfft; ++i) w[i] = 0.5 - 0.5 * std::cos(2 * PI * i / nfft);
-    n_frames = 0;
-    std::vector<std::complex<double>> buf(nfft);
-    for (size_t s = 0; s + nfft <= x.size(); s += hop) {
-        const double tc = (s + nfft / 2.0) / fs;
-        const size_t a = size_t(std::max(0.0, (tc - 0.5 * nfft / fs) / hop_s));
-        const size_t b = std::min(noise.size(), size_t((tc + 0.5 * nfft / fs) / hop_s) + 1);
-        if (a >= b) continue;
-        bool all = true;
-        for (size_t k = a; k < b; ++k) all = all && noise[k];
-        if (!all) continue;
-        for (int i = 0; i < nfft; ++i) buf[i] = x[s + i] * w[i];
-        fft(buf);
-        for (int i = 0; i <= nfft / 2; ++i) psd[i] += std::norm(buf[i]);
-        ++n_frames;
-    }
-    if (n_frames)
-        for (auto& v : psd) v /= n_frames;
-    return psd;
-}
-
-double detect_hum(const Vec& x, double fs, const std::vector<bool>& noise_frames, double hop_s) {
-    const int nfft = next_pow2(int(0.5 * fs));
-    int nf = 0;
-    Vec psd = noise_psd(x, fs, noise_frames, hop_s, nfft, nf);
-    if (nf < 2) return 0.0;
-    const double df = fs / nfft;
-    auto level = [&](double f) {
-        const int i = int(std::round(f / df));
-        double m = 0;
-        for (int k = std::max(0, i - 1); k <= i + 1; ++k) m = std::max(m, psd[k]);
-        return 10 * std::log10(m + 1e-30);
-    };
-    auto background = [&](double f) {
-        Vec v;
-        for (double g = f - 15; g <= f + 15; g += df)
-            if (std::fabs(g - f) > 4 && g > 0) v.push_back(10 * std::log10(psd[int(std::round(g / df))] + 1e-30));
-        return median(v);
-    };
-    double best = 0, best_f = 0;
-    for (double f : {50.0, 60.0}) {
-        double prom = 0;
-        for (int h = 1; h <= 3; ++h) prom += level(h * f) - background(h * f);
-        prom /= 3;
-        if (prom > best) { best = prom; best_f = f; }
-    }
-    return best > 10.0 ? best_f : 0.0;
-}
-
-Vec remove_hum(const Vec& x, double fs, double hum_f0, double max_f) {
-    std::vector<Biquad> sos;
-    for (double f = hum_f0; f <= max_f && f < fs / 2; f += hum_f0) sos.push_back(notch(f, 30.0, fs));
-    return filtfilt(sos, x);
-}
-
-Vec spectral_subtraction(const Vec& x, double fs, const std::vector<bool>& noise_frames, double hop_s,
-                         double alpha, double floor_gain, double min_noise_s) {
-    const int nfft = next_pow2(int(0.032 * fs)), hop = nfft / 4;
-    int nf = 0;
-    Vec npsd = noise_psd(x, fs, noise_frames, hop_s, nfft, nf);
-    if (nf * hop / fs < min_noise_s) return {};
-    Vec w(nfft);
-    for (int i = 0; i < nfft; ++i) w[i] = 0.5 - 0.5 * std::cos(2 * PI * i / nfft);
-    const size_t n = x.size();
-    Vec xp(n + 2 * nfft, 0.0), y(n + 2 * nfft, 0.0), norm(n + 2 * nfft, 0.0);
-    std::copy(x.begin(), x.end(), xp.begin() + nfft);
-    std::vector<std::complex<double>> buf(nfft);
-    for (size_t s = 0; s + nfft <= xp.size(); s += hop) {
-        for (int i = 0; i < nfft; ++i) buf[i] = xp[s + i] * w[i];
-        fft(buf);
-        for (int i = 0; i < nfft; ++i) {
-            const int k = i <= nfft / 2 ? i : nfft - i;
-            const double p = std::norm(buf[i]);
-            const double g2 = p > 0 ? std::max(1.0 - alpha * npsd[k] / p, floor_gain * floor_gain) : 1.0;
-            buf[i] *= std::sqrt(g2);
-        }
-        fft(buf, true);
-        for (int i = 0; i < nfft; ++i) {
-            y[s + i] += buf[i].real() * w[i];
-            norm[s + i] += w[i] * w[i];
-        }
-    }
-    Vec out(n);
-    for (size_t i = 0; i < n; ++i) out[i] = norm[i + nfft] > 1e-9 ? y[i + nfft] / norm[i + nfft] : 0.0;
-    return out;
 }
 
 FrameTrack frame_track(const Vec& x, double fs, double hop_s, double fmin, double fmax, double voicing_thr) {

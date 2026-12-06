@@ -13,7 +13,6 @@ struct Segment {
 
 struct SegmentationResult {
     std::vector<Segment> segments;
-    std::vector<bool> noise_frames;
     double hop_s = 0.01;
     double noise_floor_db = 0, peak_db = 0;
     double snr_db = 0;

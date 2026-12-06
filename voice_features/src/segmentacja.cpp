@@ -109,11 +109,10 @@ SegmentationResult segment_vowels(const Vec& x, double fs, const SegmentationOpt
                            : std::max(res.noise_floor_db + 8.0, res.peak_db - 30.0);
 
     // Loud aperiodic frames count as phonation too, otherwise rough/breathy voices get dropped.
-    std::vector<bool> act(N), noise(N);
+    std::vector<bool> act(N);
     for (int i = 0; i < N; ++i) {
         act[i] = tr.rms_db[i] > thr &&
                  (tr.nacf[i] >= opt.voicing_thr || tr.rms_db[i] > res.noise_floor_db + opt.aperiodic_min_db);
-        noise[i] = tr.rms_db[i] > -190 && tr.rms_db[i] < res.noise_floor_db + 6.0 && tr.nacf[i] < opt.voicing_thr;
     }
     act = median_filter(act, 5);
     const int gap = int(opt.max_gap_s / tr.hop_s);
@@ -121,10 +120,6 @@ SegmentationResult segment_vowels(const Vec& x, double fs, const SegmentationOpt
     for (size_t k = 1; k < r0.size(); ++k)
         if (r0[k].first - r0[k - 1].second <= gap)
             for (int i = r0[k - 1].second; i < r0[k].first; ++i) act[i] = true;
-    for (int i = 0; i < N; ++i)
-        if (act[i])
-            for (int j = std::max(0, i - 10); j <= std::min(N - 1, i + 10); ++j) noise[j] = false;
-    res.noise_frames = noise;
 
     const auto M = dsp::mfcc(x, fs, 12, 40, 8000.0, 0.025, 0.01);
     const int min_len = int(opt.min_dur_s / tr.hop_s);
