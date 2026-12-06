@@ -7,7 +7,7 @@ import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_para
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameters.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_result.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_classifier.dart';
-import 'package:phoniatrics_app/glos_ffi.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/glos_ffi.dart';
 
 class PraatModel extends VoiceClassifier {
   final BuildContext context;
@@ -30,24 +30,24 @@ class PraatModel extends VoiceClassifier {
         await Future<void>.delayed(const Duration(milliseconds: 50));
       }
 
-      final check = await GlosFfi.sprawdzNagranie(path);
+      final check = await GlosFfi.checkRecording(path);
       final totalDurationS = (check['czas_s'] as num?)?.toDouble() ?? 0.0;
       final fsHz = (check['fs_hz'] as num?)?.toDouble() ?? 0.0;
       final vowelDurationS =
           (check['czas_samogloski_s'] as num?)?.toDouble() ?? 0.0;
       final tooShort = check['za_krotkie'] == true || vowelDurationS < 3.0;
-      final confidenceOk = check['pewnosc_ok'] == true;
+      final detectedA = check['wykryto_a'] == true;
       final snrDb = (check['snr_db'] as num?)?.toDouble();
       final clipFraction =
           (check['przesterowanie_frakcja'] as num?)?.toDouble() ?? 0.0;
       final clipped = clipFraction > 0.001;
 
       debugPrint(
-        '[PraatModel] sprawdzNagranie: '
+        '[PraatModel] checkRecording: '
         'fs_hz=$fsHz, czas_s=$totalDurationS, '
         'czas_samogloski_s=$vowelDurationS (za_krotkie=$tooShort), '
-        'pewnosc_ok=$confidenceOk, snr_db=$snrDb, clipped=$clipped ($clipFraction), '
-        'wariant=${check['wariant']}, ostrzezenia=${check['ostrzezenia']}',
+        'wykryto_a=$detectedA, snr_db=$snrDb, clipped=$clipped ($clipFraction), '
+        'ostrzezenia=${check['ostrzezenia']}',
       );
 
       final reasonsPL = <String>[];
@@ -67,9 +67,9 @@ class PraatModel extends VoiceClassifier {
             'The vowel is too short (${vowelDurationS.toStringAsFixed(1)} s — at least 3 s required).',
           );
         }
-        if (!confidenceOk) {
-          reasonsPL.add('Nie udało się pewnie rozpoznać samogłoski.');
-          reasonsENG.add('Could not reliably recognize the vowel.');
+        if (!detectedA) {
+          reasonsPL.add('Nie wykryto samogłoski /a/.');
+          reasonsENG.add('Vowel /a/ was not detected.');
         }
         if (clipped) {
           reasonsPL.add('Nagranie jest przesterowane (zbyt głośne).');
@@ -79,7 +79,7 @@ class PraatModel extends VoiceClassifier {
 
       return (check: check, reasonsPL: reasonsPL, reasonsENG: reasonsENG);
     } catch (e) {
-      debugPrint('[PraatModel] sprawdzNagranie unavailable: $e');
+      debugPrint('[PraatModel] checkRecording unavailable: $e');
       return null;
     } finally {
       stopwatch.stop();
@@ -191,7 +191,7 @@ class PraatModel extends VoiceClassifier {
   Future<VoiceAnalysisResult?> onRun(String recordingPath) async {
     final Map<VoiceAcousticParameter, double> acousticParameters = {};
     try {
-      final result = await GlosFfi.analizujPlik(recordingPath);
+      final result = await GlosFfi.analyzeFile(recordingPath);
       final extracted = GlosFfi.extractFeatures(result);
       if (extracted != null) {
         for (final entry in extracted.entries) {

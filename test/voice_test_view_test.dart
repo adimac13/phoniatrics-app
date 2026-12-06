@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:phoniatrics_app/app/settings/settings_controller.dart';
 import 'package:phoniatrics_app/app/settings/settings_scope.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_view.dart';
-import 'package:phoniatrics_app/glos_ffi.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/glos_ffi.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -18,8 +18,8 @@ void main() {
   });
 
   tearDown(() {
-    GlosFfi.sprawdzNagranieTestOverride = null;
-    GlosFfi.analizujPlikTestOverride = null;
+    GlosFfi.checkRecordingTestOverride = null;
+    GlosFfi.analyzeFileTestOverride = null;
     if (dummyWav.existsSync()) dummyWav.deleteSync();
   });
 
@@ -31,19 +31,18 @@ void main() {
       (_) async => null,
     );
 
-    GlosFfi.sprawdzNagranieTestOverride = (_, _) async => {
+    GlosFfi.checkRecordingTestOverride = (_, _) async => {
       'fs_hz': 16000.0,
       'czas_s': 5.0,
       'czas_samogloski_s': 4.0,
       'za_krotkie': false,
-      'pewnosc_ok': true,
+      'wykryto_a': true,
       'pewnosc_przypisania': 0.95,
       'snr_db': 30.0,
       'przesterowanie_frakcja': 0.0,
-      'wariant': 'gornoprzepustowy',
       'ostrzezenia': <String>[],
     };
-    GlosFfi.analizujPlikTestOverride = (_, _) async => {
+    GlosFfi.analyzeFileTestOverride = (_, _) async => {
       'samogloski': {
         'a': {
           'cechy': {

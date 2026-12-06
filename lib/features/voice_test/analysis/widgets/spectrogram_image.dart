@@ -4,7 +4,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:phoniatrics_app/glos_ffi.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/glos_ffi.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
 class SpectrogramImage extends StatelessWidget {
@@ -84,7 +84,7 @@ class SpectrogramImage extends StatelessWidget {
         return false;
       }
 
-      final pixels = await GlosFfi.spektrogram(recordingPath);
+      final pixels = await GlosFfi.spectrogram(recordingPath);
       if (pixels == null) {
         _currentSpectrogramPath = null;
         return false;

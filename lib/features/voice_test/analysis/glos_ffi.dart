@@ -42,7 +42,7 @@ class GlosFfi {
   static String _callPathFn(
     String fnName,
     String path, {
-    String options = 'jedna_samogloska=true',
+    String options = '',
   }) {
     final lib = _open();
     final fn = lib.lookupFunction<_AnalyzeNative, _AnalyzeNative>(fnName);
@@ -60,9 +60,9 @@ class GlosFfi {
     }
   }
 
-  static String sprawdzNagranieSync(
+  static String checkRecordingSync(
     String path, {
-    String options = 'jedna_samogloska=true',
+    String options = '',
   }) {
     return _callPathFn(
       'glos_sprawdz_nagranie',
@@ -72,26 +72,26 @@ class GlosFfi {
   }
 
   static Future<Map<String, dynamic>> Function(String path, String options)?
-      sprawdzNagranieTestOverride;
+      checkRecordingTestOverride;
   static Future<Map<String, dynamic>> Function(String path, String options)?
-      analizujPlikTestOverride;
+      analyzeFileTestOverride;
 
-  static Future<Map<String, dynamic>> sprawdzNagranie(
+  static Future<Map<String, dynamic>> checkRecording(
     String path, {
-    String options = 'jedna_samogloska=true',
+    String options = '',
   }) async {
-    if (sprawdzNagranieTestOverride != null) {
-      return sprawdzNagranieTestOverride!(path, options);
+    if (checkRecordingTestOverride != null) {
+      return checkRecordingTestOverride!(path, options);
     }
     final json = await Isolate.run(
-      () => sprawdzNagranieSync(path, options: options),
+      () => checkRecordingSync(path, options: options),
     );
     return jsonDecode(json) as Map<String, dynamic>;
   }
 
-  static String analizujPlikSync(
+  static String analyzeFileSync(
     String path, {
-    String options = 'jedna_samogloska=true',
+    String options = '',
   }) {
     return _callPathFn(
       'glos_analizuj_plik',
@@ -100,20 +100,20 @@ class GlosFfi {
     );
   }
 
-  static Future<Map<String, dynamic>> analizujPlik(
+  static Future<Map<String, dynamic>> analyzeFile(
     String path, {
-    String options = 'jedna_samogloska=true',
+    String options = '',
   }) async {
-    if (analizujPlikTestOverride != null) {
-      return analizujPlikTestOverride!(path, options);
+    if (analyzeFileTestOverride != null) {
+      return analyzeFileTestOverride!(path, options);
     }
     final json = await Isolate.run(
-      () => analizujPlikSync(path, options: options),
+      () => analyzeFileSync(path, options: options),
     );
     return jsonDecode(json) as Map<String, dynamic>;
   }
 
-  static SpectrogramRgba? spektrogramSync(String path) {
+  static SpectrogramRgba? spectrogramSync(String path) {
     final lib = _open();
     final fn = lib.lookupFunction<_SpectrogramNative, _SpectrogramNative>('glos_spektrogram');
     final freeBuf = lib.lookupFunction<_FreeBufNative, _FreeBuf>('glos_zwolnij_bufor');
@@ -139,8 +139,8 @@ class GlosFfi {
     }
   }
 
-  static Future<SpectrogramRgba?> spektrogram(String path) {
-    return Isolate.run(() => spektrogramSync(path));
+  static Future<SpectrogramRgba?> spectrogram(String path) {
+    return Isolate.run(() => spectrogramSync(path));
   }
 
   static Map<String, double?>? extractFeatures(Map<String, dynamic> analysisResult) {
