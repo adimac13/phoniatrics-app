@@ -96,6 +96,15 @@ class _VoicePdfReportState extends State<VoicePdfReport> {
                 isPolish ? 'Status głosu: $statusText' : 'Voice Status: $statusText',
                 style: bodyStyle,
               ),
+              if (result.isHealthy == null) ...[
+                pw.SizedBox(height: 4),
+                pw.Text(
+                  isPolish
+                      ? 'Zaleca się powtórzenie nagrania.'
+                      : 'It is recommended to repeat the recording.',
+                  style: bodyStyle,
+                ),
+              ],
               if (confidencePercent != null) ...[
                 pw.SizedBox(height: 4),
                 pw.Text(
@@ -106,7 +115,7 @@ class _VoicePdfReportState extends State<VoicePdfReport> {
               if (result.subjectiveScore != null) ...[
                 pw.SizedBox(height: 4),
                 pw.Text(
-                  isPolish ? 'Wynik subiektywnej oceny: ${result.subjectiveScore} / 100' : 'Subjective Assessment Score: ${result.subjectiveScore} / 100',
+                  isPolish ? 'Wynik oceny parametrów głosu: ${result.subjectiveScore} / 100' : 'Assessment Score of voice parameters: ${result.subjectiveScore} / 100',
                   style: bodyStyle,
                 ),
               ],
@@ -147,24 +156,139 @@ class _VoicePdfReportState extends State<VoicePdfReport> {
               ),
               pw.SizedBox(height: 10),
               if (result.acousticParameters != null)
-                ...voiceAcousticParameters
-                    .where((p) => result.acousticParameters![p] != null)
-                    .map((param) {
-                      final name = isPolish ? param.namePL : param.nameENG;
-                      final valueStr = result.acousticParameters![param]!
-                          .toStringAsFixed(2);
-                      final hasRef =
-                          param.refMin != null && param.refMax != null;
-                      final normSuffix = hasRef
-                          ? (isPolish
-                                ? ' (Norma: ${param.refMin} - ${param.refMax})'
-                                : ' (Norm: ${param.refMin} - ${param.refMax})')
-                          : '';
-                      return pw.Padding(
-                        padding: const pw.EdgeInsets.symmetric(vertical: 2.0),
-                        child: pw.Text('$name: $valueStr$normSuffix', style: bodyStyle),
-                      );
-                    }),
+                pw.Table(
+                  border: pw.TableBorder.all(
+                    color: PdfColors.grey300,
+                    width: 0.6,
+                  ),
+                  columnWidths: const {
+                    0: pw.FlexColumnWidth(2.6),
+                    1: pw.FlexColumnWidth(1.2),
+                    2: pw.FlexColumnWidth(1.5),
+                  },
+                  children: [
+                    pw.TableRow(
+                      repeat: true,
+                      decoration: const pw.BoxDecoration(
+                        color: PdfColors.grey200,
+                      ),
+                      children: [
+                        pw.Padding(
+                          padding: const pw.EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 5,
+                          ),
+                          child: pw.Text(
+                            isPolish ? 'Nazwa' : 'Name',
+                            style: pw.TextStyle(
+                              fontSize: 9.5,
+                              fontWeight: pw.FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        pw.Padding(
+                          padding: const pw.EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 5,
+                          ),
+                          child: pw.Text(
+                            isPolish ? 'Wartość' : 'Value',
+                            textAlign: pw.TextAlign.right,
+                            style: pw.TextStyle(
+                              fontSize: 9.5,
+                              fontWeight: pw.FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        pw.Padding(
+                          padding: const pw.EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 5,
+                          ),
+                          child: pw.Text(
+                            isPolish ? 'Norma' : 'Norm',
+                            textAlign: pw.TextAlign.center,
+                            style: pw.TextStyle(
+                              fontSize: 9.5,
+                              fontWeight: pw.FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    ...voiceAcousticParameters
+                        .where((p) => result.acousticParameters![p] != null)
+                        .toList()
+                        .asMap()
+                        .entries
+                        .map((entry) {
+                          final index = entry.key;
+                          final param = entry.value;
+                          final value = result.acousticParameters![param]!;
+                          final name = isPolish ? param.namePL : param.nameENG;
+                          final valueStr = value.toStringAsFixed(2);
+                          final hasRef =
+                              param.refMin != null && param.refMax != null;
+                          final normText = hasRef
+                              ? '${param.refMin} - ${param.refMax}'
+                              : '-';
+                          final inNorm =
+                              hasRef &&
+                              value >= param.refMin! &&
+                              value <= param.refMax!;
+                          final valueColor = !hasRef
+                              ? PdfColors.black
+                              : inNorm
+                              ? PdfColors.green800
+                              : PdfColors.red700;
+
+                          return pw.TableRow(
+                            decoration: pw.BoxDecoration(
+                              color: index.isOdd
+                                  ? PdfColors.grey100
+                                  : PdfColors.white,
+                            ),
+                            children: [
+                              pw.Padding(
+                                padding: const pw.EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
+                                child: pw.Text(name, style: bodyStyle),
+                              ),
+                              pw.Padding(
+                                padding: const pw.EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
+                                child: pw.Text(
+                                  valueStr,
+                                  textAlign: pw.TextAlign.right,
+                                  style: pw.TextStyle(
+                                    fontSize: 9,
+                                    fontWeight: hasRef
+                                        ? pw.FontWeight.bold
+                                        : pw.FontWeight.normal,
+                                    color: valueColor,
+                                  ),
+                                ),
+                              ),
+                              pw.Padding(
+                                padding: const pw.EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
+                                child: pw.Text(
+                                  normText,
+                                  textAlign: pw.TextAlign.center,
+                                  style: bodyStyle,
+                                ),
+                              ),
+                            ],
+                          );
+                        }),
+                  ],
+                ),
             ];
           },
         ),

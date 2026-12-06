@@ -10,7 +10,8 @@ class CNNModel extends VoiceClassifier {
   String modelPath = 'assets/ai_models/audio_cnn.onnx';
   late final OnnxRuntime ort;
   OrtSession? session;
-  static const double threshold = 0.43;
+  static const double lowThreshold = 0.3505;
+  static const double highThreshold = 0.6350;
   final Map<String, dynamic>? Function()? getRecordingCheck;
 
   CNNModel({this.getRecordingCheck});
@@ -80,17 +81,22 @@ class CNNModel extends VoiceClassifier {
     }
   }
 
-  bool isHealthy(List<Object?> args) {
-    final Float32List softmaxOutput = args[0] as Float32List;
-    return softmaxOutput[1] < threshold;
-  }
-
-  double confidence(List<Object?> args) {
+  bool? isHealthy(List<Object?> args) {
     final Float32List softmaxOutput = args[0] as Float32List;
     final p = softmaxOutput[1];
-    final normalizedDistance = isHealthy(args)
-        ? ((threshold - p) / threshold).clamp(0.0, 1.0)
-        : ((p - threshold) / (1.0 - threshold)).clamp(0.0, 1.0);
+    if (p < lowThreshold) return true;
+    if (p > highThreshold) return false;
+    return null;
+  }
+
+  double? confidence(List<Object?> args) {
+    final Float32List softmaxOutput = args[0] as Float32List;
+    final p = softmaxOutput[1];
+    final healthy = isHealthy(args);
+    if (healthy == null) return null;
+    final normalizedDistance = healthy
+        ? ((lowThreshold - p) / lowThreshold).clamp(0.0, 1.0)
+        : ((p - highThreshold) / (1.0 - highThreshold)).clamp(0.0, 1.0);
     final paramConfidence = 0.5 + 0.5 * normalizedDistance;
     final audioQuality = calculateAudioQuality(getRecordingCheck?.call());
     return (0.75 * paramConfidence + 0.25 * audioQuality).clamp(0.0, 1.0);

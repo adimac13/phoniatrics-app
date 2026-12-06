@@ -52,7 +52,7 @@ class VoiceAssessmentChart extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              AppText.heading1(textPL: "Ocena głosu", textENG: "Voice assessment"),
+              AppText.heading1(textPL: "Ocena parametrów głosu", textENG: "Voice parameters assessment"),
               Material(
                 type: MaterialType.transparency,
                 child: IconButton(

@@ -81,6 +81,14 @@ class VoiceResultCard extends StatelessWidget {
                           : "Possible irregularities detected.",
                   color: textColor,
                 ),
+                if (isHealthy == null) ...[
+                  const SizedBox(height: 8),
+                  AppText.heading2(
+                    textPL: "Zaleca się powtórzenie nagrania.",
+                    textENG: "It is recommended to repeat the recording.",
+                    color: textColor,
+                  ),
+                ],
                 if (confidence != null) ...[
                   const SizedBox(height: 8),
                   AppText.heading2(
