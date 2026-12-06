@@ -101,4 +101,24 @@ const articulationExercises = [
         '5. Goal: effortless audibility up to 10 meters.',
     time: '1,5 min',
   ),
+  Exercise(
+    id: 204,
+    titlePL: 'Fonacja staccato',
+    titleENG: 'Staccato Phonation',
+    subtitlePL: 'Miękki napad głosowy',
+    subtitleENG: 'Soft vocal onset',
+    instructionPL:
+        '1. Ćwicz "ha-ha-ha" — krótkie wyraźne ataki.\n\n'
+        '2. Przejdź do "haaaaa" z łagodnym startem.\n\n'
+        '3. Porównaj odczucie — miękki start nie boli.\n\n'
+        '4. Ćwicz zmianę: twardy→miękki→twardy.\n\n'
+        '5. Cel: wyłącznie miękki napad w codziennej mowie.',
+    instructionENG:
+        '1. Practice "ha-ha-ha" — short, clear onsets.\n\n'
+        '2. Transition to "haaaaa" with a gentle start.\n\n'
+        '3. Compare the sensation — a soft onset does not hurt.\n\n'
+        '4. Practice switching: hard→soft→hard.\n\n'
+        '5. Goal: exclusively soft vocal onset in everyday speech.',
+    time: '1,5 min',
+  ),
 ];

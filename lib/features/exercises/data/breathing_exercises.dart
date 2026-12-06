@@ -85,8 +85,8 @@ const breathingExercises = [
     id: 5,
     titlePL: 'Podtrzymanie samogłosek',
     titleENG: 'Sustaining vowels',
-    subtitlePL: 'Podstawowe ćwiczenie oceny i treningu jakości fonacji',
-    subtitleENG: 'Basic exercise for assessing and training voice quality',
+    subtitlePL: 'A·E·I·O·U na wydechu',
+    subtitleENG: 'A·E·I·O·U on the exhale',
     instructionPL:
         '1. Weź głęboki oddech przeponowy.\n\n'
         '2. Wydaj "aaaa" przez 10-15 sekund jednostajnie.\n\n'

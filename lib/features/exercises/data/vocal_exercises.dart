@@ -3,22 +3,22 @@ import 'package:phoniatrics_app/features/exercises/exercise.dart';
 const vocalExercises = [
   Exercise(
     id: 100,
-    titlePL: 'Mruczando (Humming)',
-    titleENG: 'Humming',
-    subtitlePL: 'Delikatny masaż strun głosowych',
-    subtitleENG: 'Gentle massage of the vocal cords',
+    titlePL: 'Wibracja rezonansowa',
+    titleENG: 'Resonant Vibration',
+    subtitlePL: 'Humming z zamkniętymi ustami',
+    subtitleENG: 'Humming with closed lips',
     instructionPL:
-        '1. Zamknij usta, ale zęby trzymaj lekko rozchylone.\n\n'
-        '2. Zacznij delikatnie mruczeć "mmm" w wygodnym, średnim rejestrze.\n\n'
-        '3. Poczuj łaskotanie i wibracje na wargach oraz w okolicach nosa.\n\n'
-        '4. Powoli moduluj wysokość dźwięku w górę i w dół.\n\n'
-        '5. Jeśli czujesz napięcie w gardle, ścisz dźwięk i rozluźnij szczękę.',
+        '1. Weź głęboki oddech przeponowy.\n\n'
+        '2. Zamknij usta, dotknij nosa palcami.\n\n'
+        '3. Zanucaj "mmm" na wygodnej wysokości.\n\n'
+        '4. Skup się na wibracjach w nosie i czole.\n\n'
+        '5. Stopniowo przesuwaj rezonans wyżej lub niżej.',
     instructionENG:
-        '1. Close your lips, but keep your teeth slightly apart.\n\n'
-        '2. Begin to gently hum an "mmm" in a comfortable, middle register.\n\n'
-        '3. Feel the tickling and vibrations on your lips and around your nose.\n\n'
-        '4. Slowly modulate the pitch up and down.\n\n'
-        '5. If you feel tension in your throat, lower the volume and relax your jaw.',
+        '1. Take a deep diaphragmatic breath.\n\n'
+        '2. Close your mouth and touch your nose with your fingers.\n\n'
+        '3. Hum "mmm" at a comfortable pitch.\n\n'
+        '4. Focus on the vibrations in your nose and forehead.\n\n'
+        '5. Gradually shift the resonance higher or lower.',
     time: '1 min',
   ),
   Exercise(

@@ -38,7 +38,7 @@ void main() {
     await tester.tap(exerciseCategory);
     await tester.pumpAndSettle();
 
-    final exerciseItem = find.textContaining('Mruczando');
+    final exerciseItem = find.textContaining('Wibracja');
     expect(exerciseItem, findsOneWidget);
     await tester.ensureVisible(exerciseItem);
     await tester.tap(exerciseItem);
