@@ -8,6 +8,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameters.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_result.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/widgets/voice_result_card.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
 class VoicePdfReport extends StatefulWidget {
@@ -104,6 +105,17 @@ class _VoicePdfReportState extends State<VoicePdfReport> {
                       : 'It is recommended to repeat the recording.',
                   style: bodyStyle,
                 ),
+                if (VoiceResultCard.buildInconclusiveDetails(
+                      result.basicIsHealthy,
+                      result.advancedIsHealthy,
+                    )
+                    case final details?) ...[
+                  pw.SizedBox(height: 3),
+                  pw.Text(
+                    isPolish ? details.pl : details.eng,
+                    style: bodyStyle,
+                  ),
+                ],
               ],
               if (confidencePercent != null) ...[
                 pw.SizedBox(height: 4),

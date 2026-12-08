@@ -19,6 +19,8 @@ class VoiceAnalysisReport extends StatelessWidget {
         VoiceResultCard(
           isHealthy: voiceAnalysisResult.isHealthy,
           confidence: voiceAnalysisResult.confidence,
+          basicIsHealthy: voiceAnalysisResult.basicIsHealthy,
+          advancedIsHealthy: voiceAnalysisResult.advancedIsHealthy,
         ),
         if (voiceAnalysisResult.subjectiveScore != null) ...[
           SizedBox(height: 25),

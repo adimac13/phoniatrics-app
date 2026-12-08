@@ -441,6 +441,8 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
         confidence: combinedConfidence,
         subjectiveScore: basic.subjectiveScore,
         acousticParameters: basic.acousticParameters,
+        basicIsHealthy: basic.isHealthy,
+        advancedIsHealthy: advanced.isHealthy,
       );
     }
 
