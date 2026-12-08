@@ -6,4 +6,4 @@ EMBED_DIM = 2560
 CHUNK_OVERLAP = 50
 LLM_MODEL = ""
 EMBED_MODEL = "qwen3-embedding:4b"
-CHAT_MODEL = "gemma4:e4b"
+CHAT_MODEL = "SpeakLeash/bielik-minitron-7B-v3.0-instruct:Q5_K_M"
