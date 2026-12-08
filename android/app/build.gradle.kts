@@ -47,9 +47,20 @@ android {
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
             ndk {
-                abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+                abiFilters.clear()
+                abiFilters += "arm64-v8a"
             }
         }
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.packaging.jniLibs.excludes.addAll(
+            "**/x86/**",
+            "**/x86_64/**",
+            "**/armeabi-v7a/**",
+        )
     }
 }
 
