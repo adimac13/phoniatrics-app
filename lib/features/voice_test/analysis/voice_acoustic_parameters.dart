@@ -30,6 +30,11 @@ List<VoiceAcousticParameter> voiceAcousticParameters = [
     VoiceAcousticParameter(namePL: "MFCC $i (odch. std.)", nameENG: "MFCC $i (std)"),
 ];
 
+List<VoiceAcousticParameter> get voiceParametersWithReferenceRanges =>
+    voiceAcousticParameters
+        .where((param) => param.refMin != null && param.refMax != null)
+        .toList();
+
 Map<String, VoiceAcousticParameter> voiceAcousticParametersMap = {
   for (var param in voiceAcousticParameters) param.nameENG: param,
 };

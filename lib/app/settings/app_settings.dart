@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/app/settings/theme_color.dart';
 import 'package:phoniatrics_app/app/settings/display_mode.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameters.dart';
 
 class AppSettings {
   final Locale appLanguage;
@@ -53,7 +54,10 @@ class AppSettings {
       color1: ThemeColor.white,
       color2: ThemeColor.red,
       displayMode: DisplayMode.standard,
-      subjectiveScoreWeights: const [1, 1, 1],
+      subjectiveScoreWeights: List.filled(
+        voiceParametersWithReferenceRanges.length,
+        1,
+      ),
     );
   }
 }

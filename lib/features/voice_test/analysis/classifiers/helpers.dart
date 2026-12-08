@@ -67,7 +67,7 @@ double calculateAudioQuality(Map<String, dynamic>? check) {
   final clip = (check['przesterowanie_frakcja'] as num?)?.toDouble() ?? 0.0;
 
   final snrScore = ((snr - 10.0) / 15.0).clamp(0.0, 1.0);
-  final durScore = (dur / 3.0).clamp(0.0, 1.0);
+  final durScore = (dur / 1.0).clamp(0.0, 1.0);
   final vowelScore = vowelConf.clamp(0.0, 1.0);
   final clipScore = clip <= 0.001 ? 1.0 : 0.0;
 

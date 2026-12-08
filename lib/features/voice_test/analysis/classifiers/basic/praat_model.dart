@@ -35,7 +35,7 @@ class PraatModel extends VoiceClassifier {
       final fsHz = (check['fs_hz'] as num?)?.toDouble() ?? 0.0;
       final vowelDurationS =
           (check['czas_samogloski_s'] as num?)?.toDouble() ?? 0.0;
-      final tooShort = check['za_krotkie'] == true || vowelDurationS < 3.0;
+      final tooShort = check['za_krotkie'] == true || vowelDurationS < 1.0;
       final detectedA = check['wykryto_a'] == true;
       final snrDb = (check['snr_db'] as num?)?.toDouble();
       final clipFraction =
@@ -61,10 +61,10 @@ class PraatModel extends VoiceClassifier {
       } else {
         if (tooShort) {
           reasonsPL.add(
-            'Samogłoska trwa zbyt krótko (${vowelDurationS.toStringAsFixed(1)} s — wymagane min. 3 s).',
+            'Samogłoska trwa zbyt krótko (${vowelDurationS.toStringAsFixed(1)} s — wymagane min. 1 s).',
           );
           reasonsENG.add(
-            'The vowel is too short (${vowelDurationS.toStringAsFixed(1)} s — at least 3 s required).',
+            'The vowel is too short (${vowelDurationS.toStringAsFixed(1)} s — at least 1 s required).',
           );
         }
         if (!detectedA) {
@@ -157,8 +157,9 @@ class PraatModel extends VoiceClassifier {
     double weightedSum = 0;
     int totalWeight = 0;
 
-    for (int i = 0; i < voiceAcousticParameters.length; i++) {
-      final param = voiceAcousticParameters[i];
+    final parameters = voiceParametersWithReferenceRanges;
+    for (int i = 0; i < parameters.length; i++) {
+      final param = parameters[i];
       final value = acousticParameters[param];
       final min = param.min;
       final max = param.max;

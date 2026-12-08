@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phoniatrics_app/app/settings/settings_controller.dart';
 import 'package:phoniatrics_app/app/settings/settings_scope.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameter.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameters.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
@@ -147,15 +148,17 @@ class _WeightsDialog extends StatefulWidget {
 }
 
 class _WeightsDialogState extends State<_WeightsDialog> {
+  late final List<VoiceAcousticParameter> _parameters;
   late final List<TextEditingController> _controllers;
   bool _showError = false;
 
   @override
   void initState() {
     super.initState();
+    _parameters = voiceParametersWithReferenceRanges;
     final List<int> currentWeights = widget.settings.subjectiveScoreWeights;
     _controllers = List.generate(
-      voiceAcousticParameters.length,
+      _parameters.length,
       (i) => TextEditingController(
         text: (i < currentWeights.length ? currentWeights[i] : 1).toString(),
       ),
@@ -183,15 +186,15 @@ class _WeightsDialogState extends State<_WeightsDialog> {
       content: SingleChildScrollView(
         child: Column(
           children: [
-            for (int i = 0; i < voiceAcousticParameters.length; i++)
+            for (int i = 0; i < _parameters.length; i++)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Row(
                   children: [
                     Expanded(
                       child: AppText.heading2(
-                        textPL: voiceAcousticParameters[i].namePL,
-                        textENG: voiceAcousticParameters[i].nameENG,
+                        textPL: _parameters[i].namePL,
+                        textENG: _parameters[i].nameENG,
                       ),
                     ),
                     const SizedBox(width: 12),

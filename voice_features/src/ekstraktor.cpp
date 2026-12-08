@@ -93,8 +93,8 @@ void sprawdz_audio(const Audio& au, const std::string& wav_path, PraatBridge& pr
                                 std::to_string(c.pewnosc_przypisania).substr(0, 4) + ")");
     }
 
-    if (c.pelny_do_s - c.pelny_od_s < 3.0)
-        c.ostrzezenia.push_back("zbyt krotki odcinek samogloski (< 3 s)");
+    if (c.pelny_do_s - c.pelny_od_s < 1.0)
+        c.ostrzezenia.push_back("zbyt krotki odcinek samogloski (< 1 s)");
 
     c.valid = !wav_path.empty() && c.ma_segment;
 }
@@ -199,7 +199,7 @@ std::string map_json(const Cechy& c, const std::string& ind) {
 
 std::string do_json_sprawdz(const GlosCache& c) {
     const double czas_samogloski_s = c.pelny_do_s > c.pelny_od_s ? (c.pelny_do_s - c.pelny_od_s) : 0.0;
-    const bool za_krotkie = czas_samogloski_s < 3.0;
+    const bool za_krotkie = czas_samogloski_s < 1.0;
     std::ostringstream o;
     o << "{\n"
       << "  \"fs_hz\": " << num(c.fs) << ",\n"

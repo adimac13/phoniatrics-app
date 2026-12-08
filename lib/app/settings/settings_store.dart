@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/app/settings/theme_color.dart';
 import 'package:phoniatrics_app/app/settings/display_mode.dart';
+import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameters.dart';
 
 class SettingsStore {
   static const _languageKey = 'language';
@@ -25,11 +26,12 @@ class SettingsStore {
     final color2Value = prefs.getInt(_color2Key) ?? ThemeColor.red.id;
     final displayModeValue =
         prefs.getInt(_displayModeKey) ?? DisplayMode.standard.index;
+    final expectedWeightCount = voiceParametersWithReferenceRanges.length;
     final rawWeights = prefs.getStringList(_subjectiveScoreWeightsKey);
     final subjectiveScoreWeights =
-        rawWeights != null && rawWeights.length == 3
+        rawWeights != null && rawWeights.length == expectedWeightCount
             ? rawWeights.map((e) => int.tryParse(e) ?? 1).toList()
-            : [1, 1, 1];
+            : List.filled(expectedWeightCount, 1);
 
     return AppSettings(
       appLanguage: Locale(language),
