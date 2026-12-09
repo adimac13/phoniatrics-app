@@ -1,5 +1,9 @@
+/// SharedPreferences helpers for exercise progress data.
+library;
+
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// Saves [value] under [key] in `SharedPreferences` for supported primitive and string-list types.
 Future<void> saveData(String key, dynamic value) async {
   final SharedPreferences prefs = await SharedPreferences.getInstance();
 
@@ -18,6 +22,7 @@ Future<void> saveData(String key, dynamic value) async {
   }
 }
 
+/// Reads weekly counts, completed exercise IDs and reset dates from `SharedPreferences`.
 Future<dynamic> readData() async {
   final SharedPreferences prefs = await SharedPreferences.getInstance();
 
@@ -59,6 +64,7 @@ Future<dynamic> readData() async {
   );
 }
 
+/// Parses each string element in [l1] into an integer list.
 List<int> convert2ListInt(List<String> l1) {
   return l1.map((e) => int.parse(e)).toList();
 }

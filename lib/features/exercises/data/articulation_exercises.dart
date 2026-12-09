@@ -1,5 +1,9 @@
+/// Predefined articulation exercise definitions.
+library;
+
 import 'package:phoniatrics_app/features/exercises/exercise.dart';
 
+/// Articulation exercises.
 const articulationExercises = [
   Exercise(
     id: 200,
@@ -20,6 +24,7 @@ const articulationExercises = [
         '4. Remove the cork after several dozen seconds of work.\n\n'
         '5. Read the text again — feel the incredible lightness of your pronunciation.',
     time: '1 min',
+    requiresLanguage: true,
   ),
   Exercise(
     id: 201,
@@ -102,7 +107,7 @@ const articulationExercises = [
     time: '1,5 min',
   ),
   Exercise(
-    id: 204,
+    id: 205,
     titlePL: 'Fonacja staccato',
     titleENG: 'Staccato Phonation',
     subtitlePL: 'Miękki napad głosowy',

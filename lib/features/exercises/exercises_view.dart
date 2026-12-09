@@ -1,3 +1,6 @@
+/// Screen listing all available exercise categories and overall progress.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/exercises/exercise_catalog.dart';
 import 'package:phoniatrics_app/features/exercises/widgets/exercise_category_tile.dart';
@@ -6,10 +9,13 @@ import 'package:phoniatrics_app/shared/widgets/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/features/exercises/progress/exercise_progress.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
+/// Displays the catalog of exercise categories and updates when progress changes.
 class ExercisesView extends StatelessWidget {
   final ExerciseProgress? exerciseProgress;
+  /// Creates an [ExercisesView] bound to [exerciseProgress].
   const ExercisesView({super.key, required this.exerciseProgress});
 
+  /// Resets stale statistics and builds the scrollable list of category tiles.
   @override
   Widget build(BuildContext context) {
     exerciseProgress?.resetStatistics();

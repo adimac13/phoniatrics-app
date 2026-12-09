@@ -1,3 +1,6 @@
+/// ChangeNotifier tracking daily completed exercises and weekly practice counts.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/exercises/data/articulation_exercises.dart';
 import 'package:phoniatrics_app/features/exercises/data/breathing_exercises.dart';
@@ -6,11 +9,13 @@ import 'package:phoniatrics_app/features/exercises/data/vocal_exercises.dart';
 import 'package:phoniatrics_app/features/exercises/progress/progress_store.dart';
 import 'package:phoniatrics_app/features/exercises/exercise.dart';
 
+/// Holds and persists the user's daily exercise completions and 7-day summary.
 class ExerciseProgress extends ChangeNotifier {
   Set<int> completedExercises;
   List<int> weekSummary;
   DateTime? lastResetDate_weekSummary, lastResetDate_completedExercises;
 
+  /// Creates an [ExerciseProgress] state initialized from persisted values.
   ExerciseProgress({
     required this.completedExercises,
     required this.weekSummary,
@@ -18,10 +23,13 @@ class ExerciseProgress extends ChangeNotifier {
     this.lastResetDate_completedExercises,
   });
 
+  /// Returns whether the exercise with [excerciseID] has been completed today.
   bool isCompleted(int excerciseID) {
     return completedExercises.contains(excerciseID);
   }
 
+  /// Marks [excerciseID] as completed, increments today's count, persists data
+  /// and notifies listeners.
   void markAsCompleted(int excerciseID) {
     completedExercises.add(excerciseID);
     weekSummary[getCurrentDay()] += 1;
@@ -30,6 +38,7 @@ class ExerciseProgress extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Returns how many exercises in [categoryTitles] are currently marked as completed.
   int getCompletedCount(List<Exercise> categoryTitles) {
     int count = 0;
     for (Exercise exercise in categoryTitles) {
@@ -40,32 +49,39 @@ class ExerciseProgress extends ChangeNotifier {
     return count;
   }
 
+  /// Returns the set of exercise IDs completed today.
   Set<int> getCompletedExcersises() {
     return completedExercises;
   }
 
+  /// Returns the total number of unique exercises completed today.
   int getAllCompletedCount() {
     return completedExercises.length;
   }
 
+  /// Returns the index of today's weekday (`0` for Monday through `6` for Sunday).
   int getCurrentDay() {
     // 0 - Monday, 1 - Tuesday ...
     return DateTime.now().weekday - 1;
   }
 
+  /// Returns the 7-element list of daily completion counts for the current week.
   List<int> getWeekSummary() {
     return weekSummary;
   }
 
+  /// Serializes [weekSummary] entries to strings for `SharedPreferences` storage.
   List<String> getStringWeekSummary() {
     // for proper data saving
     return weekSummary.map((e) => e.toString()).toList();
   }
 
+  /// Serializes [completedExercises] IDs to strings for `SharedPreferences` storage.
   List<String> getStringCompletedExcersises() {
     return completedExercises.map((e) => e.toString()).toList();
   }
 
+  /// Resets daily completions on a new day and clears [weekSummary] on a new week.
   void resetStatistics() {
     DateTime now = DateTime.now();
 
@@ -113,16 +129,19 @@ class ExerciseProgress extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Returns the number of whole calendar days between [from] and [to] in UTC.
   int daysBetween(DateTime from, DateTime to) {
     from = DateTime.utc(from.year, from.month, from.day);
     to = DateTime.utc(to.year, to.month, to.day);
     return to.difference(from).inDays;
   }
 
+  /// Formats [date] as an ISO-8601 string for persistence.
   String getStringDate(DateTime date) {
     return date.toIso8601String();
   }
 
+  /// Returns the total number of exercises across all predefined categories.
   int getNumberOfExcercises() {
     return breathingExercises.length +
         vocalExercises.length +
@@ -130,6 +149,7 @@ class ExerciseProgress extends ChangeNotifier {
         relaxationExercises.length;
   }
 
+  /// Returns a serializable map snapshot of current progress and reset timestamps.
   Map get progressInformation {
     return {
       'completedExercises': getStringCompletedExcersises(),
@@ -141,6 +161,7 @@ class ExerciseProgress extends ChangeNotifier {
     };
   }
 
+  /// Immediately clears daily completions and weekly counts, resetting both timestamps to now.
   void forceResetStatistics() {
     DateTime now = DateTime.now();
     lastResetDate_weekSummary = now;

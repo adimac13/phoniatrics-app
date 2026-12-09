@@ -1,19 +1,25 @@
+/// Card widget representing a single exercise within a category list.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/exercises/exercise.dart';
 import 'package:phoniatrics_app/features/exercises/progress/exercise_progress.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 import 'package:phoniatrics_app/features/exercises/exercise_detail_view.dart';
 
+/// Tappable tile displaying an exercise's title, subtitle, duration and completion icon.
 class ExerciseTile extends StatelessWidget {
   final Exercise exercise;
   final ExerciseProgress? exerciseProgress;
 
+  /// Creates an [ExerciseTile] for [exercise] and [exerciseProgress].
   const ExerciseTile({
     super.key,
     required this.exercise,
     required this.exerciseProgress,
   });
 
+  /// Builds the reactive exercise card and navigates to [ExerciseDetailView] on tap.
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(

@@ -1,5 +1,9 @@
+/// Predefined breathing exercise definitions.
+library;
+
 import 'package:phoniatrics_app/features/exercises/exercise.dart';
 
+/// Breathing exercises.
 const breathingExercises = [
   Exercise(
     id: 1,
@@ -80,6 +84,7 @@ const breathingExercises = [
         '4. Do not take in extra air or tighten your throat at the end.\n\n'
         '5. Rest and try to improve your score on the next attempt.',
     time: '1 min',
+    requiresLanguage: true,
   ),
   Exercise(
     id: 5,

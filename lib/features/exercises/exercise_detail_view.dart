@@ -1,3 +1,6 @@
+/// Detail screen showing an exercise's demonstration video, instructions and completion button.
+library;
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/shared/widgets/app_bar_phoniatrics.dart';
@@ -7,42 +10,67 @@ import 'package:phoniatrics_app/app/settings/settings_scope.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 import 'package:video_player/video_player.dart';
 
+/// Displays the instructional video, steps and completion control for [exercise].
 class ExerciseDetailView extends StatefulWidget {
   final Exercise exercise;
   final ExerciseProgress? exerciseProgress;
+  /// Creates an [ExerciseDetailView] for [exercise] and [exerciseProgress].
   const ExerciseDetailView({
     super.key,
     required this.exercise,
     required this.exerciseProgress,
   });
 
+  /// Creates the mutable state for [ExerciseDetailView].
   @override
   State<ExerciseDetailView> createState() =>
       _ExerciseDetailViewState();
 }
 
+/// State for [ExerciseDetailView].
 class _ExerciseDetailViewState extends State<ExerciseDetailView> {
   VideoPlayerController? _controller;
 
+  /// Builds the asset path for the exercise video, appending a language suffix when required.
+  String _videoPath(bool isPolish) {
+    if (widget.exercise.requiresLanguage) {
+      final suffix = isPolish ? 'pl' : 'eng';
+      return 'assets/videos/${widget.exercise.id}_$suffix.mp4';
+    }
+    return 'assets/videos/${widget.exercise.id}.mp4';
+  }
+
+  /// Schedules video controller initialization after the first frame so language settings can be read.
   @override
   void initState() {
     super.initState();
-    if ("assets/videos/${widget.exercise.id}.mp4".isNotEmpty) initController();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final isPolish =
+          SettingsScope.of(context).appLanguage.languageCode == 'pl';
+      initController(_videoPath(isPolish));
+    });
   }
 
-  void initController() {
-    _controller = VideoPlayerController.asset("assets/videos/${widget.exercise.id}.mp4")
-      ..initialize().then((_) {
+  /// Initializes the asset video player for [path].
+  void initController(String path) {
+    final controller = VideoPlayerController.asset(path);
+    _controller = controller;
+    controller.initialize().then((_) {
+      if (mounted && _controller == controller) {
         setState(() {});
-      });
+      }
+    });
   }
 
+  /// Disposes the active video player controller.
   @override
   void dispose() {
     _controller?.dispose();
     super.dispose();
   }
 
+  /// Builds the video player, parsed instruction steps and completion button.
   @override
   Widget build(BuildContext context) {
     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';

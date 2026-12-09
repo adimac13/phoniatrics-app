@@ -1,5 +1,9 @@
+/// Predefined relaxation exercise definitions.
+library;
+
 import 'package:phoniatrics_app/features/exercises/exercise.dart';
 
+/// Relaxation exercises.
 const relaxationExercises = [
   Exercise(
     id: 300,
@@ -100,5 +104,6 @@ const relaxationExercises = [
         '4. Say "yum-yum-yum" with exaggerated movements.\n\n'
         '5. Repeat in sentences to reinforce ease and freedom.',
     time: '1 min',
+    requiresLanguage: true,
   ),
 ];

@@ -1,5 +1,9 @@
+/// Predefined vocal exercise definitions.
+library;
+
 import 'package:phoniatrics_app/features/exercises/exercise.dart';
 
+/// Vocal exercises.
 const vocalExercises = [
   Exercise(
     id: 100,

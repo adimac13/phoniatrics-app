@@ -1,19 +1,25 @@
+/// Card widget displaying an exercise category with its completion progress bar.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/exercises/exercise_category.dart';
 import 'package:phoniatrics_app/features/exercises/exercise_category_view.dart';
 import 'package:phoniatrics_app/features/exercises/progress/exercise_progress.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
+/// Tappable tile showing category details, completion count and a progress bar.
 class ExerciseCategoryTile extends StatelessWidget {
   final ExerciseCategory exerciseCategory;
   final ExerciseProgress? exerciseProgress;
 
+  /// Creates an [ExerciseCategoryTile] for [exerciseCategory] and optional [exerciseProgress].
   const ExerciseCategoryTile({
     super.key,
     required this.exerciseCategory,
     this.exerciseProgress,
   });
 
+  /// Builds the category card and navigates to [ExerciseCategoryView] when tapped.
   @override
   Widget build(BuildContext context) {
     final completed =

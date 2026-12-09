@@ -1,3 +1,6 @@
+/// Static catalog grouping all phoniatric exercises into categories.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/exercises/data/articulation_exercises.dart';
 import 'package:phoniatrics_app/features/exercises/data/breathing_exercises.dart';
@@ -5,6 +8,7 @@ import 'package:phoniatrics_app/features/exercises/data/relaxation_exercises.dar
 import 'package:phoniatrics_app/features/exercises/data/vocal_exercises.dart';
 import 'package:phoniatrics_app/features/exercises/exercise_category.dart';
 
+/// All exercise categories shown in the exercises menu.
 List<ExerciseCategory> exerciseCategories = [
   ExerciseCategory(
     titlePL: 'Ćwiczenia oddechowe',
