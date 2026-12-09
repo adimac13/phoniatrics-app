@@ -1,11 +1,16 @@
+/// Suggestion prompt for virtual assistant.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
+/// Displays a quick-reply [message] bubble that triggers [onSendMessage].
 class HintBubble extends StatefulWidget {
   final String message;
   final VoidCallback onSendMessage;
   final TextEditingController controller;
 
+  /// Creates a [HintBubble] bound to [controller] and [onSendMessage].
   const HintBubble({
     super.key,
     required this.message,
@@ -13,12 +18,15 @@ class HintBubble extends StatefulWidget {
     required this.controller,
   });
 
+  /// Creates the state for this [HintBubble].
   @override
   State<HintBubble> createState() => _HintBubbleState();
 }
 
+/// State for [HintBubble].
 class _HintBubbleState extends State<HintBubble>
     with SingleTickerProviderStateMixin {
+  /// Builds the styled tappable hint bubble.
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -81,11 +89,13 @@ class _HintBubbleState extends State<HintBubble>
     );
   }
 
+  /// Copies [HintBubble.message] into the input controller and sends it.
   void onTap() {
     widget.controller.text = widget.message;
     widget.onSendMessage();
   }
 
+  /// Builds the text widget displaying [HintBubble.message].
   Widget _buildMessageContent() {
     return AppText.heading2(
       textPL: widget.message,

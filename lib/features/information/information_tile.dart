@@ -1,8 +1,15 @@
+/// Expandable card displaying an informational topic and body text.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
+/// Collapsible card showing [titlePL]/[titleENG] and expanding to reveal
+/// [textPL]/[textENG].
 class InformationTile extends StatefulWidget {
   final String titlePL, titleENG, textPL, textENG;
+
+  /// Creates an [InformationTile] with Polish and English titles and body copy.
   const InformationTile({
     super.key,
     required this.titlePL,
@@ -11,13 +18,16 @@ class InformationTile extends StatefulWidget {
     required this.textENG,
   });
 
+  /// Creates the mutable state for this [InformationTile].
   @override
   State<InformationTile> createState() => _InformationTileState();
 }
 
+/// State for [InformationTile].
 class _InformationTileState extends State<InformationTile> {
   bool _isExpanded = false;
 
+  /// Builds the shadowed container wrapping an [ExpansionTile].
   @override
   Widget build(BuildContext context) {
     return Container(

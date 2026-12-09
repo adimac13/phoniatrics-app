@@ -1,16 +1,24 @@
+/// Informational screen listing expandable FAQ and project background cards.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/shared/widgets/app_background.dart';
 import 'package:phoniatrics_app/shared/widgets/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/features/information/information_tile.dart';
 
+/// Displays educational voice-health and ML model articles as [InformationTile]s.
 class InformationView extends StatefulWidget {
+  /// Creates an [InformationView].
   const InformationView({super.key});
 
+  /// Creates the state for this [InformationView].
   @override
   State<InformationView> createState() => _InformationViewState();
 }
 
+/// State for [InformationView].
 class _InformationViewState extends State<InformationView> {
+  /// Builds the scrollable scaffold of [InformationTile] sections.
   @override
   Widget build(BuildContext context) {
     return Scaffold(

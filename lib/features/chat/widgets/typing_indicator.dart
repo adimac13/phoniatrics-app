@@ -1,12 +1,18 @@
+/// Animated three-dot typing indicator shown while awaiting a chat reply.
+library;
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+/// Displays an avatar next to three dots scaled by [animation].
 class TypingIndicator extends StatelessWidget {
   final AnimationController animation;
 
+  /// Creates a [TypingIndicator] driven by [animation].
   const TypingIndicator({super.key, required this.animation});
 
+  /// Builds the avatar and animated three-dot bubble.
   @override
   Widget build(BuildContext context) {
     return Container(

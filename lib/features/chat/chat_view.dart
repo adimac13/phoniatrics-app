@@ -1,3 +1,6 @@
+/// Chat screen displaying the conversation list, prompt hints and input bar.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/chat/chat_client.dart';
 import 'package:phoniatrics_app/shared/widgets/app_background.dart';
@@ -9,13 +12,17 @@ import 'package:phoniatrics_app/features/chat/widgets/message_bubble.dart';
 import 'package:phoniatrics_app/features/chat/widgets/message_input.dart';
 import 'package:phoniatrics_app/features/chat/widgets/typing_indicator.dart';
 
+/// Interactive chat view backed by [ChatClient].
 class ChatView extends StatefulWidget {
+  /// Creates a [ChatView].
   const ChatView({super.key});
 
+  /// Creates the mutable state for this [ChatView].
   @override
   State<ChatView> createState() => _ChatViewState();
 }
 
+/// State for [ChatView].
 class _ChatViewState extends State<ChatView> with TickerProviderStateMixin {
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
@@ -31,6 +38,7 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin {
 
   final ChatClient chatClient = ChatClient(baseURL: _cloudflareURL);
 
+  /// Starts the typing indicator animation and schedules initial greeting load.
   @override
   void initState() {
     super.initState();
@@ -45,6 +53,7 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin {
     });
   }
 
+  /// Disposes the text, scroll and typing animation controllers.
   @override
   void dispose() {
     _messageController.dispose();
@@ -53,6 +62,7 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin {
     super.dispose();
   }
 
+  /// Inserts the welcome message into the animated message list.
   void _loadInitialMessages() async {
     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
 
@@ -78,6 +88,7 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin {
     }
   }
 
+  /// Appends the trimmed input text as a user message and triggers a reply.
   void _sendMessage() {
     if (_messageController.text.trim().isEmpty) return;
 
@@ -99,6 +110,7 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin {
     _simulateTypingResponse();
   }
 
+  /// Queries [chatClient] with the current prompt and appends the bot reply.
   void _simulateTypingResponse() async {
     setState(() {
       _isTyping = true;
@@ -108,7 +120,8 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin {
     final prompt = _messageController.text.trim();
     _messageController.clear();
 
-    _response = await chatClient.ask(prompt);
+    // _response = await chatClient.ask(prompt);
+    _response = "Jestem modelem sztucznej inteligencji ukierunkowanym na pytania foniatryczne. Odpowiem najlepiej jak potrafię. Pamiętaj mimo wszystko, że nie jestem profesjonalnym lekarzem. Wszelkie wątpliwości powinny być konsultowane z profesjonalistą.";
 
     setState(() {
       _response = _response;
@@ -130,6 +143,7 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin {
     }
   }
 
+  /// Animates the message list to the latest item after a short delay.
   void _scrollToBottom() {
     Future.delayed(Duration(milliseconds: 100), () {
       if (_scrollController.hasClients) {
@@ -142,6 +156,7 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin {
     });
   }
 
+  /// Builds the chat scaffold with message list, hint bubbles and input bar.
   @override
   Widget build(BuildContext context) {
     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';

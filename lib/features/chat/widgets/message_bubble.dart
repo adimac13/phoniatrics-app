@@ -1,18 +1,27 @@
+/// Chat bubble widget rendering a single user or assistant message.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 import 'package:phoniatrics_app/features/chat/message.dart';
 
+/// Renders [message] aligned right for the user or left with an avatar for
+/// assistant replies.
 class MessageBubble extends StatefulWidget {
   final Message message;
 
+  /// Creates a [MessageBubble] for [message].
   const MessageBubble({super.key, required this.message});
 
+  /// Creates the state for this [MessageBubble].
   @override
   State<MessageBubble> createState() => _MessageBubbleState();
 }
 
+/// State for [MessageBubble].
 class _MessageBubbleState extends State<MessageBubble>
     with SingleTickerProviderStateMixin {
+  /// Builds the aligned message row and optional assistant avatar.
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -66,6 +75,7 @@ class _MessageBubbleState extends State<MessageBubble>
     );
   }
 
+  /// Builds the text widget for [MessageBubble.message].
   Widget _buildMessageContent() {
     return AppText.heading2(
       textPL: widget.message.text,

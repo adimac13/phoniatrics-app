@@ -1,11 +1,18 @@
+/// Home screen navigation menu.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/home/menu_tile.dart';
 import 'package:phoniatrics_app/app/settings/settings_scope.dart';
 import 'package:phoniatrics_app/app/settings/display_mode.dart';
 
+/// Renders navigation [MenuTile] items adapted to display mode and language.
 class HomeMenu extends StatelessWidget {
+  /// Creates a [HomeMenu].
   const HomeMenu({super.key});
 
+  /// Builds the vertical list of core menu tiles for simplified display mode,
+  /// using Polish labels when [isPolish] is true.
   Widget simplifiedLayout(bool isPolish) {
     return Expanded(
       child: SingleChildScrollView(
@@ -39,6 +46,8 @@ class HomeMenu extends StatelessWidget {
     );
   }
 
+  /// Builds the two-column grid of all menu tiles for standard display mode,
+  /// using Polish labels when [isPolish] is true.
   Widget standardLayout(bool isPolish) {
     return Expanded(
       child: GridView.count(
@@ -84,6 +93,7 @@ class HomeMenu extends StatelessWidget {
     );
   }
 
+  /// Selects [standardLayout] or [simplifiedLayout] based on [SettingsScope].
   @override
   Widget build(BuildContext context) {
     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';

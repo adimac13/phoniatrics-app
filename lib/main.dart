@@ -1,3 +1,7 @@
+/// Application entry point that initializes settings, exercise progress and
+/// locale date formatting before starting the Flutter widget tree.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/app/phoniatrics_app.dart';
 import 'package:phoniatrics_app/features/exercises/progress/progress_store.dart';
@@ -5,6 +9,8 @@ import 'package:phoniatrics_app/features/exercises/progress/exercise_progress.da
 import 'package:phoniatrics_app/app/settings/settings_controller.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+/// Initializes Flutter bindings, loads persisted settings and exercise
+/// progress, configures date formatting and launches [PhoniatricsApp].
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
