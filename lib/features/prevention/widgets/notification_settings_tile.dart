@@ -1,20 +1,32 @@
+/// Widget for toggling daily voice training reminders and selecting the
+/// notification time.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/app/settings/settings_scope.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
+/// Displays a toggle switch and time picker for daily training notifications.
 class NotificationSettingsTile extends StatefulWidget {
   final bool isPolish;
+
+  /// Creates a [NotificationSettingsTile] using [isPolish] to localize
+  /// notification text.
   const NotificationSettingsTile({super.key, required this.isPolish});
 
+  /// Creates the mutable state for [NotificationSettingsTile].
   @override
   State<NotificationSettingsTile> createState() =>
       _NotificationSettingsTileState();
 }
 
+/// State for [NotificationSettingsTile].
 class _NotificationSettingsTileState extends State<NotificationSettingsTile> {
   late bool _notificationsEnabled;
   late int _hour, _minute;
 
+  /// Updates the notification toggle to [value] in settings and displays a
+  /// confirmation snackbar.
   void _toggleNotifications(bool value) async {
     setState(() {
       SettingsScope.of(context).setNotifications(
@@ -53,6 +65,7 @@ class _NotificationSettingsTileState extends State<NotificationSettingsTile> {
     }
   }
 
+  /// Builds the reminder switch, time picker button and formatted reminder time.
   @override
   Widget build(BuildContext context) {
     _notificationsEnabled = SettingsScope.of(context).notificationsEnabled;

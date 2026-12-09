@@ -1,12 +1,20 @@
+/// Summary card presenting the voice classification outcome, confidence and
+/// explanations for inconclusive results.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
+/// Displays a color-coded card summarizing the [isHealthy] verdict, optional
+/// [confidence] and per-model breakdown when results are inconclusive.
 class VoiceResultCard extends StatelessWidget {
   final bool? isHealthy;
   final double? confidence;
   final bool? basicIsHealthy;
   final bool? advancedIsHealthy;
 
+  /// Creates a [VoiceResultCard] for [isHealthy] and [confidence], with
+  /// optional [basicIsHealthy] and [advancedIsHealthy] verdicts.
   const VoiceResultCard({
     super.key,
     required this.isHealthy,
@@ -15,6 +23,9 @@ class VoiceResultCard extends StatelessWidget {
     this.advancedIsHealthy,
   });
 
+  /// Returns Polish and English explanations when [basicIsHealthy]
+  /// and [advancedIsHealthy] disagree or one is inconclusive or `null` if no
+  /// extra detail applies.
   static ({String pl, String eng})? buildInconclusiveDetails(
     bool? basicIsHealthy,
     bool? advancedIsHealthy,
@@ -60,6 +71,8 @@ class VoiceResultCard extends StatelessWidget {
           );
   }
 
+  /// Builds the styled status card with icon, verdict text, optional details
+  /// and confidence percentage.
   @override
   Widget build(BuildContext context) {
     final bgColor = isHealthy == null

@@ -1,14 +1,21 @@
+/// Settings card for inspecting stored app data and resetting persisted state.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/app/settings/settings_scope.dart';
-import 'package:phoniatrics_app/features/voice_test/history/voice_subjective_score_history.dart';
+import 'package:phoniatrics_app/features/voice_test/history/voice_parameters_score_history.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 import 'package:phoniatrics_app/features/settings/widgets/setting_title.dart';
 import 'package:phoniatrics_app/features/exercises/progress/exercise_progress.dart';
 
+/// Displays options to inspect locally stored data or clear all app data.
 class DataManagmentSetting extends StatelessWidget {
   final ExerciseProgress? exerciseProgress;
+
+  /// Creates a [DataManagmentSetting] optionally linked to [exerciseProgress].
   const DataManagmentSetting({super.key, this.exerciseProgress});
 
+  /// Builds the data management card with inspect and delete action buttons.
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -82,13 +89,16 @@ class DataManagmentSetting extends StatelessWidget {
       ),
     );
   }
+  /// Loads settings, exercise progress and voice scores, then displays them in
+  /// an alert dialog.
   void _showInformationDialog(BuildContext context) async {
     final information = SettingsScope.of(context).settingsMap;
     String informationText = information.entries.map((e) => '${e.key}: ${e.value}').join('\n');
     informationText += '\n${exerciseProgress!.progressInformation.entries.map((e) => '${e.key}: ${e.value}').join('\n')}';
-    final voiceSubjectiveScores = await loadVoiceSubjectiveScore();
-    informationText += '\nvoice_subjective_scores:';
-    informationText += '\n${voiceSubjectiveScores.entries.map((e) => '${e.key}: ${e.value}').join('\n')}';
+    final voiceParametersScores = await loadVoiceParametersScore();
+    informationText += '\nvoice_parameters_scores:';
+    informationText +=
+        '\n${voiceParametersScores.entries.map((e) => '${e.key}: ${e.value}').join('\n')}';
 
     showDialog(
       context: context,
@@ -109,6 +119,8 @@ class DataManagmentSetting extends StatelessWidget {
     );
   }
 
+  /// Prompts for confirmation and resets exercise statistics, settings and
+  /// voice scores when accepted.
   void _showDeleteDataDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -129,7 +141,7 @@ class DataManagmentSetting extends StatelessWidget {
               onPressed: () async {
                 exerciseProgress!.forceResetStatistics();
                 SettingsScope.of(context).resetSettings();
-                await clearVoiceSubjectiveScores();
+                await clearVoiceParametersScores();
                 Navigator.of(context).pop();
               },
               child: const Text('OK'),

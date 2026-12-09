@@ -1,16 +1,26 @@
+/// Settings card for switching between standard and simplified display modes.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/app/settings/settings_scope.dart';
 import 'package:phoniatrics_app/app/settings/display_mode.dart';
 import 'package:phoniatrics_app/features/settings/widgets/setting_title.dart';
 
+/// Displays selectable cards for [DisplayMode.standard] and
+/// [DisplayMode.simplified].
 class DisplayModeSetting extends StatefulWidget {
+  /// Creates a [DisplayModeSetting].
   const DisplayModeSetting({super.key});
 
+  /// Creates the mutable state for [DisplayModeSetting].
   @override
   State<DisplayModeSetting> createState() => _DisplayModeSettingState();
 }
 
+/// State for [DisplayModeSetting].
 class _DisplayModeSettingState extends State<DisplayModeSetting> {
+  /// Builds the display mode selection card with standard and simplified
+  /// buttons.
   @override
   Widget build(BuildContext context) {
     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';

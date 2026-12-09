@@ -1,3 +1,7 @@
+/// Screen for playing back a voice recording, viewing its spectrogram and
+/// running basic or advanced voice analysis.
+library;
+
 import 'dart:io';
 
 import 'package:video_player/video_player.dart';
@@ -6,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/basic/praat_model.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_result.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/widgets/spectrogram_image.dart';
-import 'package:phoniatrics_app/features/voice_test/history/voice_subjective_score_history.dart';
+import 'package:phoniatrics_app/features/voice_test/history/voice_parameters_score_history.dart';
 import 'package:phoniatrics_app/shared/widgets/app_background.dart';
 import 'package:phoniatrics_app/shared/widgets/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
@@ -14,14 +18,20 @@ import 'package:phoniatrics_app/features/voice_test/analysis/voice_classifier.da
 import 'package:phoniatrics_app/features/voice_test/analysis/widgets/voice_analysis_report.dart';
 import 'package:phoniatrics_app/features/voice_test/instructions/voice_instructions_view.dart';
 
+/// Displays the recorded voice sample, its Mel spectrogram and controls to
+/// run voice classification analyses.
 class VoiceAnalysisView extends StatefulWidget {
   final String? recordingPath;
+
+  /// Creates a [VoiceAnalysisView] for the audio file at [recordingPath].
   const VoiceAnalysisView({super.key, this.recordingPath});
 
+  /// Creates the mutable state for this widget.
   @override
   State<VoiceAnalysisView> createState() => _VoiceAnalysisViewState();
 }
 
+/// State for [VoiceAnalysisView].
 class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
   VideoPlayerController? playerController;
   bool areClassifiersReady = false,
@@ -35,6 +45,8 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
   Map<String, dynamic>? recordingCheckResult;
   Future<Map<String, dynamic>?>? _recordingCheckFuture;
 
+  /// Validates the recording with [PraatModel.checkRecording] and shows an
+  /// error dialog if quality criteria are not met.
   Future<Map<String, dynamic>?> _checkRecording() async {
     final result = await PraatModel.checkRecording(widget.recordingPath);
     if (result == null) return null;
@@ -55,6 +67,8 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     return result.check;
   }
 
+  /// Displays a non-dismissible dialog listing [reasonsPL] and [reasonsENG]
+  /// why the recording is invalid and navigates back on acknowledgment.
   Future<void> _showInvalidRecordingDialog(
     List<String> reasonsPL,
     List<String> reasonsENG,
@@ -123,6 +137,7 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     );
   }
 
+  /// Initializes [playerController] for playing back the recorded audio file.
   Future<void> _initPlayer() async {
     final path = widget.recordingPath;
     if (path == null || path.isEmpty) return;
@@ -142,6 +157,7 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     }
   }
 
+  /// Waits for recording validation and generates the Mel spectrogram image.
   Future<void> _initSpectrogram() async {
     await _recordingCheckFuture;
     if (!mounted) return;
@@ -153,6 +169,7 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     }
   }
 
+  /// Instantiates and loads both the basic Praat and advanced CNN classifiers.
   Future<void> _initClassifier() async {
     advancedClassifier = CNNModel(
       getRecordingCheck: () => recordingCheckResult,
@@ -172,6 +189,8 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     }
   }
 
+  /// Starts recording validation, audio player setup, classifier loading and
+  /// spectrogram generation.
   @override
   void initState() {
     super.initState();
@@ -181,6 +200,7 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     _initSpectrogram();
   }
 
+  /// Disposes the player and classifiers, then deletes the temporary recording.
   @override
   void dispose() {
     playerController?.dispose();
@@ -190,6 +210,8 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     super.dispose();
   }
 
+  /// Deletes the temporary audio file at `widget.recordingPath`, returning
+  /// `1` if deleted, `0` if missing or `-1` on error.
   Future<int> deleteRecording() async {
     try {
       final file = File(widget.recordingPath!);
@@ -206,6 +228,8 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     }
   }
 
+  /// Builds the playback header, spectrogram preview, analysis buttons and
+  /// report section.
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -415,6 +439,8 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     );
   }
 
+  /// Runs both basic and advanced classifiers, combines their verdicts and
+  /// confidences and stores the resulting voice parameters score.
   Future<void> performAdvancedAnalysis() async {
     VoiceAnalysisResult concatenateResults(
       VoiceAnalysisResult basic,
@@ -439,7 +465,7 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
       return VoiceAnalysisResult(
         isHealthy: combinedIsHealthy,
         confidence: combinedConfidence,
-        subjectiveScore: basic.subjectiveScore,
+        voiceParametersScore: basic.voiceParametersScore,
         acousticParameters: basic.acousticParameters,
         basicIsHealthy: basic.isHealthy,
         advancedIsHealthy: advanced.isHealthy,
@@ -474,8 +500,8 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
       basicResult,
       advancedResult,
     );
-    if (finalResult.subjectiveScore != null) {
-      await storeVoiceSubjectiveScore(finalResult.subjectiveScore!);
+    if (finalResult.voiceParametersScore != null) {
+      await storeVoiceParametersScore(finalResult.voiceParametersScore!);
     }
     setState(() {
       voiceAnalysisResult = finalResult;
@@ -483,6 +509,8 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
     });
   }
 
+  /// Runs the basic Praat classifier on the recording and stores the
+  /// resulting voice parameters score.
   Future<void> performBasicAnalysis() async {
     if (widget.recordingPath == null || widget.recordingPath!.isEmpty) {
       setState(() {
@@ -504,8 +532,8 @@ class _VoiceAnalysisViewState extends State<VoiceAnalysisView> {
       return;
     }
 
-    if (result.subjectiveScore != null) {
-      await storeVoiceSubjectiveScore(result.subjectiveScore!);
+    if (result.voiceParametersScore != null) {
+      await storeVoiceParametersScore(result.voiceParametersScore!);
     }
     setState(() {
       voiceAnalysisResult = result;

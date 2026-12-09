@@ -1,3 +1,6 @@
+/// ONNX-based 1D CNN voice classifier with dual-threshold uncertainty gating.
+library;
+
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -6,6 +9,7 @@ import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/helpers
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_result.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_classifier.dart';
 
+/// Runs an ONNX CNN model on raw voice waveforms to predict vocal health.
 class CNNModel extends VoiceClassifier {
   String modelPath = 'assets/ai_models/cnn_fold0.onnx';
   late final OnnxRuntime ort;
@@ -14,8 +18,11 @@ class CNNModel extends VoiceClassifier {
   static const double highThreshold = 0.6350;
   final Map<String, dynamic>? Function()? getRecordingCheck;
 
+  /// Creates a CNN classifier with an optional [getRecordingCheck] callback
+  /// supplying recording quality metrics for confidence weighting.
   CNNModel({this.getRecordingCheck});
 
+  /// Initializes the ONNX Runtime and loads the bundled CNN model asset.
   @override
   Future<void> onLoadClassifier() async {
     try {
@@ -26,6 +33,8 @@ class CNNModel extends VoiceClassifier {
     }
   }
 
+  /// Runs CNN inference on the WAV file at [recordingPath] and returns a
+  /// [VoiceAnalysisResult] or `null` if the session is unloaded or fails.
   @override
   Future<VoiceAnalysisResult?> onRun(String recordingPath) async {
     if (session == null) {
@@ -56,7 +65,7 @@ class CNNModel extends VoiceClassifier {
       return VoiceAnalysisResult(
         isHealthy: isHealthy([softmaxOutput]),
         confidence: confidence([softmaxOutput]),
-        subjectiveScore: null,
+        voiceParametersScore: null,
         acousticParameters: null,
       );
     } catch (e) {
@@ -72,6 +81,7 @@ class CNNModel extends VoiceClassifier {
     }
   }
 
+  /// Closes the active ONNX Runtime session.
   @override
   Future<void> onDispose() async {
     try {
@@ -81,6 +91,8 @@ class CNNModel extends VoiceClassifier {
     }
   }
 
+  /// Classifies the softmax probabilities in [args] as healthy (`true`),
+  /// pathological (`false`) or inconclusive (`null`) between thresholds.
   bool? isHealthy(List<Object?> args) {
     final Float32List softmaxOutput = args[0] as Float32List;
     final p = softmaxOutput[1];
@@ -89,6 +101,8 @@ class CNNModel extends VoiceClassifier {
     return null;
   }
 
+  /// Computes a `[0.0, 1.0]` confidence score from threshold margin in [args]
+  /// blended with recording audio quality or `null` when inconclusive.
   double? confidence(List<Object?> args) {
     final Float32List softmaxOutput = args[0] as Float32List;
     final p = softmaxOutput[1];

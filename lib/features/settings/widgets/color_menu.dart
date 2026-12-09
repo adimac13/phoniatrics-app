@@ -1,13 +1,22 @@
+/// Dropdown selector for choosing one of the two application gradient theme
+/// colors.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/app/settings/settings_scope.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 import 'package:phoniatrics_app/app/settings/theme_color.dart';
 
+/// Displays a color indicator and dropdown menu for theme gradient slot
+/// [colorIdx].
 class ColorMenu extends StatelessWidget {
   final int colorIdx;
 
+  /// Creates a [ColorMenu] for gradient slot [colorIdx] (`1` for left, `2` for
+  /// right).
   const ColorMenu({super.key, required this.colorIdx});
 
+  /// Builds the color slot label and dropdown menu backed by [SettingsScope].
   @override
   Widget build(BuildContext context) {
     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';

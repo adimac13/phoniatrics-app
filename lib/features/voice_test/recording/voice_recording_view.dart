@@ -1,3 +1,7 @@
+/// Voice recording screen that captures a WAV sample with a live waveform
+/// visualization and countdown progress bar.
+library;
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -8,13 +12,18 @@ import 'package:phoniatrics_app/features/voice_test/voice_capture_config.dart';
 import 'package:phoniatrics_app/shared/widgets/app_background.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
+/// Records a 16 kHz mono WAV voice sample for the configured capture duration
+/// and navigates to [VoiceAnalysisView] when stopped.
 class VoiceRecordingView extends StatefulWidget {
+  /// Creates a [VoiceRecordingView].
   const VoiceRecordingView({super.key});
 
+  /// Creates the mutable state for this widget.
   @override
   State<VoiceRecordingView> createState() => _VoiceRecordingViewState();
 }
 
+/// State for [VoiceRecordingView].
 class _VoiceRecordingViewState extends State<VoiceRecordingView>
     with SingleTickerProviderStateMixin {
   late final AudioRecorder audioRecorder;
@@ -23,6 +32,8 @@ class _VoiceRecordingViewState extends State<VoiceRecordingView>
   StreamSubscription<Amplitude>? _amplitudeSub;
   bool isRecording = false;
 
+  /// Initializes the audio recorder and capture-duration progress animation,
+  /// then starts recording immediately.
   @override
   void initState() {
     super.initState();
@@ -40,6 +51,8 @@ class _VoiceRecordingViewState extends State<VoiceRecordingView>
     _startRecording();
   }
 
+  /// Requests microphone permission, subscribes to amplitude updates and
+  /// begins recording an unprocessed 16 kHz mono WAV file.
   Future<void> _startRecording() async {
     final hasPermission = await audioRecorder.hasPermission();
     if (!hasPermission) {
@@ -98,6 +111,8 @@ class _VoiceRecordingViewState extends State<VoiceRecordingView>
     }
   }
 
+  /// Stops audio capture, cancels amplitude updates and replaces the route
+  /// with [VoiceAnalysisView] for the recorded file.
   Future<void> _stopRecording() async {
     if (!isRecording) return;
 
@@ -122,6 +137,8 @@ class _VoiceRecordingViewState extends State<VoiceRecordingView>
     );
   }
 
+  /// Cancels the amplitude subscription and disposes the recorder and animation
+  /// controller.
   @override
   void dispose() {
     _amplitudeSub?.cancel();
@@ -130,6 +147,7 @@ class _VoiceRecordingViewState extends State<VoiceRecordingView>
     super.dispose();
   }
 
+  /// Builds the recording timer, progress bar, live waveform and stop button.
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
@@ -215,12 +233,17 @@ class _VoiceRecordingViewState extends State<VoiceRecordingView>
   }
 }
 
+/// Paints recent normalized microphone [amplitudes] as vertical waveform bars
+/// scrolling from right to left.
 class _LiveWaveformPainter extends CustomPainter {
   final List<double> amplitudes;
   final Color color;
 
+  /// Creates a [_LiveWaveformPainter] with [amplitudes] and bar [color].
   _LiveWaveformPainter({required this.amplitudes, required this.color});
 
+  /// Draws vertically centered rounded bars for each amplitude sample onto
+  /// [canvas] within [size].
   @override
   void paint(Canvas canvas, Size size) {
     if (amplitudes.isEmpty) return;
@@ -245,6 +268,7 @@ class _LiveWaveformPainter extends CustomPainter {
     }
   }
 
+  /// Always returns `true` so the live waveform repaints on each sample update.
   @override
   bool shouldRepaint(covariant _LiveWaveformPainter oldDelegate) => true;
 }

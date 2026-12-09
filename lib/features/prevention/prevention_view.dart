@@ -1,3 +1,7 @@
+/// Prevention screen displaying daily notification settings, weekly exercise
+/// progress and voice parameters score history.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/prevention/widgets/voice_history_calendar.dart';
 import 'package:phoniatrics_app/features/prevention/widgets/weekly_exercise_chart.dart';
@@ -8,15 +12,22 @@ import 'package:phoniatrics_app/app/settings/settings_scope.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 import 'package:phoniatrics_app/features/prevention/widgets/notification_settings_tile.dart';
 
+/// Displays voice prevention tools, reminder controls and progress charts.
 class PreventionView extends StatefulWidget {
   final ExerciseProgress exerciseProgress;
+
+  /// Creates a [PreventionView] backed by [exerciseProgress].
   const PreventionView({super.key, required this.exerciseProgress});
 
+  /// Creates the mutable state for [PreventionView].
   @override
   State<PreventionView> createState() => _PreventionViewState();
 }
 
+/// State for [PreventionView].
 class _PreventionViewState extends State<PreventionView> {
+  /// Builds the prevention screen with notification controls, exercise chart
+  /// and voice history.
   @override
   Widget build(BuildContext context) {
     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';

@@ -1,9 +1,16 @@
+/// Settings card containing the two gradient theme color pickers.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/settings/widgets/setting_title.dart';
 import 'package:phoniatrics_app/features/settings/widgets/color_menu.dart';
 
+/// Displays the theme section header and side-by-side [ColorMenu] selectors.
 class ThemeSetting extends StatelessWidget {
+  /// Creates a [ThemeSetting].
   const ThemeSetting({super.key});
+
+  /// Builds the theme settings card with left and right color menus.
   @override
   Widget build(BuildContext context) {
     return Container(

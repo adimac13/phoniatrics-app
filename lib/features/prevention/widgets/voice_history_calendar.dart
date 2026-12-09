@@ -1,21 +1,28 @@
+/// Calendar widget displaying color-coded daily voice parameters scores.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/app/settings/settings_scope.dart';
-import 'package:phoniatrics_app/features/voice_test/history/voice_subjective_score_history.dart';
+import 'package:phoniatrics_app/features/voice_test/history/voice_parameters_score_history.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 import 'package:table_calendar/table_calendar.dart';
 
+/// Displays a monthly calendar with voice parameters score badges.
 class VoiceHistoryCalendar extends StatelessWidget {
+  /// Creates a [VoiceHistoryCalendar].
   const VoiceHistoryCalendar({super.key});
 
+  /// Strips the time component from [date] and returns a UTC date-only value.
   DateTime _normalizeDate(DateTime date) =>
       DateTime.utc(date.year, date.month, date.day);
 
+  /// Loads stored voice quality scores and builds the interactive calendar.
   @override
   Widget build(BuildContext context) {
     final today = DateTime.now();
 
     return FutureBuilder(
-      future: loadVoiceSubjectiveScore(),
+      future: loadVoiceParametersScore(),
       builder: (context, asyncSnapshot) {
         final dayValues = asyncSnapshot.data ?? {};
         return Column(

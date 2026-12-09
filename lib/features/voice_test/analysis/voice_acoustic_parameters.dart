@@ -1,5 +1,9 @@
+/// Catalog of supported voice acoustic parameters and Praat feature mappings.
+library;
+
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameter.dart';
 
+/// Ordered list of all acoustic parameters tracked during voice analysis.
 List<VoiceAcousticParameter> voiceAcousticParameters = [
   // Parameters with reference ranges
   VoiceAcousticParameter(namePL: "Jitter [%]", nameENG: "Jitter [%]", min: 0, max: 3, refMin: 0, refMax: 1.04),
@@ -30,15 +34,20 @@ List<VoiceAcousticParameter> voiceAcousticParameters = [
     VoiceAcousticParameter(namePL: "MFCC $i (odch. std.)", nameENG: "MFCC $i (std)"),
 ];
 
+/// Returns the subset of [voiceAcousticParameters] that define both
+/// `refMin` and `refMax` norm bounds.
 List<VoiceAcousticParameter> get voiceParametersWithReferenceRanges =>
     voiceAcousticParameters
         .where((param) => param.refMin != null && param.refMax != null)
         .toList();
 
+/// Lookup map from English parameter name (`nameENG`) to its definition.
 Map<String, VoiceAcousticParameter> voiceAcousticParametersMap = {
   for (var param in voiceAcousticParameters) param.nameENG: param,
 };
 
+/// Maps native `glos`/Praat JSON feature keys to English parameter names in
+/// [voiceAcousticParametersMap].
 Map<String, String> praatToNormal = {
   "jitter_local_%": "Jitter [%]",
   "jitter_local_abs_us": "Absolute jitter [us]",

@@ -1,3 +1,6 @@
+/// ChangeNotifier class that coordinates settings state and daily reminder scheduling.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/app/settings/app_settings.dart';
 import 'package:phoniatrics_app/app/settings/notification_service.dart';
@@ -5,20 +8,40 @@ import 'package:phoniatrics_app/app/settings/settings_store.dart';
 import 'package:phoniatrics_app/app/settings/theme_color.dart';
 import 'package:phoniatrics_app/app/settings/display_mode.dart';
 
+/// Manages [AppSettings] in memory, persists updates via [SettingsStore] and
+/// syncs daily reminders through [NotificationService].
 class SettingsController extends ChangeNotifier {
   AppSettings _settings = AppSettings.initial();
 
   final NotificationService _notificationService = NotificationService();
   final SettingsStore _settingsStore = SettingsStore();
 
+  /// Currently selected application locale.
   Locale get appLanguage => _settings.appLanguage;
+
+  /// Whether daily voice-training notifications are enabled.
   bool get notificationsEnabled => _settings.notificationsEnabled;
+
+  /// Scheduled hour for the daily reminder.
   int get notificationsHour => _settings.notificationsHour;
+
+  /// Scheduled minute for the daily reminder.
   int get notificationsMinute => _settings.notificationsMinute;
+
+  /// First gradient theme color.
   ThemeColor get color1 => _settings.color1;
+
+  /// Secondary gradient theme color.
   ThemeColor get color2 => _settings.color2;
+
+  /// Active UI display mode.
   DisplayMode get displayMode => _settings.displayMode;
-  List<int> get subjectiveScoreWeights => _settings.subjectiveScoreWeights;
+
+  /// Per-parameter integer weights used for voice parameters scoring.
+  List<int> get voiceParametersScoreWeights =>
+      _settings.voiceParametersScoreWeights;
+
+  /// Map representation of the current settings values.
   Map get settingsMap => {
     'appLanguage': _settings.appLanguage.languageCode,
     'notificationsEnabled': _settings.notificationsEnabled,
@@ -27,9 +50,11 @@ class SettingsController extends ChangeNotifier {
     'color1': _settings.color1.name,
     'color2': _settings.color2.name,
     'displayMode': _settings.displayMode.name,
-    'subjectiveScoreWeights': _settings.subjectiveScoreWeights,
+    'voiceParametersScoreWeights': _settings.voiceParametersScoreWeights,
   };
 
+  /// Computes the theme primary color by blending [color1] and [color2] and
+  /// adjusting HSV saturation based on [displayMode].
   Color get mainColor {
     final blended = Color.lerp(color1.color, color2.color, 0.5)!;
     final hsv = HSVColor.fromColor(blended);
@@ -41,16 +66,19 @@ class SettingsController extends ChangeNotifier {
     
   }
 
+  /// Initializes notifications and loads settings from storage.
   Future<void> init() async {
     await _notificationService.init();
     await load();
   }
 
+  /// Loads settings from [SettingsStore] and notifies listeners.
   Future<void> load() async {
     _settings = await _settingsStore.loadSettings();
     notifyListeners();
   }
 
+  /// Updates the application locale to [locale] and persists the change.
   Future<void> setLocale(Locale locale, BuildContext context) async {
     if (_settings.appLanguage == locale) return;
     _settings = _settings.copyWith(appLanguage: locale);
@@ -58,6 +86,7 @@ class SettingsController extends ChangeNotifier {
     await _settingsStore.updateLanguage(locale);
   }
 
+  /// Updates [color1] and [color2], notifies listeners and persists them.
   Future<void> setColors(ThemeColor color1, ThemeColor color2) async {
     if (_settings.color1 == color1 && _settings.color2 == color2) return;
 
@@ -66,6 +95,8 @@ class SettingsController extends ChangeNotifier {
     await _settingsStore.updateColors(color1, color2);
   }
 
+  /// Enables or disables daily notifications at [hour]:[minute] with [title]
+  /// and [body], updating both [NotificationService] and [SettingsStore].
   Future<void> setNotifications(
     bool enabled,
     int hour,
@@ -106,6 +137,7 @@ class SettingsController extends ChangeNotifier {
     }
   }
 
+  /// Updates [displayMode], notifies listeners and persists the change.
   Future<void> setDisplayMode(DisplayMode displayMode) async {
     if (_settings.displayMode == displayMode) return;
 
@@ -114,16 +146,18 @@ class SettingsController extends ChangeNotifier {
     await _settingsStore.updateDisplayMode(displayMode);
   }
 
-  Future<void> setSubjectiveScoreWeights(List<int> weights) async {
+  /// Replaces voice parameters score weights with a copy of [weights] and persists them.
+  Future<void> setVoiceParametersScoreWeights(List<int> weights) async {
     _settings = _settings.copyWith(
-      subjectiveScoreWeights: List<int>.from(weights),
+      voiceParametersScoreWeights: List<int>.from(weights),
     );
     notifyListeners();
-    await _settingsStore.updateSubjectiveScoreWeights(
-      _settings.subjectiveScoreWeights,
+    await _settingsStore.updateVoiceParametersScoreWeights(
+      _settings.voiceParametersScoreWeights,
     );
   }
 
+  /// Resets all settings to [AppSettings.initial] and persists them.
   Future<void> resetSettings() async {
     _settings = AppSettings.initial();
     notifyListeners();

@@ -1,3 +1,6 @@
+/// ONNX-based MobileNetV3-Small voice classifier.
+library;
+
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -6,12 +9,14 @@ import 'package:phoniatrics_app/features/voice_test/analysis/classifiers/helpers
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_result.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_classifier.dart';
 
+/// Runs an ONNX MobileNetV3-Small model on raw voice waveforms.
 class MobileNetModel extends VoiceClassifier {
   String modelPath = 'assets/ai_models/mobilenetv3_small_fold0.onnx';
   late final OnnxRuntime ort;
   OrtSession? session;
   static const double threshold = 0.21;
 
+  /// Initializes the ONNX Runtime and loads the bundled MobileNetV3 asset.
   @override
   Future<void> onLoadClassifier() async {
     try {
@@ -22,6 +27,8 @@ class MobileNetModel extends VoiceClassifier {
     }
   }
 
+  /// Runs MobileNetV3 inference on [recordingPath] and returns a
+  /// [VoiceAnalysisResult] or `null` if the session is unloaded or fails.
   @override
   Future<VoiceAnalysisResult?> onRun(String recordingPath) async {
     if (session == null) {
@@ -51,7 +58,7 @@ class MobileNetModel extends VoiceClassifier {
       return VoiceAnalysisResult(
         isHealthy: isHealthy([softmaxOutput]),
         confidence: confidence([softmaxOutput]),
-        subjectiveScore: null,
+        voiceParametersScore: null,
         acousticParameters: null,
       );
     } catch (e) {
@@ -67,6 +74,7 @@ class MobileNetModel extends VoiceClassifier {
     }
   }
 
+  /// Closes the active ONNX Runtime session.
   @override
   Future<void> onDispose() async {
     try {
@@ -76,11 +84,13 @@ class MobileNetModel extends VoiceClassifier {
     }
   }
 
+  /// Returns `true` when the pathology probability in [args] is below [threshold].
   bool isHealthy(List<Object?> args) {
     final Float32List softmaxOutput = args[0] as Float32List;
     return softmaxOutput[1] < threshold;
   }
 
+  /// Returns the softmax probability corresponding to the predicted class in [args].
   double confidence(List<Object?> args) {
     final Float32List softmaxOutput = args[0] as Float32List;
     return isHealthy(args) ? softmaxOutput[0] : softmaxOutput[1];

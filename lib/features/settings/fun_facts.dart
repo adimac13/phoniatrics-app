@@ -1,3 +1,7 @@
+/// Voice and larynx fun facts shown in the language settings card.
+library;
+
+/// Polish fun facts about the human voice and vocal apparatus.
 const funfactPL = [
   "Twój głos jest tak samo unikalny jak linie papilarne.",
   "Fałdy głosowe mogą drgać ponad tysiąc razy na sekundę.",
@@ -20,6 +24,7 @@ const funfactPL = [
   "Głos traci elastyczność i siłę wraz ze starzeniem się mięśni.",
 ];
 
+/// English fun facts about the human voice and vocal apparatus.
 const funfactENG = [
   "Your voice is as unique as your fingerprints.",
   "Vocal folds can vibrate over a thousand times per second.",

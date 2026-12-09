@@ -1,3 +1,6 @@
+/// Praat/FFI-based acoustic voice classifier and recording quality validator.
+library;
+
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
@@ -9,12 +12,17 @@ import 'package:phoniatrics_app/features/voice_test/analysis/voice_analysis_resu
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_classifier.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/glos_ffi.dart';
 
+/// Evaluates vocal health from Praat acoustic parameters extracted via [GlosFfi].
 class PraatModel extends VoiceClassifier {
   final BuildContext context;
   final Map<String, dynamic>? Function()? getRecordingCheck;
 
+  /// Creates a [PraatModel] using [context] for score weights and an optional
+  /// [getRecordingCheck] callback for audio-quality confidence adjustment.
   PraatModel({required this.context, this.getRecordingCheck});
 
+  /// Validates the WAV recording at [path] via [GlosFfi.checkRecording] and
+  /// returns the raw check map with failure reasons or `null` if unavailable.
   static Future<({
     Map<String, dynamic> check,
     List<String> reasonsPL,
@@ -89,6 +97,8 @@ class PraatModel extends VoiceClassifier {
     }
   }
 
+  /// Determines vocal health by majority vote of [acousticParameters] within
+  /// their reference ranges, returning `null` on a tie or missing data.
   bool? _detectIsHealthy(Map<VoiceAcousticParameter, double> acousticParameters) {
     int inNorm = 0;
     int outOfNorm = 0;
@@ -109,6 +119,8 @@ class PraatModel extends VoiceClassifier {
     return inNorm > outOfNorm;
   }
 
+  /// Computes a `[0.0, 1.0]` confidence score from how far [acousticParameters]
+  /// fall inside or outside norm bounds for [isHealthy], blended with audio quality.
   double? _calculateConfidence(
     Map<VoiceAcousticParameter, double> acousticParameters,
     bool? isHealthy,
@@ -148,10 +160,12 @@ class PraatModel extends VoiceClassifier {
     return (0.75 * paramConfidence + 0.25 * audioQuality).clamp(0.0, 1.0);
   }
 
-  int? calculateSubjectiveScore({
+  /// Computes a weighted `0`–`100` voice parameters score from [acousticParameters]
+  /// with reference ranges using weights from [SettingsScope] or `null` if unavailable.
+  int? calculateVoiceParametersScore({
     required Map<VoiceAcousticParameter, double> acousticParameters,
   }) {
-    final weights = SettingsScope.of(context).subjectiveScoreWeights;
+    final weights = SettingsScope.of(context).voiceParametersScoreWeights;
     if (acousticParameters.isEmpty) return null;
 
     double weightedSum = 0;
@@ -183,11 +197,14 @@ class PraatModel extends VoiceClassifier {
     return (weightedSum / totalWeight).round().clamp(0, 100);
   }
 
+  /// No-op loader since native `glos` calls are loaded lazily on demand.
   @override
   Future<void> onLoadClassifier() async {
     return;
   }
 
+  /// Extracts Praat acoustic features from [recordingPath] via [GlosFfi] and
+  /// returns the computed [VoiceAnalysisResult].
   @override
   Future<VoiceAnalysisResult?> onRun(String recordingPath) async {
     final Map<VoiceAcousticParameter, double> acousticParameters = {};
@@ -215,18 +232,19 @@ class PraatModel extends VoiceClassifier {
 
     final isHealthy = _detectIsHealthy(acousticParameters);
     final confidence = _calculateConfidence(acousticParameters, isHealthy);
-    final subjectiveScore = calculateSubjectiveScore(
+    final voiceParametersScore = calculateVoiceParametersScore(
       acousticParameters: acousticParameters,
     );
 
     return VoiceAnalysisResult(
       isHealthy: isHealthy,
       confidence: confidence,
-      subjectiveScore: subjectiveScore,
+      voiceParametersScore: voiceParametersScore,
       acousticParameters: acousticParameters.isEmpty ? null : acousticParameters,
     );
   }
 
+  /// No-op disposal hook for [PraatModel].
   @override
   Future<void> onDispose() async {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
     return;

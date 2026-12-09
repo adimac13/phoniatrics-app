@@ -83,6 +83,6 @@ void main() {
     }
 
     final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getStringList('voice_subjective_scores')!.length, 1);
+    expect(prefs.getStringList('voice_parameters_scores')!.length, 1);
   });
 }

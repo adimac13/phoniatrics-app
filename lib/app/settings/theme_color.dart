@@ -1,5 +1,9 @@
+/// Predefined theme color options with labels and IDs.
+library;
+
 import 'package:flutter/material.dart';
 
+/// Selectable theme colors used for app gradients and primary swatch blending.
 enum ThemeColor {
   red(
     color: Color.fromARGB(255, 223, 108, 127),
@@ -38,6 +42,7 @@ enum ThemeColor {
   final String labelENG;
   final int id;
 
+  /// Defines a theme color with its [color], Polish/English labels and [id].
   const ThemeColor({
     required this.color,
     required this.labelPL,
@@ -45,6 +50,7 @@ enum ThemeColor {
     required this.id,
   });
 
+  /// Builds a [DropdownMenuEntry] displaying color's icon and label based on [isPolish].
   DropdownMenuEntry toDropdownMenuEntry(bool isPolish) {
     return DropdownMenuEntry(
       value: this,

@@ -1,9 +1,14 @@
+/// Audio preprocessing, softmax and recording-quality helpers for classifiers.
+library;
+
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:math' as math;
 
 import 'package:phoniatrics_app/features/voice_test/voice_capture_config.dart';
 
+/// Reads a 16-bit PCM WAV file at [recordingPath] and returns up to
+/// [maxSamples] samples normalized to `[-1.0, 1.0]`.
 Future<Float32List> wavFileToFloat32(String recordingPath) async {
   Uint8List rawRecording = await File(recordingPath).readAsBytes();
   int dataOffset = -1;
@@ -46,6 +51,7 @@ Future<Float32List> wavFileToFloat32(String recordingPath) async {
   return floatList;
 }
 
+/// Computes the softmax probability distribution for raw model [logits].
 Float32List calculateSoftmax(List logits) {
   final floatList = Float32List(logits.length);
   double sumExp = 0.0;
@@ -59,6 +65,8 @@ Float32List calculateSoftmax(List logits) {
   return floatList;
 }
 
+/// Scores recording quality in `[0.0, 1.0]` from [check] metrics (SNR, vowel
+/// duration, vowel confidence and clipping), returning `0.5` if [check] is null.
 double calculateAudioQuality(Map<String, dynamic>? check) {
   if (check == null) return 0.5;
   final snr = (check['snr_db'] as num?)?.toDouble() ?? 0.0;

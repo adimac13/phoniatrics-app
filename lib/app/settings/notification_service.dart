@@ -1,14 +1,18 @@
+/// Helper functions for daily notifications.
+library;
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
+/// Initializes local notifications and schedules or cancels them.
 class NotificationService {
   final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
 
+  /// Initializes the notifications service.
   Future<void> init() async {
-    // Initialization of the notification service
     tz.initializeTimeZones();
     final timeZoneInfo = await FlutterTimezone.getLocalTimezone();
     tz.setLocalLocation(tz.getLocation(timeZoneInfo.identifier));
@@ -47,6 +51,8 @@ class NotificationService {
         ?.requestPermissions(alert: true, badge: true, sound: true);
   }
 
+  /// Returns the next local [tz.TZDateTime] matching [hour] and [minute],
+  /// advancing to the next day if that time has already passed the day it is set.
   tz.TZDateTime _nextInstanceOfTime(int hour, int minute) {
     // Calculates the next occurance of the given time
     final tz.TZDateTime now = tz.TZDateTime.now(tz.local);
@@ -65,6 +71,8 @@ class NotificationService {
     return scheduledDate;
   }
 
+  /// Schedules a recurring daily notification at [hour]:[minute] with [title]
+  /// and [body], using Polish or English language based on [isPolish].
   Future<void> scheduleDailyNotification({
     required int hour,
     required int minute,
@@ -94,6 +102,7 @@ class NotificationService {
     );
   }
 
+  /// Cancels the scheduled daily reminder notification.
   Future<void> cancelNotification() async {
     await flutterLocalNotificationsPlugin.cancel(id: 0);
   }

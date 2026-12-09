@@ -1,11 +1,18 @@
+/// Card widget visualizing a single measured acoustic parameter against its
+/// reference range when available.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameter.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
+/// Displays a measured [value] for an acoustic [param], either on a range bar
+/// with reference bounds or as a plain numeric badge.
 class VoiceParameterChart extends StatelessWidget {
   final VoiceAcousticParameter param;
   final double value;
 
+  /// Creates a [VoiceParameterChart] for [param] and its measured [value].
   const VoiceParameterChart({
     super.key,
     required this.param,
@@ -15,8 +22,11 @@ class VoiceParameterChart extends StatelessWidget {
   static const _green = Color.fromARGB(255, 108, 157, 111);
   static const _red = Color.fromARGB(255, 227, 127, 125);
 
+  /// Formats [v] to two decimal places.
   String _fmt(double v) => v.toStringAsFixed(2);
 
+  /// Builds the parameter card, choosing the range bar layout when reference
+  /// bounds are defined.
   @override
   Widget build(BuildContext context) {
     final hasRefVals =
@@ -51,6 +61,8 @@ class VoiceParameterChart extends StatelessWidget {
     );
   }
 
+  /// Builds the horizontal range bar highlighting the normal reference interval
+  /// and pointing to the measured [value].
   Widget buildVoiceParameterChartWithRefVals() {
     final isGood = value >= param.refMin! && value <= param.refMax!;
 
@@ -192,6 +204,8 @@ class VoiceParameterChart extends StatelessWidget {
     );
   }
 
+  /// Builds a compact row showing the parameter name and formatted [value] when
+  /// no reference range is defined.
   Widget buildVoiceParameterChartWithoutRefVals() {
     final formattedValue = _fmt(value);
     return Row(

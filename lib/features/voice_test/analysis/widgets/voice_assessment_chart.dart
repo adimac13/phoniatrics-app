@@ -1,3 +1,7 @@
+/// Semi-circular gauge chart displaying the voice parameters assessment score
+/// and a dialog for customizing parameter weights.
+library;
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,14 +11,18 @@ import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_para
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameters.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
+/// Displays [voiceParametersScore] (0–100) on a color-coded semi-circular gauge
+/// with a settings button to edit scoring weights.
 class VoiceAssessmentChart extends StatelessWidget {
-  final int subjectiveScore;
+  final int voiceParametersScore;
 
+  /// Creates a [VoiceAssessmentChart] showing [voiceParametersScore].
   const VoiceAssessmentChart({
     super.key,
-    required this.subjectiveScore,
+    required this.voiceParametersScore,
   });
 
+  /// Opens the dialog allowing the user to adjust voice parameters score weights.
   Future<void> _showWeightsDialog(BuildContext context) async {
     final settings = SettingsScope.of(context);
     await showDialog<void>(
@@ -23,9 +31,11 @@ class VoiceAssessmentChart extends StatelessWidget {
     );
   }
 
+  /// Builds the assessment card with the gauge chart and healthy/pathological
+  /// labels.
   @override
   Widget build(BuildContext context) {
-    final score = subjectiveScore.clamp(0, 100);
+    final score = voiceParametersScore.clamp(0, 100);
     final color = score < 40
         ? const Color.fromARGB(255, 254, 115, 105)
         : score < 70
@@ -138,25 +148,33 @@ class VoiceAssessmentChart extends StatelessWidget {
   }
 }
 
+/// Dialog widget for editing the integer weights assigned to each acoustic
+/// parameter in the voice parameters score calculation.
 class _WeightsDialog extends StatefulWidget {
   final SettingsController settings;
 
+  /// Creates a [_WeightsDialog] backed by [settings].
   const _WeightsDialog({required this.settings});
 
+  /// Creates the mutable state for this dialog.
   @override
   State<_WeightsDialog> createState() => _WeightsDialogState();
 }
 
+/// State for [_WeightsDialog].
 class _WeightsDialogState extends State<_WeightsDialog> {
   late final List<VoiceAcousticParameter> _parameters;
   late final List<TextEditingController> _controllers;
   bool _showError = false;
 
+  /// Initializes a text controller for each reference-ranged parameter using
+  /// the saved weights from [SettingsController.voiceParametersScoreWeights].
   @override
   void initState() {
     super.initState();
     _parameters = voiceParametersWithReferenceRanges;
-    final List<int> currentWeights = widget.settings.subjectiveScoreWeights;
+    final List<int> currentWeights =
+        widget.settings.voiceParametersScoreWeights;
     _controllers = List.generate(
       _parameters.length,
       (i) => TextEditingController(
@@ -165,6 +183,7 @@ class _WeightsDialogState extends State<_WeightsDialog> {
     );
   }
 
+  /// Disposes all weight input controllers.
   @override
   void dispose() {
     for (final controller in _controllers) {
@@ -173,6 +192,7 @@ class _WeightsDialogState extends State<_WeightsDialog> {
     super.dispose();
   }
 
+  /// Builds the weight editor dialog with validation and save/cancel actions.
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
@@ -243,7 +263,7 @@ class _WeightsDialogState extends State<_WeightsDialog> {
             }
 
             final newWeights = parsed.cast<int>();
-            await widget.settings.setSubjectiveScoreWeights(newWeights);
+            await widget.settings.setVoiceParametersScoreWeights(newWeights);
             if (mounted) {
               Navigator.of(context).pop();
             }

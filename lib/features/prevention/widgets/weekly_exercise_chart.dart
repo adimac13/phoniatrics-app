@@ -1,15 +1,22 @@
+/// Bar chart widget summarizing completed voice exercises over the last seven days.
+library;
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/exercises/progress/exercise_progress.dart';
 import 'package:phoniatrics_app/app/settings/settings_scope.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
+/// Displays a weekly bar chart of completed exercises from [exerciseProgress].
 class WeeklyExerciseChart extends StatelessWidget {
   final ExerciseProgress exerciseProgress;
+
+  /// Creates a [WeeklyExerciseChart] for the given [exerciseProgress].
   const WeeklyExerciseChart({super.key, required this.exerciseProgress});
   static const daysPL = ['Pn', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob', 'Nd'];
   static const daysEN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
+  /// Builds the animated bar chart of daily completed exercises for the past week.
   @override
   Widget build(BuildContext context) {
     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';

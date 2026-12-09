@@ -1,3 +1,7 @@
+/// Composite report widget displaying the voice classification summary,
+/// assessment gauge, acoustic parameter charts and PDF export button.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/widgets/voice_pdf_report.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameter.dart';
@@ -8,10 +12,15 @@ import 'package:phoniatrics_app/features/voice_test/analysis/widgets/voice_param
 import 'package:phoniatrics_app/features/voice_test/analysis/widgets/voice_result_card.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 
+/// Renders the full analysis report for a [voiceAnalysisResult].
 class VoiceAnalysisReport extends StatelessWidget {
   final VoiceAnalysisResult voiceAnalysisResult;
+
+  /// Creates a [VoiceAnalysisReport] for [voiceAnalysisResult].
   const VoiceAnalysisReport({super.key, required this.voiceAnalysisResult});
 
+  /// Builds the result card, voice parameters score chart, acoustic parameter charts
+  /// and PDF export section.
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -22,10 +31,10 @@ class VoiceAnalysisReport extends StatelessWidget {
           basicIsHealthy: voiceAnalysisResult.basicIsHealthy,
           advancedIsHealthy: voiceAnalysisResult.advancedIsHealthy,
         ),
-        if (voiceAnalysisResult.subjectiveScore != null) ...[
+        if (voiceAnalysisResult.voiceParametersScore != null) ...[
           SizedBox(height: 25),
           VoiceAssessmentChart(
-            subjectiveScore: voiceAnalysisResult.subjectiveScore!,
+            voiceParametersScore: voiceAnalysisResult.voiceParametersScore!,
           ),
         ],
 

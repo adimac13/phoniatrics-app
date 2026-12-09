@@ -1,17 +1,28 @@
+/// Pre-test instructions screen listing recording requirements and requesting
+/// user consent before starting the voice test.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/shared/widgets/app_background.dart';
 import 'package:phoniatrics_app/shared/widgets/app_bar_phoniatrics.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 import 'package:phoniatrics_app/features/voice_test/recording/countdown_view.dart';
 
+/// Displays preparation requirements for the voice test and opens a consent
+/// dialog before proceeding to [CountdownView].
 class VoiceInstructionsView extends StatefulWidget {
+  /// Creates a [VoiceInstructionsView].
   const VoiceInstructionsView({super.key});
 
+  /// Creates the mutable state for this widget.
   @override
   State<VoiceInstructionsView> createState() => _VoiceInstructionsViewState();
 }
 
+/// State for [VoiceInstructionsView].
 class _VoiceInstructionsViewState extends State<VoiceInstructionsView> {
+  /// Shows the medical disclaimer and local-processing consent dialog,
+  /// returning `true` if the user agrees.
   Future<bool?> _showConsentDialog(BuildContext context) {
     return showDialog<bool>(
       context: context,
@@ -68,6 +79,7 @@ class _VoiceInstructionsViewState extends State<VoiceInstructionsView> {
     );
   }
 
+  /// Builds the pre-test checklist card, vowel task callout and start button.
   @override
   Widget build(BuildContext context) {
     String topTextPL =
@@ -253,11 +265,14 @@ class _VoiceInstructionsViewState extends State<VoiceInstructionsView> {
   }
 }
 
+/// Represents a single pre-recording requirement with an icon and
+/// text.
 class Requirement {
   final IconData icon;
   final String textPL;
   final String textENG;
 
+  /// Creates a [Requirement] with [icon], [textPL] and [textENG].
   Requirement({
     required this.icon,
     required this.textPL,

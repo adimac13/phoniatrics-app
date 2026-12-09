@@ -1,3 +1,7 @@
+/// Settings card for switching the app language and animating a
+/// fun-fact wheel.
+library;
+
 import 'dart:math';
 import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
@@ -6,23 +10,30 @@ import 'package:phoniatrics_app/features/settings/fun_facts.dart';
 import 'package:phoniatrics_app/shared/widgets/app_text.dart';
 import 'package:phoniatrics_app/features/settings/widgets/setting_title.dart';
 
+/// Displays a language switcher and an animated wheel of voice fun
+/// facts.
 class LanguageSetting extends StatefulWidget {
+  /// Creates a [LanguageSetting].
   const LanguageSetting({super.key});
 
+  /// Creates the mutable state for [LanguageSetting].
   @override
   State<LanguageSetting> createState() => _LanguageSettingState();
 }
 
+/// State for [LanguageSetting].
 class _LanguageSettingState extends State<LanguageSetting> {
   bool _scroll = false;
   final _scrollController = FixedExtentScrollController(initialItem: 6);
 
+  /// Disposes the fun-fact wheel scroll controller.
   @override
   void dispose() {
     _scrollController.dispose();
     super.dispose();
   }
 
+  /// Builds the language segmented button and the looping fun-fact wheel.
   @override
   Widget build(BuildContext context) {
     final isPolish = SettingsScope.of(context).appLanguage.languageCode == 'pl';
@@ -166,6 +177,8 @@ class _LanguageSettingState extends State<LanguageSetting> {
     );
   }
 
+  /// Spins the fun-fact wheel to a random entry from [funfactList] after a
+  /// language change.
   void animateScroll(List<String> funfactList) async {
     if (_scroll) {
       if (mounted) {

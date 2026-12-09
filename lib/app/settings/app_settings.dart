@@ -1,8 +1,13 @@
+/// Data model for storing user settings.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:phoniatrics_app/app/settings/theme_color.dart';
 import 'package:phoniatrics_app/app/settings/display_mode.dart';
 import 'package:phoniatrics_app/features/voice_test/analysis/voice_acoustic_parameters.dart';
 
+/// Holds language, daily notification schedule, theme colors, display mode
+/// and voice parameters score weights.
 class AppSettings {
   final Locale appLanguage;
   final bool notificationsEnabled;
@@ -10,8 +15,9 @@ class AppSettings {
   final int notificationsMinute;
   final ThemeColor color1, color2;
   final DisplayMode displayMode;
-  final List<int> subjectiveScoreWeights;
+  final List<int> voiceParametersScoreWeights;
 
+  /// Creates an [AppSettings] instance.
   const AppSettings({
     required this.appLanguage,
     required this.notificationsEnabled,
@@ -20,9 +26,10 @@ class AppSettings {
     required this.color1,
     required this.color2,
     required this.displayMode,
-    required this.subjectiveScoreWeights,
+    required this.voiceParametersScoreWeights,
   });
 
+  /// Returns a copy of settings object with any provided fields replaced.
   AppSettings copyWith({
     Locale? appLanguage,
     bool? notificationsEnabled,
@@ -31,7 +38,7 @@ class AppSettings {
     ThemeColor? color1,
     ThemeColor? color2,
     DisplayMode? displayMode,
-    List<int>? subjectiveScoreWeights,
+    List<int>? voiceParametersScoreWeights,
   }) {
     return AppSettings(
       appLanguage: appLanguage ?? this.appLanguage,
@@ -41,10 +48,12 @@ class AppSettings {
       color1: color1 ?? this.color1,
       color2: color2 ?? this.color2,
       displayMode: displayMode ?? this.displayMode,
-      subjectiveScoreWeights:
-          subjectiveScoreWeights ?? this.subjectiveScoreWeights,
+      voiceParametersScoreWeights:
+          voiceParametersScoreWeights ?? this.voiceParametersScoreWeights,
     );
   }
+  /// Creates settings class with default values (Polish locale, notifications disabled at 18:00,
+  /// white/red theme, standard display mode and uniform score weights).
   factory AppSettings.initial() {
     return AppSettings(
       appLanguage: Locale('pl'),
@@ -54,7 +63,7 @@ class AppSettings {
       color1: ThemeColor.white,
       color2: ThemeColor.red,
       displayMode: DisplayMode.standard,
-      subjectiveScoreWeights: List.filled(
+      voiceParametersScoreWeights: List.filled(
         voiceParametersWithReferenceRanges.length,
         1,
       ),
