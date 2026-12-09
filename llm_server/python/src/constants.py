@@ -1,3 +1,5 @@
+"""Configuration constants."""
+
 CHUNK_SIZE = 200
 COLLECTION_NAME = "resources_improved"
 TOP_K = 5

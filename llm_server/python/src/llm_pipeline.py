@@ -1,3 +1,5 @@
+"""RAG pipeline that searches Qdrant notes and answers questions via Ollama."""
+
 from typing import Literal
 from pydantic import BaseModel
 from qdrant_client import QdrantClient
@@ -6,6 +8,8 @@ from constants import QDRANT_URL, COLLECTION_NAME, EMBED_MODEL, CHAT_MODEL, TOP_
 
 
 class LanguageResponse(BaseModel):
+    """Schema for the detected language returned by the chat model."""
+
     language: Literal["pl", "en"]
 
 
@@ -26,13 +30,32 @@ SYSTEM_PROMPTS = {
 
 
 class LLMPipeline:
+    """Handles embedding, vector search, prompt building and LLM replies."""
+
     def __init__(self):
+        """Initialize the Qdrant client using the configured URL."""
         self.qdrant_client = QdrantClient(url=QDRANT_URL)
 
     def embed(self, text):
+        """Create an embedding vector for the given text.
+
+        Args:
+            text (str): Input text to embed.
+
+        Returns:
+            list[float]: Embedding vector from Ollama.
+        """
         return ollama.embeddings(model=EMBED_MODEL, prompt=text)["embedding"]
 
     def detect_language(self, text) -> Literal["pl", "en"]:
+        """Detect whether the input message is in Polish or English.
+
+        Args:
+            text (str): User message to check.
+
+        Returns:
+            Literal["pl", "en"]: Detected language code.
+        """
         response = ollama.chat(
             model=CHAT_MODEL,
             messages=[
@@ -51,6 +74,14 @@ class LLMPipeline:
         ).language
 
     def search(self, question):
+        """Find the most relevant text chunks in Qdrant for a question.
+
+        Args:
+            question (str): User question to search for.
+
+        Returns:
+            QueryResponse: Matching points from Qdrant.
+        """
         vector = self.embed(question)
         return self.qdrant_client.query_points(
             collection_name=COLLECTION_NAME,
@@ -59,6 +90,16 @@ class LLMPipeline:
         )
 
     def build_prompt(self, question, results, lang="en"):
+        """Combine retrieved notes and the user question into one prompt.
+
+        Args:
+            question (str): User question.
+            results: Qdrant search response with text payloads.
+            lang (str): Language code ("pl" or "en").
+
+        Returns:
+            str: Formatted prompt ready to send to the model.
+        """
         context_blocks = [r.payload["text"] for r in results.points]
         context = "\n\n---\n\n".join(context_blocks)
         if lang == "pl":
@@ -66,6 +107,14 @@ class LLMPipeline:
         return f"Reference Notes:\n{context}\n\nPatient Question:\n{question}"
 
     def ask(self, question):
+        """Answer a user question using retrieved notes and Ollama.
+
+        Args:
+            question (str): User question.
+
+        Returns:
+            str: Generated answer text.
+        """
         lang = self.detect_language(question)
         results = self.search(question)
         print("\nReference sources:")

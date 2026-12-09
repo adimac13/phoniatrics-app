@@ -1,3 +1,5 @@
+"""FastAPI server exposing the chat endpoint."""
+
 import asyncio
 import os
 import secrets
@@ -19,17 +21,37 @@ chat = LLMPipeline()
 llm_lock = asyncio.Lock()
 in_flight = 0
 
+
 class ChatRequest(BaseModel):
+    """Request body containing the user prompt."""
+
     prompt: str = Field(..., min_length=1, max_length=1000)
 
+
 class ChatResponse(BaseModel):
+    """Response body containing the assistant reply."""
+
     response: str
+
 
 @app.post("/chat", response_model=ChatResponse)
 async def chat_endpoint(
     payload: ChatRequest,
     x_origin_secret: str | None = Header(default=None),
 ):
+    """Handle a chat request and return the model response.
+
+    Args:
+        payload (ChatRequest): Incoming request with the user prompt.
+        x_origin_secret (str | None): Shared secret header used for auth.
+
+    Returns:
+        ChatResponse: Assistant reply text.
+
+    Raises:
+        HTTPException: If auth fails (403), the queue is full (429),
+            or the model call fails (500).
+    """
     if not SECRET_KEY or not secrets.compare_digest(x_origin_secret or "", SECRET_KEY):
         raise HTTPException(status_code=403, detail="Forbidden")
 
