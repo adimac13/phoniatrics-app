@@ -124,14 +124,14 @@ class _InformationViewState extends State<InformationView> {
                   titlePL: 'Na jakich nagraniach trenowano model?',
                   titleENG: 'Which recordings were used to train the model?',
                   textPL:
-                      'Z bazy Saarbrücken Voice Database wyselekcjonowano 23 928 nagrań '
-                      'samogłosek „a”, „i” oraz „u”, pochodzących od 1659 osób. Zbiór '
-                      'obejmował 7992 próbki głosu zdrowego oraz 15 936 próbek głosu '
+                      'Z bazy Saarbrücken Voice Database wyselekcjonowano 23 921 nagrań '
+                      'samogłosek „a”, „i” oraz „u”, pochodzących od 1658 osób. Zbiór '
+                      'obejmował 7990 próbek głosu zdrowego oraz 15 931 próbek głosu '
                       'z zaburzeniami.',
                   textENG:
-                      'A total of 23,928 recordings of the vowels “a”, “i” and “u” '
-                      'from 1,659 speakers were selected from the Saarbrücken Voice Database. '
-                      'The dataset comprised 7,992 healthy voice recordings and 15,936 '
+                      'A total of 23,921 recordings of the vowels “a”, “i” and “u” '
+                      'from 1,658 speakers were selected from the Saarbrücken Voice Database. '
+                      'The dataset comprised 7,990 healthy voice recordings and 15,931 '
                       'recordings of voices with disorders.',
                 ),
                 SizedBox(height: 20),
@@ -161,20 +161,22 @@ class _InformationViewState extends State<InformationView> {
                       'Jaką skuteczność osiągnął model w badaniach testowych?',
                   titleENG: 'How well did the model perform in testing?',
                   textPL:
-                      'Model poddano ewaluacji na zbiorze 3657 nagrań testowych. Przy badanym '
-                      'progu przesiewowym wykrył 2245 z 2469 próbek głosu z zaburzeniami, '
-                      'osiągając czułość na poziomie 90,93%.\n\n'
-                      'Spośród 1188 nagrań głosu zdrowego poprawnie rozpoznał 575 próbek '
-                      '(swoistość 48,40%), natomiast pozostałe 613 oznaczył jako podejrzane. '
-                      'Przedstawione rezultaty dotyczą nagrań z bazy i zostały uzyskane '
-                      'przy progu 0,2107.',
+                      'Model poddano ewaluacji w 5-krotnej walidacji krzyżowej na całym '
+                      'oczyszczonym zbiorze 23 921 nagrań (1658 osób). Na poziomie mówcy, '
+                      'przy progu przesiewowym 0,4142, wykrył 845 z 998 osób z zaburzeniami '
+                      'głosu, osiągając czułość 84,74% (ROC-AUC 0,87).\n\n'
+                      'Spośród 660 osób ze zdrowym głosem poprawnie rozpoznał 456 '
+                      '(swoistość 69,13%), natomiast pozostałe 204 oznaczył jako podejrzane. '
+                      'Przedstawione rezultaty dotyczą nagrań studyjnych z bazy SVD.',
                   textENG:
-                      'The model was evaluated on 3,657 test recordings. At the screening '
-                      'threshold used in the experiment, it detected 2,245 out of 2,469 '
-                      'recordings of voices with disorders, achieving a sensitivity of 90.93%.\n\n'
-                      'Among the 1,188 healthy voice recordings, it correctly identified 575 '
-                      '(48.40% specificity), while the remaining 613 were flagged. These '
-                      'results were obtained on database recordings at a threshold of 0.2107.',
+                      'The model was evaluated using 5-fold cross-validation on the full '
+                      'cleaned dataset of 23,921 recordings (1,658 speakers). At the speaker '
+                      'level, using the screening threshold of 0.4142, it detected 845 out '
+                      'of 998 speakers with voice disorders, achieving a sensitivity of '
+                      '84.74% (ROC-AUC 0.87).\n\n'
+                      'Among the 660 healthy speakers, it correctly identified 456 '
+                      '(69.13% specificity), while the remaining 204 were flagged. These '
+                      'results were obtained on studio recordings from the SVD database.',
                 ),
                 SizedBox(height: 20),
 
@@ -183,15 +185,22 @@ class _InformationViewState extends State<InformationView> {
                   titleENG: 'Why does the decision threshold matter?',
                   textPL:
                       'Model przypisuje każdemu nagraniu wartość od 0 do 1 – im jest ona '
-                      'wyższa, tym silniej próbka kojarzona jest z klasą głosów z zaburzeniami.\n\n'
-                      'Obniżenie progu pozwala wykryć więcej zaburzeń, ale może również '
-                      'zwiększyć liczbę fałszywych alarmów.',
+                      'wyższa, tym silniej próbka kojarzona jest z klasą głosów z zaburzeniami. '
+                      'Obniżenie progu pozwala wykryć więcej zaburzeń, ale zwiększa liczbę '
+                      'fałszywych alarmów.\n\n'
+                      'Aby ograniczyć ten efekt, w aplikacji zastosowano dwa progi decyzyjne: '
+                      '0,3505 oraz 0,6350. Wynik poniżej dolnego progu oznacza brak wykrytych '
+                      'odchyleń, powyżej górnego wskazuje na możliwe nieprawidłowości, '
+                      'a wartości pośrednie klasyfikowane są jako niejednoznaczne.',
                   textENG:
                       'The model assigns each recording a score between 0 and 1 — the higher '
                       'the score, the more strongly the recording is associated with the '
-                      'voice disorder class.\n\n'
-                      'Lowering the threshold detects more '
-                      'disorders, though at the cost of more false alarms.',
+                      'voice disorder class. Lowering the threshold detects more disorders, '
+                      'though at the cost of more false alarms.\n\n'
+                      'To reduce this effect, the app uses two decision thresholds: 0.3505 '
+                      'and 0.6350. A score below the lower threshold indicates no detected '
+                      'deviations, above the upper threshold points to possible abnormalities, '
+                      'and values in between are classified as inconclusive.',
                 ),
                 SizedBox(height: 20),
 
