@@ -120,8 +120,7 @@ class _ChatViewState extends State<ChatView> with TickerProviderStateMixin {
     final prompt = _messageController.text.trim();
     _messageController.clear();
 
-    // _response = await chatClient.ask(prompt);
-    _response = "Jestem modelem sztucznej inteligencji ukierunkowanym na pytania foniatryczne. Odpowiem najlepiej jak potrafię. Pamiętaj mimo wszystko, że nie jestem profesjonalnym lekarzem. Wszelkie wątpliwości powinny być konsultowane z profesjonalistą.";
+    _response = await chatClient.ask(prompt);
 
     setState(() {
       _response = _response;
