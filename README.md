@@ -36,7 +36,28 @@ Cross-platform Flutter application for preliminary voice assessment, acoustic an
 - CMake and a C++17 toolchain (Android NDK / Xcode / MSVC) for building the native `voice_features` library
 - Optional: Python 3.11+, Docker (Qdrant) and Ollama if running the local chat backend
 
-## Getting Started
+## Installing on a Smartphone (Releases)
+
+Prebuilt packages are available on the repository **Releases** page.
+
+### Android
+
+1. Download the `.apk` file from **Releases** directly onto your Android device.
+2. Open the downloaded file, allow installation from unknown sources if prompted and confirm **Install**.
+
+### iOS (via Sideloadly)
+
+Because the app is not distributed through the App Store, installing the `.ipa` file on iOS requires sideloading:
+
+1. Download the `.ipa` file from **Releases** onto a Windows or macOS computer.
+2. Install [Sideloadly](https://sideloadly.io/) on your computer. On Windows also install **iTunes** and **iCloud** using the standalone installers from Apple's website (not the Microsoft Store versions).
+3. Connect your iPhone to the computer with a USB cable and tap **Trust** on the phone when prompted.
+4. Open Sideloadly, verify that your iPhone is detected, drag the `.ipa` file into the IPA field, enter your Apple ID and click **Start** (complete the Apple ID password and two-factor authentication prompt if asked).
+5. Once installation finishes, open **Settings -> General -> VPN & Device Management** on the iPhone, select your Apple ID profile and tap **Trust**.
+6. On iOS 16 or newer, enable **Developer Mode** in **Settings -> Privacy & Security -> Developer Mode** and restart the phone when prompted.
+7. Note: Apps signed with a free Apple ID expire after 7 days and must be re-signed via Sideloadly (Sideloadly can also refresh them automatically over Wi-Fi while running on your computer).
+
+## Getting Started (Building from Source)
 
 1. Clone the repository and initialize submodules (required for Praat sources):
 
